@@ -1,0 +1,750 @@
+{
+ "playerVoice": "en-US-AnaNeural",
+ "levels": [
+  {
+   "id": "e1",
+   "open": true,
+   "name_zh": "國小基礎",
+   "name_en": "Elementary · Basic",
+   "grade_zh": "國小二～三年級",
+   "stations": [
+    {
+     "id": "s1",
+     "emoji": "🏡",
+     "x": 600,
+     "y": 1880,
+     "name_zh": "遊客中心",
+     "name_en": "Visitor Center",
+     "npc": "Helper Amy",
+     "npc_emoji": "👩",
+     "voice": "en-US-JennyNeural",
+     "words": [
+      [
+       "hello",
+       "哈囉"
+      ],
+      [
+       "name",
+       "名字"
+      ],
+      [
+       "welcome",
+       "歡迎"
+      ]
+     ],
+     "turns": [
+      {
+       "say": "Hi! Welcome to Tianwei!",
+       "zh": "嗨！歡迎來到田尾！",
+       "choices": [
+        [
+         "Hello! Thank you.",
+         "哈囉！謝謝。",
+         1
+        ],
+        [
+         "I'm ten.",
+         "我十歲。",
+         0
+        ],
+        [
+         "It's blue.",
+         "它是藍色的。",
+         0
+        ]
+       ],
+       "hint": "對方跟你打招呼，你也要打招呼喔！"
+      },
+      {
+       "say": "What's your name?",
+       "zh": "你叫什麼名字？",
+       "choices": [
+        [
+         "My name is Sam.",
+         "我的名字是 Sam。",
+         1
+        ],
+        [
+         "I'm fine.",
+         "我很好。",
+         0
+        ],
+        [
+         "Yes, I do.",
+         "是的，我有／我喜歡。",
+         0
+        ]
+       ],
+       "hint": "問「名字」，要回答 My name is…"
+      },
+      {
+       "say": "How are you today?",
+       "zh": "你今天好嗎？",
+       "choices": [
+        [
+         "I'm good. Thank you.",
+         "我很好，謝謝。",
+         1
+        ],
+        [
+         "It's a cat.",
+         "牠是一隻貓。",
+         0
+        ],
+        [
+         "Goodbye.",
+         "再見。",
+         0
+        ]
+       ],
+       "hint": "How are you 是問你好不好。"
+      },
+      {
+       "say": "Let's go see the flowers!",
+       "zh": "我們去看花吧！",
+       "choices": [
+        [
+         "OK! Let's go!",
+         "好！走吧！",
+         1
+        ],
+        [
+         "No, it isn't.",
+         "不，它不是。",
+         0
+        ],
+        [
+         "I'm Sam.",
+         "我是 Sam。",
+         0
+        ]
+       ],
+       "hint": "Let's go… 是邀請你一起去。"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "emoji": "🌼",
+     "x": 300,
+     "y": 1500,
+     "name_zh": "公路花園",
+     "name_en": "Highway Garden",
+     "npc": "Farmer Ben",
+     "npc_emoji": "👨‍🌾",
+     "voice": "en-US-GuyNeural",
+     "words": [
+      [
+       "flower",
+       "花"
+      ],
+      [
+       "red",
+       "紅色"
+      ],
+      [
+       "five",
+       "五"
+      ]
+     ],
+     "turns": [
+      {
+       "say": "Look! These are flowers.",
+       "zh": "你看！這些是花。",
+       "choices": [
+        [
+         "Wow! They are pretty!",
+         "哇！它們好漂亮！",
+         1
+        ],
+        [
+         "I'm hungry.",
+         "我肚子餓了。",
+         0
+        ],
+        [
+         "See you.",
+         "再見。",
+         0
+        ]
+       ],
+       "hint": "看到漂亮的花，你會說什麼？"
+      },
+      {
+       "say": "What color is this flower?",
+       "zh": "這朵花是什麼顏色？",
+       "choices": [
+        [
+         "It's red.",
+         "它是紅色的。",
+         1
+        ],
+        [
+         "It's a dog.",
+         "牠是一隻狗。",
+         0
+        ],
+        [
+         "I'm eight.",
+         "我八歲。",
+         0
+        ]
+       ],
+       "hint": "color 是「顏色」。"
+      },
+      {
+       "say": "Do you like flowers?",
+       "zh": "你喜歡花嗎？",
+       "choices": [
+        [
+         "Yes, I do.",
+         "是的，我喜歡。",
+         1
+        ],
+        [
+         "Yes, it is.",
+         "是的，它是。",
+         0
+        ],
+        [
+         "I'm Sam.",
+         "我是 Sam。",
+         0
+        ]
+       ],
+       "hint": "Do you…？要用 Yes, I do. 回答。"
+      },
+      {
+       "say": "How many flowers can you see?",
+       "zh": "你看到幾朵花？",
+       "choices": [
+        [
+         "Five flowers!",
+         "五朵花！",
+         1
+        ],
+        [
+         "It's yellow.",
+         "它是黃色的。",
+         0
+        ],
+        [
+         "Thank you.",
+         "謝謝。",
+         0
+        ]
+       ],
+       "hint": "How many 是問「幾個」，要回答數字。"
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "emoji": "🏮",
+     "x": 860,
+     "y": 1240,
+     "name_zh": "天乙宮",
+     "name_en": "Tianyi Temple",
+     "npc": "Grandpa Lee",
+     "npc_emoji": "👴",
+     "voice": "en-US-ChristopherNeural",
+     "words": [
+      [
+       "morning",
+       "早上"
+      ],
+      [
+       "hot",
+       "熱的"
+      ],
+      [
+       "o'clock",
+       "…點鐘"
+      ]
+     ],
+     "turns": [
+      {
+       "say": "Good morning, kids!",
+       "zh": "早安，孩子們！",
+       "choices": [
+        [
+         "Good morning, Grandpa!",
+         "爺爺早安！",
+         1
+        ],
+        [
+         "Good night!",
+         "晚安！",
+         0
+        ],
+        [
+         "I'm six.",
+         "我六歲。",
+         0
+        ]
+       ],
+       "hint": "早上見面要說 Good morning。"
+      },
+      {
+       "say": "It's sunny today.",
+       "zh": "今天是晴天。",
+       "choices": [
+        [
+         "Yes! I like sunny days.",
+         "對！我喜歡晴天。",
+         1
+        ],
+        [
+         "It's a pencil.",
+         "它是一枝鉛筆。",
+         0
+        ],
+        [
+         "No, I can't.",
+         "不，我不會。",
+         0
+        ]
+       ],
+       "hint": "sunny 是「晴朗的」。"
+      },
+      {
+       "say": "Is it hot today?",
+       "zh": "今天熱嗎？",
+       "choices": [
+        [
+         "Yes, it is.",
+         "是的，很熱。",
+         1
+        ],
+        [
+         "Yes, I do.",
+         "是的，我喜歡。",
+         0
+        ],
+        [
+         "No, I'm Sam.",
+         "不，我是 Sam。",
+         0
+        ]
+       ],
+       "hint": "Is it…？要用 Yes, it is. 回答。"
+      },
+      {
+       "say": "What time is it?",
+       "zh": "現在幾點？",
+       "choices": [
+        [
+         "It's ten o'clock.",
+         "現在十點。",
+         1
+        ],
+        [
+         "It's a pen.",
+         "它是一枝筆。",
+         0
+        ],
+        [
+         "It's green.",
+         "它是綠色的。",
+         0
+        ]
+       ],
+       "hint": "What time 是問「幾點」。"
+      }
+     ]
+    },
+    {
+     "id": "s4",
+     "emoji": "🪴",
+     "x": 420,
+     "y": 940,
+     "name_zh": "花間小舖",
+     "name_en": "Flower Shop",
+     "npc": "Shop Owner Mia",
+     "npc_emoji": "👩‍🦰",
+     "voice": "en-US-AriaNeural",
+     "words": [
+      [
+       "cactus",
+       "仙人掌"
+      ],
+      [
+       "small",
+       "小的"
+      ],
+      [
+       "dollars",
+       "元"
+      ]
+     ],
+     "turns": [
+      {
+       "say": "Hello! Can I help you?",
+       "zh": "哈囉！需要幫忙嗎？",
+       "choices": [
+        [
+         "Yes, please.",
+         "好，麻煩你。",
+         1
+        ],
+        [
+         "No, it's a desk.",
+         "不，它是一張書桌。",
+         0
+        ],
+        [
+         "Good night.",
+         "晚安。",
+         0
+        ]
+       ],
+       "hint": "店員問要不要幫忙，要禮貌回答。"
+      },
+      {
+       "say": "What do you want?",
+       "zh": "你想要什麼？",
+       "choices": [
+        [
+         "I want a small cactus.",
+         "我想要一個小仙人掌。",
+         1
+        ],
+        [
+         "I'm fine, thank you.",
+         "我很好，謝謝。",
+         0
+        ],
+        [
+         "It's Monday.",
+         "今天星期一。",
+         0
+        ]
+       ],
+       "hint": "want 是「想要」，回答 I want…"
+      },
+      {
+       "say": "It's fifty dollars.",
+       "zh": "這個五十元。",
+       "choices": [
+        [
+         "OK. Here you are.",
+         "好的，給你。",
+         1
+        ],
+        [
+         "How old are you?",
+         "你幾歲？",
+         0
+        ],
+        [
+         "Me too.",
+         "我也是。",
+         0
+        ]
+       ],
+       "hint": "付錢的時候可以說 Here you are.（給你）"
+      },
+      {
+       "say": "Thank you! Here's your cactus.",
+       "zh": "謝謝！這是你的仙人掌。",
+       "choices": [
+        [
+         "Thank you! Bye!",
+         "謝謝！再見！",
+         1
+        ],
+        [
+         "You're welcome.",
+         "不客氣。",
+         0
+        ],
+        [
+         "I'm sorry.",
+         "對不起。",
+         0
+        ]
+       ],
+       "hint": "拿到東西，要說謝謝。"
+      }
+     ]
+    },
+    {
+     "id": "s5",
+     "emoji": "🌳",
+     "x": 820,
+     "y": 640,
+     "name_zh": "怡心園",
+     "name_en": "Yixin Garden",
+     "npc": "New Friend Kiki",
+     "npc_emoji": "👧",
+     "voice": "en-GB-MaisieNeural",
+     "words": [
+      [
+       "friend",
+       "朋友"
+      ],
+      [
+       "jump",
+       "跳"
+      ],
+      [
+       "picture",
+       "照片"
+      ]
+     ],
+     "turns": [
+      {
+       "say": "Hi! I'm Kiki.",
+       "zh": "嗨！我是 Kiki。",
+       "choices": [
+        [
+         "Hi, Kiki! Nice to meet you.",
+         "嗨，Kiki！很高興認識你。",
+         1
+        ],
+        [
+         "Goodbye, Kiki.",
+         "再見，Kiki。",
+         0
+        ],
+        [
+         "It's green.",
+         "它是綠色的。",
+         0
+        ]
+       ],
+       "hint": "第一次見面可以說 Nice to meet you."
+      },
+      {
+       "say": "Nice to meet you, too. How old are you?",
+       "zh": "我也很高興認識你。你幾歲？",
+       "choices": [
+        [
+         "I'm eight years old.",
+         "我八歲。",
+         1
+        ],
+        [
+         "I'm fine.",
+         "我很好。",
+         0
+        ],
+        [
+         "It's eight o'clock.",
+         "現在八點。",
+         0
+        ]
+       ],
+       "hint": "How old 是問「幾歲」。"
+      },
+      {
+       "say": "Can you jump?",
+       "zh": "你會跳嗎？",
+       "choices": [
+        [
+         "Yes, I can.",
+         "是的，我會。",
+         1
+        ],
+        [
+         "Yes, I am.",
+         "是的，我是。",
+         0
+        ],
+        [
+         "Yes, it is.",
+         "是的，它是。",
+         0
+        ]
+       ],
+       "hint": "Can you…？要用 Yes, I can. 回答。"
+      },
+      {
+       "say": "Let's take a picture!",
+       "zh": "我們來拍照吧！",
+       "choices": [
+        [
+         "Great! Say cheese!",
+         "好耶！說「起司」！",
+         1
+        ],
+        [
+         "It's a pig.",
+         "牠是一隻豬。",
+         0
+        ],
+        [
+         "I'm hungry.",
+         "我肚子餓了。",
+         0
+        ]
+       ],
+       "hint": "拍照的時候大家會說 Say cheese!"
+      }
+     ]
+    },
+    {
+     "id": "s6",
+     "emoji": "🍜",
+     "x": 380,
+     "y": 330,
+     "name_zh": "週六夜市",
+     "name_en": "Saturday Night Market",
+     "npc": "Food Seller Tom",
+     "npc_emoji": "🧑‍🍳",
+     "voice": "en-US-EricNeural",
+     "words": [
+      [
+       "hungry",
+       "餓的"
+      ],
+      [
+       "noodles",
+       "麵"
+      ],
+      [
+       "juice",
+       "果汁"
+      ]
+     ],
+     "turns": [
+      {
+       "say": "Good evening! Are you hungry?",
+       "zh": "晚安！你肚子餓嗎？",
+       "choices": [
+        [
+         "Yes, I am.",
+         "是的，我餓了。",
+         1
+        ],
+        [
+         "Yes, I do.",
+         "是的，我喜歡。",
+         0
+        ],
+        [
+         "No, it isn't.",
+         "不，它不是。",
+         0
+        ]
+       ],
+       "hint": "Are you…？要用 Yes, I am. 回答。"
+      },
+      {
+       "say": "What do you like?",
+       "zh": "你喜歡吃什麼？",
+       "choices": [
+        [
+         "I like noodles.",
+         "我喜歡麵。",
+         1
+        ],
+        [
+         "I'm nine.",
+         "我九歲。",
+         0
+        ],
+        [
+         "It's blue.",
+         "它是藍色的。",
+         0
+        ]
+       ],
+       "hint": "回答 I like…（我喜歡…）"
+      },
+      {
+       "say": "Do you want some juice?",
+       "zh": "你要一些果汁嗎？",
+       "choices": [
+        [
+         "Yes, please.",
+         "好，麻煩你。",
+         1
+        ],
+        [
+         "Yes, I can.",
+         "是的，我會。",
+         0
+        ],
+        [
+         "Good morning.",
+         "早安。",
+         0
+        ]
+       ],
+       "hint": "別人請你喝東西，可以說 Yes, please."
+      },
+      {
+       "say": "Thank you! Goodbye!",
+       "zh": "謝謝！再見！",
+       "choices": [
+        [
+         "Bye-bye! See you!",
+         "掰掰！再見！",
+         1
+        ],
+        [
+         "Hello! Nice to meet you.",
+         "哈囉！很高興認識你。",
+         0
+        ],
+        [
+         "Here you are.",
+         "給你。",
+         0
+        ]
+       ],
+       "hint": "要離開了，說再見。"
+      }
+     ]
+    }
+   ],
+   "realSteps": 40
+  },
+  {
+   "id": "e2",
+   "open": false,
+   "name_zh": "國小進階",
+   "name_en": "Elementary · Plus",
+   "grade_zh": "國小四～六年級",
+   "stations": [],
+   "realSteps": 60
+  },
+  {
+   "id": "j1",
+   "open": false,
+   "name_zh": "國中",
+   "name_en": "Junior High",
+   "grade_zh": "國中會考程度",
+   "stations": [],
+   "realSteps": 60
+  },
+  {
+   "id": "g2",
+   "open": false,
+   "name_zh": "英檢中級",
+   "name_en": "GEPT Intermediate",
+   "grade_zh": "中級",
+   "stations": [],
+   "realSteps": 60
+  },
+  {
+   "id": "g3",
+   "open": false,
+   "name_zh": "英檢中高級",
+   "name_en": "GEPT High-Intermediate",
+   "grade_zh": "中高級",
+   "stations": [],
+   "realSteps": 60
+  },
+  {
+   "id": "ad",
+   "open": false,
+   "name_zh": "成人生活",
+   "name_en": "Adult Daily Life",
+   "grade_zh": "旅遊・生活會話",
+   "stations": [],
+   "realSteps": 60
+  }
+ ]
+}

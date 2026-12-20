@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#2f7d5b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="img/icon.png">
+<title>田尾散步說英語 Walk &amp; Talk in Tianwei</title>
+<meta name="claude:search" content="A bilingual Chinese-English English-speaking practice app for young learners. The player walks a little traveller along a flower-field map of a farming town, picks up star words on the road, and at each stop chats with a local character by choosing the right reply and repeating it aloud. Finished stops add flower sprites that follow the player, with a penguin helper giving hints. A walking adventure plus dialogue drill.">
+<style>
+:root{--main:#2f7d5b;--main2:#e9a23b;--ink:#24352b;--card:#fffaf0;--soft:#f3efe2}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;font-family:-apple-system,"PingFang TC","Noto Sans TC",sans-serif;color:var(--ink);background:#e8f1dc;overflow:hidden}
+button{font:inherit;color:inherit;border:0;cursor:pointer}
+.screen{position:fixed;inset:0;display:none}
+.screen.on{display:block}
+/* 首頁 */
+#home{overflow-y:auto;background:linear-gradient(#bfe3cf,#f6f1df 60%)}
+.wrap{max-width:720px;margin:0 auto;padding:28px 18px 60px}
+.hero{display:flex;align-items:center;gap:14px;margin-bottom:8px}
+.hero img{height:110px}
+h1{font-size:28px;margin:0;line-height:1.25}
+h1 small{display:block;font-size:16px;color:#4b6b58;font-weight:600}
+.lead{font-size:17px;line-height:1.6;margin:10px 0 22px}
+.levels{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+.lv{background:var(--card);border-radius:18px;padding:18px;text-align:left;box-shadow:0 3px 10px rgba(0,0,0,.08);position:relative}
+.lv b{font-size:20px;display:block}
+.lv span{font-size:14px;color:#5d6f63}
+.lv .tag{position:absolute;top:12px;right:12px;font-size:13px;background:var(--main);color:#fff;border-radius:99px;padding:3px 10px}
+.lv.soon .tag{background:#b9b2a0}
+.lv .bar{height:8px;border-radius:9px;background:#e6dfcc;margin-top:12px;overflow:hidden}
+.lv .bar i{display:block;height:100%;background:var(--main2)}
+.mode{background:var(--card);border-radius:18px;padding:14px 16px;margin:0 0 18px;box-shadow:0 3px 10px rgba(0,0,0,.08)}
+.mode>b{font-size:17px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 8px}
+.seg button{border:3px solid #e6dfcc;border-radius:14px;padding:10px 8px;font-size:17px;font-weight:700;background:#fffdf7}
+.seg button small{display:block;font-size:13px;font-weight:500;color:#5d6f63;margin-top:3px}
+.seg button.on{border-color:var(--main);background:#e8f4ed}
+#modeNote{font-size:14px;line-height:1.6;margin:0;color:#3d4f43}
+#modeNote b{color:#a3561a;font-weight:600}
+.realbar{position:absolute;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom) + 84px);background:rgba(255,250,240,.97);border-radius:16px;padding:10px 14px;font-size:17px;box-shadow:0 3px 10px rgba(0,0,0,.15);text-align:center;max-width:520px;margin:0 auto}
+.realbar[hidden]{display:none}
+.realbar .rb{height:10px;border-radius:9px;background:#e6dfcc;margin-top:7px;overflow:hidden}
+.realbar .rb i{display:block;height:100%;background:var(--main2);transition:width .3s}
+.how{margin-top:26px;background:#fffdf7;border-radius:18px;padding:16px 18px;font-size:15px;line-height:1.7}
+.how b{color:var(--main)}
+/* 地圖 */
+#cv{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.hud{position:absolute;left:0;right:0;top:0;padding:calc(env(safe-area-inset-top) + 8px) 10px 8px;display:flex;gap:8px;align-items:center;pointer-events:none}
+.hud>*{pointer-events:auto}
+.pill{background:rgba(255,250,240,.95);border-radius:99px;padding:7px 13px;font-size:15px;font-weight:600;box-shadow:0 2px 6px rgba(0,0,0,.12);white-space:nowrap}
+.hud .sp{flex:1}
+.bottom{position:absolute;left:0;right:0;bottom:0;padding:10px 10px calc(env(safe-area-inset-bottom) + 12px);display:flex;gap:10px;justify-content:center;pointer-events:none}
+.bottom>*{pointer-events:auto}
+.big{background:var(--main);color:#fff;border-radius:16px;padding:13px 20px;font-size:18px;font-weight:700;box-shadow:0 3px 8px rgba(0,0,0,.18)}
+.big.alt{background:var(--main2)}
+.big[hidden]{display:none}
+#toast{position:absolute;left:50%;top:70px;transform:translateX(-50%);background:rgba(36,53,43,.92);color:#fff;border-radius:14px;padding:10px 16px;font-size:17px;opacity:0;transition:.3s;pointer-events:none;text-align:center;max-width:90%}
+#toast.show{opacity:1}
+/* 對話 */
+.sheet{position:fixed;inset:0;background:rgba(20,30,25,.45);display:none;align-items:flex-end;justify-content:center;z-index:5}
+.sheet.on{display:flex}
+.panel{background:var(--card);width:100%;max-width:640px;border-radius:24px 24px 0 0;padding:16px 16px calc(env(safe-area-inset-bottom) + 18px);max-height:94vh;overflow-y:auto}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.top .place{font-weight:700;font-size:17px;flex:1}
+.top .place small{display:block;font-weight:500;color:#6a7b70;font-size:13px}
+.dots{display:flex;gap:5px}.dots i{width:10px;height:10px;border-radius:9px;background:#e0d8c2}.dots i.on{background:var(--main2)}.dots i.ok{background:var(--main)}
+.x{background:#eee6d3;border-radius:99px;width:36px;height:36px;font-size:18px}
+.npc{display:flex;gap:10px;align-items:flex-start}
+.face{font-size:46px;line-height:1}
+.bub{background:#fff;border-radius:18px;padding:12px 14px;box-shadow:0 2px 6px rgba(0,0,0,.07);flex:1}
+.bub .who{font-size:13px;color:#6a7b70}
+.bub .en{font-size:22px;font-weight:700;margin:2px 0}
+.bub .zh{font-size:15px;color:#6a7b70}
+.zhoff .zh{visibility:hidden}
+.ico{background:#eef6ef;border-radius:12px;padding:6px 10px;font-size:15px;margin-left:4px}
+.helper{display:flex;gap:8px;align-items:center;margin:12px 0 6px;min-height:52px}
+.helper img{height:52px}
+.helper div{background:#e8f4ec;border-radius:14px;padding:8px 12px;font-size:15px;flex:1}
+.ch{display:flex;flex-direction:column;gap:9px;margin-top:6px}
+.c{display:flex;align-items:center;background:#fff;border:2px solid #e5dcc6;border-radius:16px;overflow:hidden}
+.c .t{flex:1;text-align:left;padding:13px 14px;font-size:19px;font-weight:600;background:none}
+.c .t small[hidden]{display:none}
+.c .t small{display:block;font-size:14px;font-weight:400;color:#7a877e}
+.c .p{padding:0 14px;align-self:stretch;background:#f5f0e2;font-size:18px}
+.c.right{border-color:var(--main);background:#e7f5ec}
+.c.wrong{border-color:#d9764f;animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.say{display:none;margin-top:12px;gap:8px;flex-wrap:wrap;align-items:center}
+.say.on{display:flex}
+.say .ico{font-size:16px;padding:10px 14px}
+.say .rec{background:#fde6e0}
+.say .rec.live{background:#e8573a;color:#fff}
+.next{margin-top:14px;width:100%}
+.result{text-align:center;padding:8px 4px}
+.result .stars{font-size:46px;letter-spacing:6px;margin:8px 0}
+.result img{height:90px;margin:6px}
+.result p{font-size:17px;line-height:1.6}
+.result .big{margin:6px}
+.wordcard{font-size:30px;font-weight:800}
+</style>
+</head>
+<body>
+
+<!-- 首頁 -->
+<section id="home" class="screen on">
+  <div class="wrap">
+    <div class="hero">
+      <img src="img/buddy.webp" alt="">
+      <h1>田尾散步說英語<small>Walk &amp; Talk in Tianwei</small></h1>
+    </div>
+    <p class="lead">在田尾鄉一邊散步、一邊和遇到的人用英文聊天。走到每一站就能練一段對話，完成會有花精靈加入你的隊伍！<br><small>Walk around Tianwei, meet people and talk in English. Finish a stop and a flower sprite joins your team!</small></p>
+    <div class="mode" id="modeBox">
+      <b>走路方式 How to walk</b>
+      <div class="seg">
+        <button data-m="screen">📱 螢幕上走<small>點地圖就會走 Tap to walk</small></button>
+        <button data-m="real">👟 真的走路<small>手機計步 Real steps</small></button>
+      </div>
+      <p id="modeNote"></p>
+    </div>
+    <div class="levels" id="levels"></div>
+    <div class="how">
+      <b>怎麼玩 How to play</b><br>
+      1. 點地圖，小旅人就會走過去（電腦可用方向鍵）。<br>
+      2. 路上的 ⭐ 是單字，走過去就會念給你聽。<br>
+      3. 走到發光的站點，按「開始對話」。聽完選出正確的回答，再按 🎤 跟著說一次。<br>
+      ※ 選「👟 真的走路」時，要拿著手機真的走，走夠步數才會到下一站（App 要開著、螢幕亮著才會計步）。<br>
+      4. 不用網路也能玩：第一次開啟後，之後離線也能用。<br>
+      <small>Tap the map to walk. ⭐ = word. Reach a glowing stop and start talking. Works offline.</small>
+    </div>
+  </div>
+</section>
+
+<!-- 地圖 -->
+<section id="map" class="screen">
+  <canvas id="cv"></canvas>
+  <div class="hud">
+    <button class="pill" id="back">‹ 關卡</button>
+    <span class="sp"></span>
+    <button class="pill" id="modePill" aria-label="切換走路方式">📱</button>
+    <span class="pill" id="steps">👣 0</span>
+    <span class="pill" id="wordsN">⭐ 0</span>
+    <span class="pill" id="starsN">🌟 0</span>
+  </div>
+  <div id="toast"></div>
+  <div class="realbar" id="realBar" hidden></div>
+  <div class="bottom">
+    <button class="big alt" id="goNext">➜ 下一站</button>
+    <button class="big" id="talk" hidden>💬 開始對話 Talk</button>
+  </div>
+</section>
+
+<!-- 對話 -->
+<div class="sheet" id="dlg"><div class="panel" id="panel"></div></div>
+
+<script src="app.js"></script>
+</body>
+</html>

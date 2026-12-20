@@ -1,0 +1,10 @@
+{
+  "name": "田尾散步說英語 Walk & Talk in Tianwei",
+  "short_name": "散步說英語",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f6f1df",
+  "theme_color": "#2f7d5b",
+  "icons": [{"src": "img/icon.png", "sizes": "512x512", "type": "image/png"}]
+}
