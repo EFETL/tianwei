@@ -78,9 +78,9 @@ function renderHome() {
     b.className = 'lv' + (lv.open ? '' : ' soon');
     const n = lv.stations.length, d = Object.keys(lvSave(lv.id).done).length;
     b.innerHTML = `<span class="tag">${lv.open ? (d >= n && n ? '完成 ✓' : '開放') : '即將推出'}</span>
-      <b>${lv.name_zh}</b><span>${lv.name_en}<br>${lv.grade_zh}${n ? `・${n} 站` : ''}</span>
+      <b>${lv.name_zh}</b><span>${lv.name_en}${n ? `<br>${n} 站 stops` : ''}</span>
       ${lv.open ? `<div class="bar"><i style="width:${n ? d / n * 100 : 0}%"></i></div>` : ''}`;
-    b.onclick = () => lv.open ? openLevel(lv) : toast('這一級還在準備中，先玩「國小基礎」喔！');
+    b.onclick = () => lv.open ? openLevel(lv) : toast('這一級還在準備中，先玩「國小二三年級」喔！');
     box.appendChild(b);
   });
 }
@@ -614,7 +614,7 @@ function finishTalk() {
     <div style="font-size:20px;font-weight:700">${st.emoji} ${st.name_zh} 完成！</div>
     <div class="stars">${'🌟'.repeat(stars)}${'☆'.repeat(3 - stars)}</div>
     ${first ? `<img src="${sprite}" alt=""><p>一隻花精靈加入你的隊伍了！<br><small>A flower sprite joined your team!</small></p>` : `<p>再練一次，更熟了！</p>`}
-    <p>${nx ? `下一站：${nx.emoji} <b>${nx.name_zh}</b> ${nx.name_en}` : '🎉 國小基礎全部完成！'}</p>
+    <p>${nx ? `下一站：${nx.emoji} <b>${nx.name_zh}</b> ${nx.name_en}` : `🎉 ${LV.name_zh}全部完成！`}</p>
     <button class="big" id="again2">🔁 再練一次</button><button class="big alt" id="go2">${nx ? (isReal() ? stepsLeft(nx) ? `👟 出發！再走 ${stepsLeft(nx)} 步` : `➜ 回到 ${nx.name_zh}` : '➜ 走去下一站') : '回地圖'}</button></div>`;
   ding(true);
   $('again2').onclick = () => startTalk(st);

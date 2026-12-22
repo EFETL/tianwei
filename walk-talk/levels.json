@@ -4,9 +4,8 @@
   {
    "id": "e1",
    "open": true,
-   "name_zh": "國小基礎",
-   "name_en": "Elementary · Basic",
-   "grade_zh": "國小二～三年級",
+   "name_zh": "國小二三年級",
+   "name_en": "Grades 2–3",
    "stations": [
     {
      "id": "s1",
@@ -708,9 +707,8 @@
   {
    "id": "e2",
    "open": false,
-   "name_zh": "國小進階",
-   "name_en": "Elementary · Plus",
-   "grade_zh": "國小四～六年級",
+   "name_zh": "國小四到六年級",
+   "name_en": "Grades 4–6",
    "stations": [],
    "realSteps": 60
   },
@@ -719,34 +717,22 @@
    "open": false,
    "name_zh": "國中",
    "name_en": "Junior High",
-   "grade_zh": "國中會考程度",
    "stations": [],
    "realSteps": 60
   },
   {
-   "id": "g2",
+   "id": "hs",
    "open": false,
-   "name_zh": "英檢中級",
-   "name_en": "GEPT Intermediate",
-   "grade_zh": "中級",
-   "stations": [],
-   "realSteps": 60
-  },
-  {
-   "id": "g3",
-   "open": false,
-   "name_zh": "英檢中高級",
-   "name_en": "GEPT High-Intermediate",
-   "grade_zh": "中高級",
+   "name_zh": "高中",
+   "name_en": "Senior High",
    "stations": [],
    "realSteps": 60
   },
   {
    "id": "ad",
    "open": false,
-   "name_zh": "成人生活",
-   "name_en": "Adult Daily Life",
-   "grade_zh": "旅遊・生活會話",
+   "name_zh": "成人",
+   "name_en": "Adults",
    "stations": [],
    "realSteps": 60
   }
