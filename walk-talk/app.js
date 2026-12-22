@@ -31,8 +31,8 @@ function loadSave() {
   save.mode = save.mode || 'screen';      // 'screen' 螢幕上走｜'real' 真的走路（手機計步）
 }
 const isReal = () => save.mode === 'real';
-function lvSave(id) { const v = save.levels[id] = save.levels[id] || { done: {}, words: {}, steps: 0, pos: null }; v.real = v.real || {}; return v; }
-function persist() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch (e) {} }
+function lvSave(id) { const v = save.levels[id] = save.levels[id] || {}; v.done = v.done || {}; v.words = v.words || {}; v.real = v.real || {}; v.steps = v.steps || 0; v.pos = v.pos || null; return v; }
+function persist() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch (e) { if (!persist.warned) { persist.warned = true; toast('⚠️ 這個瀏覽器不能存進度，關掉後星星會不見。請不要用無痕模式。'); } } }
 
 function loadImg(src) { return new Promise(r => { const i = new Image(); i.onload = () => r(i); i.onerror = () => r(null); i.src = src; IMG[src] = i; }); }
 
@@ -244,7 +244,7 @@ function pickWords() {
   for (const w of S.words) {
     if (w.got || Math.hypot(w.x - S.hero.x, w.y - S.hero.y) > 40) continue;
     w.got = true; lvSave(LV.id).words[w.en] = 1; persist(); updHud();
-    ding(true); play(`audio/w_${slug(w.en)}.mp3`);
+    ding(true); if (!(Pocket.on && Pocket.remT)) play(`audio/w_${slug(w.en)}.mp3`);      // 口袋模式：不蓋掉「到了」
     toast(`<span class="wordcard">⭐ ${w.en}</span><br>${w.zh}`, true);
   }
 }
@@ -395,7 +395,7 @@ function realStep(n = 1) {
     const need = needSteps(nx), had = sv.real[nx.id] || 0;
     const got = sv.real[nx.id] = Math.min(need, had + n);
     const [A, B] = legOf(nx), f = got / need;
-    S.path = [{ x: A.x + (B.x - A.x) * f, y: A.y + (B.y - A.y) * f }];
+    if (got > had) S.path = [{ x: A.x + (B.x - A.x) * f, y: A.y + (B.y - A.y) * f }];      // 已經到了就不再拉回來，可以走去複習
     if (got >= need && had < need) {
       if (Pocket.on) pocketArrive(); else play('audio/sys_arrive.mp3');
       try { navigator.vibrate && navigator.vibrate([120, 80, 120]); } catch (e) {}
@@ -468,7 +468,7 @@ async function openPocket() {
   if (Pocket.on && !wake) { Pocket.note = NOTE_WAKE; updPocket(); }
 }
 function closePocket() {
-  endHold(); clearInterval(Pocket.remT); Pocket.on = false;
+  endHold(); clearInterval(Pocket.remT); Pocket.remT = 0; Pocket.on = false;
   $('pocket').classList.remove('on', 'arrive'); $('map').inert = false; updReal();
 }
 function pocketArrive() {          // 沒拿出來就每 12 秒再提醒一次，最多 3 次
@@ -500,11 +500,25 @@ document.addEventListener('visibilitychange', () => {
   if (document.visibilityState === 'visible') { Pocket.t0 = performance.now(); Pocket.note = '⚠️ 剛才螢幕關掉或離開過，那段路沒有計步。'; updPocket(); }
 });
 
-let wake = null;
-async function wakeOn() { try { if (navigator.wakeLock && !wake) { wake = await navigator.wakeLock.request('screen'); wake.addEventListener('release', () => { wake = null; }); } } catch (e) {} }
+let wake = null, wakeReq = null;
+const needWake = () => isReal() && $('map').classList.contains('on');
+function wakeOn() {                    // 同時只申請一個；拿到時已離開走路模式就馬上放掉，螢幕才不會一直亮
+  if (!navigator.wakeLock || wake) return Promise.resolve();
+  return wakeReq = wakeReq || (async () => {
+    try {
+      const lock = await navigator.wakeLock.request('screen');
+      if (!needWake()) { lock.release(); return; }
+      wake = lock;
+      lock.addEventListener('release', () => {
+        if (wake === lock) wake = null;
+        if (Pocket.on && document.visibilityState === 'visible') { Pocket.note = NOTE_WAKE; updPocket(); wakeOn(); }
+      });
+    } catch (e) {} finally { wakeReq = null; }
+  })();
+}
 function wakeOff() { try { wake && wake.release(); } catch (e) {} wake = null; }
-document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && isReal() && $('map').classList.contains('on')) wakeOn();
-  if (document.visibilityState === 'hidden') saveNow(); });
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && needWake()) wakeOn();
+  if (document.visibilityState === 'hidden') { saveNow(); stopListen(); stopRec(); Object.assign(Ped, { up: false, pend: 0, lastT: 0 }); } });      // 切到別的 App：停止收音，腳步重新起算
 function saveNow() { if (LV && $('map').classList.contains('on')) persistPos(); }
 addEventListener('pagehide', saveNow);
 
@@ -619,22 +633,43 @@ function noSpeech() {
   return navigator.onLine === false ? '📶 現在沒有網路，先用選的，再跟著說。' : '';
 }
 const norm = s => s.toLowerCase().replace(/[’‘]/g, "'").replace(/[^a-z0-9' ]+/g, ' ').replace(/\s+/g, ' ').trim();
-function answered(t, heard) {
+// 是非題常見的其他說法（沒說 yes/no 也算回答到）
+const SOFT = "maybe|probably|definitely|absolutely|of course|a little|a bit|a lot|only|just|once|sometimes|never|not|don't|can't|won't|didn't|haven't|sounds good|sorry|nothing|how much|can i|could you|let me";
+const answered = (t, heard) => !!matched(t, heard);
+function matched(t, heard) {          // 傳回答對的那一句，畫面就顯示那一句
   const say = norm(t.say).split(' '), q = new Set(say);
-  return heard.map(norm).some(h => {
+  return heard.find(raw => {
+    const h = norm(raw);
     const w = h.split(' ');
     if (!h || !/[a-z0-9]/.test(h) || (!t.echoOk && w.length >= 3 && w.length >= say.length * .7 && w.every(x => q.has(x)))) return false;      // 只是把題目念回來（或收到喇叭的聲音）
-    return t.any ? !new RegExp(`\\b(?:${t.no})\\b`).test(h) : new RegExp(`\\b(?:${t.ok})\\b`).test(h);
+    // 只說「不知道」不算；後面有說出理由（六個字以上）就算
+    const x = w.length >= 6 ? h.replace(/\b(?:don't know|no idea)\b/g, '') : h;
+    return t.any ? !new RegExp(`\\b(?:${t.no})\\b`).test(x) : new RegExp(`\\b(?:${t.ok}${/^yes\|/.test(t.ok) ? '|' + SOFT : ''})\\b`).test(h);
   });
 }
+// 把分段的辨識結果接起來。Android 有時會把同一段一再回傳（愈來愈長），重複的部分只留一次
+function joinParts(parts) {
+  let out = '';
+  for (const p of parts.map(x => x.trim()).filter(Boolean)) {
+    const a = norm(out), b = norm(p);
+    if (a && (b === a || b.startsWith(a + ' '))) out = p;
+    else if (!a || !(a.startsWith(b + ' ') && b.split(' ').length > 2)) out += (out ? ' ' : '') + p;
+  }
+  return out;
+}
 function listen() {
-  if (sr) { try { sr.r.stop(); } catch (e) {} return; }          // 再按一次＝說完了
+  if (sr) {                                                      // 再按一次＝說完了；有些手機不會回報結束，2 秒後自己收尾
+    const me = sr; if (me.stopping) return;
+    me.stopping = true; clearTimeout(me.timer); $('mic').textContent = '⏳ 等一下…';
+    try { me.r.stop(); } catch (e) {}
+    me.timer = setTimeout(() => { try { me.r.abort(); } catch (e) {} me.done(); }, 2000); return;
+  }
   if (!D || D.answered) return;
   player.pause();
   const me = sr = { r: new SR(), heard: [], err: '', talk: D, i: D.i }, r = me.r, b = $('mic');
   r.lang = 'en-US'; r.interimResults = true; r.maxAlternatives = 5; r.continuous = (LV.min || 1) >= 4;      // 國中以上要說比較長，中間停頓不結束，按一下才算說完
   b.classList.add('live'); b.textContent = '👂 我在聽…說完按這裡'; $('panel').classList.add('recording'); $('heard').textContent = '';
-  const done = () => {
+  const done = me.done = () => {
     if (sr !== me) return;
     clearTimeout(me.timer); sr = null;
     $('panel').classList.remove('recording'); b.classList.remove('live'); b.textContent = '🎤 再說一次';
@@ -642,7 +677,7 @@ function listen() {
   };
   r.onresult = e => {
     const all = [...e.results], n = Math.max(...all.map(x => x.length));
-    me.heard = Array.from({ length: n }, (_, k) => all.map(x => (x[k] || x[0]).transcript).join(' ').trim()).filter(Boolean);
+    me.heard = Array.from({ length: n }, (_, k) => joinParts(all.map(x => (x[k] || x[0]).transcript))).filter(Boolean);
     if (sr === me) $('heard').textContent = me.heard[0] ? '👂 ' + me.heard[0] : '';
   };
   r.onerror = e => { me.err = e.error; };
@@ -650,29 +685,30 @@ function listen() {
   me.timer = setTimeout(() => { try { r.stop(); } catch (e) {} setTimeout(() => { try { r.abort(); } catch (e) {} done(); }, 1500); }, r.continuous ? 30000 : 9000);   // 有些手機不會自己結束
   try { r.start(); } catch (e) { me.err = 'start'; done(); }
 }
-function stopListen() { if (!sr) return; const me = sr; sr = null; clearTimeout(me.timer); try { me.r.abort(); } catch (e) {} $('panel').classList.remove('recording'); }
+function stopListen() { if (!sr) return; const me = sr; sr = null; clearTimeout(me.timer); try { me.r.abort(); } catch (e) {} $('panel').classList.remove('recording'); const b = $('mic'); if (b) { b.classList.remove('live'); b.textContent = '🎤 再說一次'; } }
 function judge(me) {
   const t = D.st.turns[D.i], st = D.st, i = D.i, talk = D;
   const same = () => D === talk && D.i === i && !D.moving;
-  const said = norm(me.heard[0] || '').split(' ').filter(Boolean).length;
-  if (answered(t, me.heard) && said < (LV.min || 1) && !D.short) {      // 答到了但太短：鼓勵多說一點，只問一次，再說就過關
+  const hit = matched(t, me.heard), said = norm(hit || '').split(' ').filter(Boolean).length;
+  if (hit && said < (LV.min || 1) && !D.short) {      // 答到了但太短：鼓勵多說一點，只問一次，再說就過關
     D.short = true; showStarter();
-    $('heard').textContent = '👂 我聽到：' + me.heard[0];
+    $('heard').textContent = '👂 我聽到：' + hit;
     $('tip').textContent = '👍 聽懂了！再多說一點點，' + LV.tip;
     play('audio/sys_more.mp3'); return;
   }
-  if (answered(t, me.heard)) {
+  if (hit) {
     D.answered = true; ding(true);
     const j = t.choices.findIndex(c => c[2]), c = t.choices[j], src = `audio/${st.id}_t${i}_c${j}.mp3`;
     $('tip').textContent = ['太棒了！Great job!', '說得好！Well done!', '聽懂了！You did it!'][i % 3];
     $('spk').innerHTML = `<div class="heard" id="heard"></div><div class="model">${c[0]}<small>${c[1]}<br>${LV.min ? '參考說法' : '完整的說法'}${t.modelNote || ''}，想跟著說也可以</small></div><div class="row"><button class="ico" id="hearM">🔊 再聽一次</button></div>`;
-    $('heard').textContent = '👂 我聽到：' + me.heard[0];
-    $('hearM').onclick = () => play(src);                         // 想多聽幾次：停止自動往前，自己按
+    $('heard').textContent = '👂 我聽到：' + hit;
+    $('hearM').onclick = () => { talk.manual = i; play(src); };                         // 想多聽幾次：停止自動往前，自己按
     $('nextB').hidden = false; $('nextB').onclick = advance;
-    play('audio/sys_great.mp3').then(() => same() && play(src).then(() => setTimeout(() => { if (same() && (player.paused || player.ended)) advance(); }, 1500)));
+    play('audio/sys_great.mp3').then(() => same() && play(src).then(() => setTimeout(() => { if (same() && talk.manual !== i && document.visibilityState === 'visible' && (player.paused || player.ended)) advance(); }, 1500)));
     return;
   }
-  if (/not-allowed|service-not-allowed|audio-capture|language-not-supported|start/.test(me.err)) {
+  if (/^(audio-capture|start)$/.test(me.err)) return showChoices('🎤 麥克風暫時不能用，這題先用選的，下一題再試。');
+  if (/not-allowed|language-not-supported/.test(me.err)) {
     srOff = '🎤 不能使用麥克風，先用選的。要用說的，請允許麥克風再重開網頁。'; return showChoices(srOff);
   }
   if (me.err === 'network') return showChoices('📶 語音辨識連不上網路，這題先用選的。');
@@ -681,7 +717,7 @@ function judge(me) {
   if (++D.tries >= 2) { play('audio/sys_pick.mp3'); return showChoices('你很勇敢！沒關係，選一個你想說的。'); }
   showStarter();
   $('tip').textContent = got ? '很勇敢！再聽一次，再說說看。' : '我沒聽清楚，再說一次好嗎？';
-  play(got ? 'audio/sys_tryagain.mp3' : 'audio/sys_unclear.mp3').then(() => same() && !sr && !D.answered && play(`audio/${st.id}_t${i}_npc.mp3`));
+  play(got ? 'audio/sys_tryagain.mp3' : 'audio/sys_unclear.mp3').then(() => same() && !sr && !D.answered && !$('spk').hidden && play(`audio/${st.id}_t${i}_npc.mp3`));
 }
 function showStarter() { $('starter').textContent = D.st.turns[D.i].start || ''; }
 function help() {
@@ -705,9 +741,9 @@ function setupRec() {
       me.mr.ondataavailable = e => chunks.push(e.data);
       me.mr.onstop = () => {
         if (!me.keep) return;                                // 換題或關閉：丟掉，不播
+        if (D !== talk || !b.isConnected || rec) return;     // 對話已關閉或換題
         if (recUrl) URL.revokeObjectURL(recUrl);
         const url = recUrl = URL.createObjectURL(new Blob(chunks, { type: me.mr.mimeType || (chunks[0] && chunks[0].type) || '' }));
-        if (D !== talk || !b.isConnected || rec) return;     // 對話已關閉或換題
         const p = $('playMe'); p.hidden = false; p.onclick = () => play(url); play(url);
       };
       me.mr.start(); b.classList.add('live'); b.textContent = '⏹ 說完按這裡';

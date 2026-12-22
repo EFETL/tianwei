@@ -205,7 +205,7 @@
        "hint": "color 是「顏色」。",
        "pic": "🌹",
        "start": "It's …",
-       "ok": "red|read|rad"
+       "ok": "red|read|rad|pink|yellow|orange|white|purple|blue|green"
       },
       {
        "say": "Do you like flowers?",
@@ -331,7 +331,7 @@
        "hint": "weather 是「天氣」，sunny 是「晴朗的」。",
        "start": "It's …",
        "pic": "☀️",
-       "ok": "sunny|sonny|sun|hot|warm|nice|good|great|fine"
+       "ok": "sunny|sonny|sun|hot|warm|nice|good|great|fine|rain|raining|rainy|cloudy|cool|cold|windy|bad|not"
       },
       {
        "say": "Is it hot today?",
@@ -458,7 +458,7 @@
        "hint": "want 是「想要」，回答 I want…",
        "start": "I want …",
        "pic": "🌵",
-       "ok": "cactus|cactuses|cacti|catus|flowers?|plants?|trees?|roses?|want|like|please|this|that|one"
+       "ok": "cactus|cactuses|cacti|catus|flowers?|plants?|trees?|roses?|want|like|please|this|that|one|nothing|looking|thanks?|thank"
       },
       {
        "say": "It's fifty dollars. OK?",
@@ -482,7 +482,7 @@
        ],
        "hint": "付錢的時候可以說 Here you are.（給你）",
        "start": "OK. …",
-       "ok": "yes|yeah|yep|yup|sure|ok|okay|no|nope|here|thanks?|thank"
+       "ok": "yes|yeah|yep|yup|sure|ok|okay|no|nope|here|thanks?|thank|dollars|money"
       },
       {
        "say": "Here's your cactus. Have a nice day!",
@@ -607,7 +607,7 @@
        ],
        "hint": "想說「我會」，可以回答 Yes, I can.",
        "start": "Yes, …",
-       "ok": "yes|yeah|yep|yup|sure|ok|okay|no|nope|i can|jump|can't|cannot"
+       "ok": "yes|yeah|yep|yup|sure|ok|okay|no|nope|i can|jump|can't|cannot|can"
       },
       {
        "say": "Do you want to take a picture?",
@@ -683,7 +683,7 @@
        ],
        "hint": "想說「我餓了」，可以回答 Yes, I am.",
        "start": "Yes, …",
-       "ok": "yes|yeah|yep|yup|sure|ok|okay|no|nope|i am|i'm|hungry|angry|not|hello|hi|good evening"
+       "ok": "yes|yeah|yep|yup|sure|ok|okay|no|nope|i am|i'm|hungry|angry|not|hello|hi|good evening|little"
       },
       {
        "say": "What food do you like?",
@@ -873,7 +873,7 @@
        "modelNote": "（換成你的答案也可以）"
       },
       {
-       "say": "Do you want a map?",
+       "say": "Would you like a map?",
        "zh": "你想要一張地圖嗎？",
        "choices": [
         [
@@ -946,7 +946,7 @@
        ],
        "hint": "題目是問：嗨！你在做什麼？",
        "start": "I'm …",
-       "ok": "looking|watching|walking|talking|visiting|taking|playing|seeing|smelling|learning|standing|practicing|speaking|studying|flowers?"
+       "ok": "looking|watching|walking|talking|visiting|taking|playing|seeing|smelling|learning|standing|practicing|speaking|studying|flowers?|nothing|shopping|helping|eating|drinking|waiting|buying|resting|running|sitting|reading"
       },
       {
        "say": "Which do you like better, roses or sunflowers?",
@@ -970,7 +970,7 @@
        ],
        "hint": "題目是問：玫瑰和向日葵，你比較喜歡哪一種？",
        "start": "I like …",
-       "ok": "roses?|sunflowers?|sun flowers?|both|red|yellow",
+       "ok": "roses?|sunflowers?|sun flowers?|both|red|yellow|either|neither|yellow|pink",
        "pic": "🌹🌻"
       },
       {
@@ -995,7 +995,7 @@
        ],
        "hint": "題目是問：你可以幫我澆花嗎？",
        "start": "Sure! I …",
-       "ok": "yes|yeah|yep|yup|sure|ok|okay|no|nope|i can|help|of course|can't|sorry"
+       "ok": "yes|yeah|yep|yup|sure|ok|okay|no|nope|i can|help|of course|can't|sorry|can|bottle|where"
       },
       {
        "say": "What do flowers need?",
@@ -1100,8 +1100,8 @@
        "modelNote": "（換成你的答案也可以）"
       },
       {
-       "say": "How many people are there in your family?",
-       "zh": "你家有幾個人？",
+       "say": "I'm here with my family. How many people are there in your family?",
+       "zh": "我和家人一起來。你家有幾個人？",
        "choices": [
         [
          "There are four people in my family.",
@@ -1119,7 +1119,7 @@
          0
         ]
        ],
-       "hint": "題目是問：你家有幾個人？",
+       "hint": "題目是問：我和家人一起來。你家有幾個人？",
        "start": "There are …",
        "ok": "one|two|to|too|three|four|for|five|six|seven|eight|nine|ten|[0-9]+"
       },
@@ -1302,8 +1302,8 @@
      ],
      "turns": [
       {
-       "say": "Hi! What's your favorite subject?",
-       "zh": "嗨！你最喜歡哪個科目？",
+       "say": "Hi! I'm Kiki. What's your favorite subject?",
+       "zh": "嗨！我是 Kiki。你最喜歡哪個科目？",
        "choices": [
         [
          "My favorite subject is English.",
@@ -1321,9 +1321,9 @@
          0
         ]
        ],
-       "hint": "題目是問：嗨！你最喜歡哪個科目？",
+       "hint": "題目是問：嗨！我是 Kiki。你最喜歡哪個科目？",
        "start": "My favorite subject is …",
-       "ok": "english|math|maths|mathematics|science|art|arts|music|pe|p e|gym|history|chinese|social|computer|sports?|taiwanese"
+       "ok": "english|math|maths|mathematics|science|art|arts|music|pe|p e|gym|history|chinese|social|computer|sports?|taiwanese|any|none|nothing|reading|writing|lunch|recess"
       },
       {
        "say": "What are you good at?",
@@ -1352,8 +1352,8 @@
        "modelNote": "（換成你的答案也可以）"
       },
       {
-       "say": "Did you go swimming last summer?",
-       "zh": "你上個夏天有去游泳嗎？",
+       "say": "I'm good at swimming. Did you go swimming last summer?",
+       "zh": "我很會游泳。你去年夏天有去游泳嗎？",
        "choices": [
         [
          "Yes, I did. It was fun.",
@@ -1371,7 +1371,7 @@
          0
         ]
        ],
-       "hint": "題目是問：你上個夏天有去游泳嗎？",
+       "hint": "題目是問：我很會游泳。你去年夏天有去游泳嗎？",
        "start": "Yes, I …",
        "ok": "yes|yeah|yep|yup|sure|ok|okay|no|nope|i did|didn't|went|fun|swim|not"
       },
@@ -1505,7 +1505,7 @@
       },
       {
        "say": "How's the food?",
-       "zh": "好吃嗎？",
+       "zh": "食物的味道怎麼樣？",
        "choices": [
         [
          "It's delicious!",
@@ -1523,7 +1523,7 @@
          0
         ]
        ],
-       "hint": "題目是問：好吃嗎？",
+       "hint": "題目是問：食物的味道怎麼樣？",
        "start": "It's …",
        "ok": "delicious|good|great|yummy|nice|tasty|sweet|salty|sour|hot|spicy|love|like|wonderful|amazing|ok|okay|bad|best"
       }
@@ -1589,7 +1589,7 @@
        ],
        "hint": "題目是問：嗨！你以前來過田尾嗎？",
        "start": "Yes, I have. …",
-       "ok": "yes|yeah|yep|yup|sure|ok|okay|no|nope|have|haven't|never|been|came|first time|once|twice"
+       "ok": "yes|yeah|yep|yup|sure|ok|okay|no|nope|have|haven't|never|been|came|first time|once|twice|there|ago|last"
       },
       {
        "say": "How did you get here today?",
@@ -1613,7 +1613,7 @@
        ],
        "hint": "題目是問：你今天怎麼來的？",
        "start": "I came here by …",
-       "ok": "by|bus|car|train|bicycle|scooter|motorcycle|walk|walked|foot|drove|took|rode|road|taxi|mrt"
+       "ok": "by|bus|car|train|bicycle|scooter|motorcycle|walk|walked|foot|drove|took|rode|road|taxi|mrt|nobody|family|friends?|bike|metro|high speed|parents?|dad|mom"
       },
       {
        "say": "What do you want to see here, and why?",
@@ -1637,7 +1637,7 @@
        ],
        "hint": "題目是問：你想在這裡看什麼？為什麼？",
        "start": "I want to see …",
-       "ok": "flowers?|garden|gardens|temple|market|plants?|trees?|food|want to|like to"
+       "ok": "flowers?|garden|gardens|temple|market|plants?|trees?|food|want to|like to|animals?|people|want|see|like|butterfly|butterflies|houses?|shops?|streets?|nothing|everything|because"
       },
       {
        "say": "If it rains, what will you do?",
@@ -1715,7 +1715,7 @@
        ],
        "hint": "題目是問：你最喜歡哪個季節？為什麼？",
        "start": "I like …",
-       "ok": "spring|summer|fall|autumn|winter"
+       "ok": "spring|summer|fall|autumn|winter|season|seasons|all|weather|hot|cold|warm|cool"
       },
       {
        "say": "Have you ever planted anything?",
@@ -1763,7 +1763,7 @@
        ],
        "hint": "題目是問：你覺得我為什麼要幫這些花澆水？",
        "start": "Because they …",
-       "ok": "water|grow|need|hot|sun|dry|thirsty|die|healthy|cool"
+       "ok": "water|grow|need|hot|sun|dry|thirsty|die|healthy|cool|rain|because|beautiful|pretty|love|live|alive|like|job|summer"
       },
       {
        "say": "Be careful! The ground is wet. What should we do?",
@@ -1787,7 +1787,7 @@
        ],
        "hint": "題目是問：小心！地上是溼的。我們應該怎麼做？",
        "start": "We should …",
-       "ok": "slow|slowly|careful|carefully|walk|should|shoes|watch|hold|stop|run|wait|clean|dry"
+       "ok": "slow|slowly|careful|carefully|walk|should|shoes|watch|hold|stop|run|wait|clean|dry|step|over|around|away|stay|sit|dry|mop|help|not run"
       }
      ]
     },
@@ -1868,8 +1868,8 @@
        "ok": "yes|yeah|yep|yup|sure|ok|okay|no|nope|live|them|with|visit|grandma|grandpa|don't"
       },
       {
-       "say": "How often do you exercise?",
-       "zh": "你多久運動一次？",
+       "say": "I go for a walk every morning. How often do you exercise?",
+       "zh": "我每天早上散步。你多久運動一次？",
        "choices": [
         [
          "I exercise three times a week.",
@@ -1887,9 +1887,9 @@
          0
         ]
        ],
-       "hint": "題目是問：你多久運動一次？",
+       "hint": "題目是問：我每天早上散步。你多久運動一次？",
        "start": "I exercise …",
-       "ok": "every|day|week|once|twice|times?|never|always|usually|sometimes|seldom|month|daily|weekends?"
+       "ok": "every|day|week|once|twice|times?|never|always|usually|sometimes|seldom|month|daily|weekends?|don't|only|class|month|always|morning|night|not|once|hardly|rarely|often"
       },
       {
        "say": "People look at their phones too much. What do you think?",
@@ -1913,7 +1913,7 @@
        ],
        "hint": "題目是問：大家看手機的時間太長了。你覺得呢？",
        "start": "I think …",
-       "ok": "agree|disagree|should|because|right|true|time|eyes|yes|no|bad|useful|need"
+       "ok": "agree|disagree|should|because|right|true|time|eyes|yes|no|bad|useful|need|me too|too much|phones?|think|maybe|good|not|same"
       }
      ]
     },
@@ -1991,7 +1991,7 @@
        ],
        "hint": "題目是問：是你自己要的，還是要送人？",
        "start": "It's for …",
-       "ok": "for|me|friends?|teacher|mom|mother|dad|father|gift|present|birthday"
+       "ok": "for|me|friends?|teacher|mom|mother|dad|father|gift|present|birthday|both|us|sister|brother|grandma|grandpa|family|it's"
       },
       {
        "say": "This one is bigger, but that one is cheaper. Which one will you choose?",
@@ -2015,11 +2015,11 @@
        ],
        "hint": "題目是問：這盆比較大，但那盆比較便宜。你會選哪一盆？",
        "start": "I'll take …",
-       "ok": "cheaper|cheap|bigger|big|this|that|first|second|smaller|small|both"
+       "ok": "cheaper|cheap|bigger|big|this|that|first|second|smaller|small|both|neither|none|other|expensive|size|don't"
       },
       {
-       "say": "If you buy two, you can get a discount. Would you like another one?",
-       "zh": "買兩盆有折扣。你要再買一盆嗎？",
+       "say": "Good choice! If you buy two, you can get a discount. Would you like another one?",
+       "zh": "選得好！買兩盆有折扣。你要再買一盆嗎？",
        "choices": [
         [
          "No, thanks. I'll just take one.",
@@ -2037,7 +2037,7 @@
          0
         ]
        ],
-       "hint": "題目是問：買兩盆有折扣。你要再買一盆嗎？",
+       "hint": "題目是問：選得好！買兩盆有折扣。你要再買一盆嗎？",
        "start": "No, thanks. I'll …",
        "ok": "yes|yeah|yep|yup|sure|ok|okay|no|nope|take|another|good|idea|enough|thanks?|thank|great|just|one|two"
       }
@@ -2096,8 +2096,8 @@
        "modelNote": "（換成你的答案也可以）"
       },
       {
-       "say": "I'm nervous about my English speech. What should I do?",
-       "zh": "英文演講讓我很緊張。我該怎麼辦？",
+       "say": "I have an English speech next week, and I'm nervous. What should I do?",
+       "zh": "我下週有英文演講，好緊張。我該怎麼辦？",
        "choices": [
         [
          "You should practice in front of a mirror.",
@@ -2115,9 +2115,9 @@
          0
         ]
        ],
-       "hint": "題目是問：英文演講讓我很緊張。我該怎麼辦？",
+       "hint": "題目是問：我下週有英文演講，好緊張。我該怎麼辦？",
        "start": "You should …",
-       "ok": "should|practice|practise|relax|breath|breathe|try|don't|can|worry|mirror|believe|calm"
+       "ok": "should|practice|practise|relax|breath|breathe|try|don't|can|worry|mirror|believe|calm|give up|ask|speak|read|listen|water|smile|fine|think|do|teacher|friends?"
       },
       {
        "say": "Would you like to ride bikes with me this Saturday?",
@@ -2144,8 +2144,8 @@
        "ok": "yes|yeah|yep|yup|sure|ok|okay|no|nope|love|i'd|like to|sorry|busy|can't|great|good|time|have to"
       },
       {
-       "say": "What do you want to be in the future? Why?",
-       "zh": "你將來想做什麼？為什麼？",
+       "say": "By the way, what do you want to be in the future? Why?",
+       "zh": "對了，你將來想做什麼？為什麼？",
        "choices": [
         [
          "I want to be a doctor because I like helping people.",
@@ -2163,7 +2163,7 @@
          0
         ]
        ],
-       "hint": "題目是問：你將來想做什麼？為什麼？",
+       "hint": "題目是問：對了，你將來想做什麼？為什麼？",
        "start": "I want to be …",
        "any": true,
        "no": "don't know|no idea|told me|baby",
@@ -2199,7 +2199,7 @@
      "turns": [
       {
        "say": "Welcome! Are you ready to order?",
-       "zh": "歡迎！可以點餐了嗎？",
+       "zh": "歡迎！準備好點餐了嗎？",
        "choices": [
         [
          "Yes. I'd like fried chicken and a cup of tea.",
@@ -2217,9 +2217,9 @@
          0
         ]
        ],
-       "hint": "題目是問：歡迎！可以點餐了嗎？",
+       "hint": "題目是問：歡迎！準備好點餐了嗎？",
        "start": "Yes. I'd like …",
-       "ok": "yes|yeah|yep|yup|sure|ok|okay|no|nope|like|want|have|please|chicken|noodles?|rice|not yet|minute"
+       "ok": "yes|yeah|yep|yup|sure|ok|okay|no|nope|like|want|have|please|chicken|noodles?|rice|not yet|minute|looking|order|think|wait|menu|see"
       },
       {
        "say": "We also have fried noodles. Would you like some?",
@@ -2243,7 +2243,7 @@
        ],
        "hint": "題目是問：我們也有炒麵。你要來一份嗎？",
        "start": "Yes, I'll …",
-       "ok": "yes|yeah|yep|yup|sure|ok|okay|no|nope|have|like|please|thanks?|thank|full|some|one"
+       "ok": "yes|yeah|yep|yup|sure|ok|okay|no|nope|have|like|please|thanks?|thank|full|some|one|sounds|good|great|much|try|delicious"
       },
       {
        "say": "What do you think of night markets?",
@@ -2471,7 +2471,7 @@
      "turns": [
       {
        "say": "Would you like to be a farmer? Why or why not?",
-       "zh": "你想當農夫嗎？為什麼？",
+       "zh": "你想當農夫嗎？為什麼想，或為什麼不想？",
        "choices": [
         [
          "No, because the work is hard, but I respect farmers.",
@@ -2489,7 +2489,7 @@
          0
         ]
        ],
-       "hint": "題目是問：你想當農夫嗎？為什麼？",
+       "hint": "題目是問：你想當農夫嗎？為什麼想，或為什麼不想？",
        "start": "No, because … / Yes, because …",
        "any": true,
        "no": "don't know|no idea|at home|next to the river",
@@ -2755,11 +2755,11 @@
        ],
        "hint": "題目是問：嗨！你比較喜歡網購還是到店裡買？為什麼？",
        "start": "I prefer …",
-       "ok": "online|on line|stores?|shops?|both|internet"
+       "ok": "online|on line|stores?|shops?|both|internet|neither|shopping|both|website|phone|try"
       },
       {
-       "say": "Some shops no longer give out plastic bags. Is that a good idea?",
-       "zh": "有些商店不再提供塑膠袋。這是好主意嗎？",
+       "say": "Some shops no longer give out free plastic bags. Is that a good idea?",
+       "zh": "有些商店不再免費提供塑膠袋。這是好主意嗎？",
        "choices": [
         [
          "Yes, because it reduces waste and protects the environment.",
@@ -2777,15 +2777,15 @@
          0
         ]
        ],
-       "hint": "題目是問：有些商店不再提供塑膠袋。這是好主意嗎？",
+       "hint": "題目是問：有些商店不再免費提供塑膠袋。這是好主意嗎？",
        "start": "Yes, because … / No, because …",
        "any": true,
        "no": "don't know|no idea|chair|train",
        "modelNote": "（換成你的答案也可以）"
       },
       {
-       "say": "A customer is unhappy because her plant died. What should I say to her?",
-       "zh": "有位客人因為植物死了不開心。我該對她說什麼？",
+       "say": "A customer is unhappy because her plant died. What should I do?",
+       "zh": "有位客人因為植物死了不開心。我該怎麼做？",
        "choices": [
         [
          "You could say you're sorry to hear that and help her choose another plant.",
@@ -2803,7 +2803,7 @@
          0
         ]
        ],
-       "hint": "題目是問：有位客人因為植物死了不開心。我該對她說什麼？",
+       "hint": "題目是問：有位客人因為植物死了不開心。我該怎麼做？",
        "start": "You could say …",
        "any": true,
        "no": "don't know|no idea|plane|turn left",
@@ -3145,7 +3145,7 @@
        "choices": [
         [
          "Hi, I'd like some information about the gardens.",
-         "你好，我想要一些花園的資訊。",
+         "你好，我想了解一下這裡的花園。",
          1
         ],
         [
@@ -3187,7 +3187,7 @@
        ],
        "hint": "題目是問：你打算待多久？",
        "start": "Just for …",
-       "ok": "days?|hours?|weeks?|morning|afternoon|evening|tonight|today|tomorrow|until|one|two|three|half|nights?"
+       "ok": "days?|hours?|weeks?|morning|afternoon|evening|tonight|today|tomorrow|until|one|two|three|half|nights?|not sure|not long|depends|maybe|month|year|don't know|few|train|noon"
       },
       {
        "say": "Would you prefer to walk around or rent a bike?",
@@ -3211,7 +3211,7 @@
        ],
        "hint": "題目是問：你想走路逛逛，還是租腳踏車？",
        "start": "I'd like to …",
-       "ok": "walk|walking|bike|bikes|bicycle|rent|car|drive|either|both"
+       "ok": "walk|walking|bike|bikes|bicycle|rent|car|drive|either|both|neither|bus|taxi|scooter|drive|foot|don't"
       },
       {
        "say": "Is there anything else you'd like to know?",
@@ -3271,7 +3271,7 @@
        "choices": [
         [
          "Yes, I have a few on my balcony.",
-         "有，我陽台上有幾盆。",
+         "有啊，我在陽台種了幾盆。",
          1
         ],
         [
@@ -3287,7 +3287,7 @@
        ],
        "hint": "題目是問：你好！你對種植物有興趣嗎？",
        "start": "Yes, I have …",
-       "ok": "yes|yeah|yep|yup|sure|ok|okay|no|nope|have|like|love|balcony|garden|not|never|interested|few"
+       "ok": "yes|yeah|yep|yup|sure|ok|okay|no|nope|have|like|love|balcony|garden|not|never|interested|few|definitely|grow|vegetables|really|try|kill"
       },
       {
        "say": "If you bought a plant, would you keep it indoors or outdoors?",
@@ -3315,7 +3315,7 @@
       },
       {
        "say": "This plant usually needs watering twice a week. Would that work for you?",
-       "zh": "這種植物通常一星期要澆兩次水。你可以嗎？",
+       "zh": "這種植物通常一星期要澆兩次水。這樣你方便嗎？",
        "choices": [
         [
          "That's fine. I can do that.",
@@ -3333,9 +3333,9 @@
          0
         ]
        ],
-       "hint": "題目是問：這種植物通常一星期要澆兩次水。你可以嗎？",
+       "hint": "題目是問：這種植物通常一星期要澆兩次水。這樣你方便嗎？",
        "start": "That's …",
-       "ok": "yes|yeah|yep|yup|sure|ok|okay|no|nope|fine|good|great|problem|can|easy|perfect|busy|forget|work|works"
+       "ok": "yes|yeah|yep|yup|sure|ok|okay|no|nope|fine|good|great|problem|can|easy|perfect|busy|forget|work|works|once|probably|could|mom|wife|husband|travel|remember|try"
       },
       {
        "say": "Do you have any questions about this plant?",
@@ -3359,7 +3359,7 @@
        ],
        "hint": "題目是問：關於這盆植物，你有什麼想問的嗎？",
        "start": "Yes. How …",
-       "ok": "yes|yeah|yep|yup|sure|ok|okay|no|nope|how|what|when|where|does|can|is it|nothing|thanks?|thank|that's all|should"
+       "ok": "yes|yeah|yep|yup|sure|ok|okay|no|nope|how|what|when|where|does|can|is it|nothing|thanks?|thank|that's all|should|really|why|which|big|name|will|do i"
       }
      ]
     },
@@ -3416,8 +3416,8 @@
        "modelNote": "（換成你的答案也可以）"
       },
       {
-       "say": "What is your hometown like?",
-       "zh": "你的家鄉是什麼樣子？",
+       "say": "By the way, what is your hometown like?",
+       "zh": "對了，你的家鄉是什麼樣子？",
        "choices": [
         [
          "It's a small town near the sea.",
@@ -3435,15 +3435,15 @@
          0
         ]
        ],
-       "hint": "題目是問：你的家鄉是什麼樣子？",
+       "hint": "題目是問：對了，你的家鄉是什麼樣子？",
        "start": "It's a …",
        "any": true,
        "no": "don't know|no idea|cup of tea|broken",
        "modelNote": "（換成你的答案也可以）"
       },
       {
-       "say": "How do you stay healthy?",
-       "zh": "你怎麼保持健康？",
+       "say": "I walk around the temple every morning. How do you stay healthy?",
+       "zh": "我每天早上在廟附近散步。你怎麼保持健康？",
        "choices": [
         [
          "I take a walk every evening.",
@@ -3461,7 +3461,7 @@
          0
         ]
        ],
-       "hint": "題目是問：你怎麼保持健康？",
+       "hint": "題目是問：我每天早上在廟附近散步。你怎麼保持健康？",
        "start": "I …",
        "any": true,
        "no": "don't know|no idea|hotel|hospital",
@@ -3473,7 +3473,7 @@
        "choices": [
         [
          "Thank you. I practice speaking a little every day.",
-         "謝謝，我每天都會練習說一點。",
+         "謝謝，我每天都會花一點時間練習說英文。",
          1
         ],
         [
@@ -3523,7 +3523,7 @@
      "turns": [
       {
        "say": "Hi there! Are you looking for anything special?",
-       "zh": "你好！你在找什麼特別的東西嗎？",
+       "zh": "你好！有特別想找什麼嗎？",
        "choices": [
         [
          "I'm looking for a gift for a friend.",
@@ -3541,9 +3541,9 @@
          0
         ]
        ],
-       "hint": "題目是問：你好！你在找什麼特別的東西嗎？",
+       "hint": "題目是問：你好！有特別想找什麼嗎？",
        "start": "I'm looking for …",
-       "ok": "yes|yeah|yep|yup|sure|ok|okay|no|nope|gift|present|looking|flowers?|plants?|want|need|something|browsing|for|cactus"
+       "ok": "yes|yeah|yep|yup|sure|ok|okay|no|nope|gift|present|looking|flowers?|plants?|want|need|something|browsing|for|cactus|roses?|trees?|cheap|pot|pots|for|orchids?|just"
       },
       {
        "say": "What's your budget?",
@@ -3567,7 +3567,7 @@
        ],
        "hint": "題目是問：你的預算是多少？",
        "start": "Around …",
-       "ok": "hundred|thousand|dollars|[0-9]+|around|about|under|less|more|nt|fifty|cheap|limit"
+       "ok": "hundred|thousand|dollars|[0-9]+|around|about|under|less|more|nt|fifty|cheap|limit|limited|don't|no|not|any|budget|money|one|two|three|four|five|six|ten|twenty"
       },
       {
        "say": "How about this gift box? Shall I wrap it for you?",
@@ -3591,7 +3591,7 @@
        ],
        "hint": "題目是問：這個禮盒怎麼樣？要幫你包裝嗎？",
        "start": "Yes, please. …",
-       "ok": "yes|yeah|yep|yup|sure|ok|okay|no|nope|please|great|thanks?|thank|need|nice|fine|wrap"
+       "ok": "yes|yeah|yep|yup|sure|ok|okay|no|nope|please|great|thanks?|thank|need|nice|fine|wrap|blue|red|color|colour|how much|pretty|beautiful|like"
       },
       {
        "say": "Would you like to pay in cash or by card?",
@@ -3667,7 +3667,7 @@
        ],
        "hint": "題目是問：不好意思！可以幫我們拍張合照嗎？",
        "start": "Sure! …",
-       "ok": "yes|yeah|yep|yup|sure|ok|okay|no|nope|cheese|of course|problem|love to|happy|ready"
+       "ok": "yes|yeah|yep|yup|sure|ok|okay|no|nope|cheese|of course|problem|love to|happy|ready|hurry|smile|camera|phone|can"
       },
       {
        "say": "By the way, where are you heading?",
@@ -3691,7 +3691,7 @@
        ],
        "hint": "題目是問：對了，你要去哪裡？",
        "start": "I'm …",
-       "ok": "market|temple|garden|shop|station|bus|restroom|toilet|parking|hotel|flowers?|find|looking for|center|home|not lost|no"
+       "ok": "market|temple|garden|shop|station|bus|restroom|toilet|parking|hotel|flowers?|find|looking for|center|home|not lost|no|nowhere|walking|store|to the|going to the|go to|just|restaurant|lunch|dinner|around|not sure|don't know|farm|highway|road"
       },
       {
        "say": "Let's check the map together. Do you have one on your phone?",
@@ -3715,7 +3715,7 @@
        ],
        "hint": "題目是問：我們一起看地圖吧。你的手機上有地圖嗎？",
        "start": "Yes, I do. …",
-       "ok": "yes|yeah|yep|yup|sure|ok|okay|no|nope|i do|don't|here|have|battery|sorry"
+       "ok": "yes|yeah|yep|yup|sure|ok|okay|no|nope|i do|don't|here|have|battery|sorry|let me|check|google|charge|open"
       },
       {
        "say": "Would you like me to show you the way?",
@@ -3739,7 +3739,7 @@
        ],
        "hint": "題目是問：要我帶你去嗎？",
        "start": "Yes, please. …",
-       "ok": "yes|yeah|yep|yup|sure|ok|okay|no|nope|kind|thanks?|thank|please|nice|great|fine|appreciate"
+       "ok": "yes|yeah|yep|yup|sure|ok|okay|no|nope|kind|thanks?|thank|please|nice|great|fine|appreciate|could|direction|direction|myself|can|map|far"
       }
      ]
     },
@@ -3764,13 +3764,13 @@
        "過敏的"
       ],
       [
-       "bill",
-       "帳單"
+       "chopsticks",
+       "筷子"
       ]
      ],
      "turns": [
       {
-       "say": "Good evening! Is this for here or to go?",
+       "say": "Good evening! For here or to go?",
        "zh": "您好！內用還是外帶？",
        "choices": [
         [
@@ -3791,7 +3791,7 @@
        ],
        "hint": "題目是問：您好！內用還是外帶？",
        "start": "For …",
-       "ok": "for here|for hear|to go|take out|takeout|take away|stay|eat in|here please"
+       "ok": "for here|for hear|to go|take out|takeout|take away|stay|eat in|here please|here|home|eat|bring|bag"
       },
       {
        "say": "What can I get for you?",
@@ -3848,8 +3848,8 @@
        "zh": "謝謝你告訴我。還需要什麼嗎？",
        "choices": [
         [
-         "Could I have the bill, please?",
-         "可以幫我結帳嗎？",
+         "Could I have some chopsticks, please?",
+         "可以給我一雙筷子嗎？",
          1
         ],
         [
@@ -3865,7 +3865,7 @@
        ],
        "hint": "題目是問：謝謝你告訴我。還需要什麼嗎？",
        "start": "Could I …",
-       "ok": "yes|yeah|yep|yup|sure|ok|okay|no|nope|great|good|delicious|nice|bill|check|fine|thanks?|thank|full|please|water|enough|wonderful|perfect|that's all|could|can|that's it|nothing"
+       "ok": "yes|yeah|yep|yup|sure|ok|okay|no|nope|great|good|delicious|nice|bill|check|fine|thanks?|thank|full|please|water|enough|wonderful|perfect|that's all|could|can|that's it|nothing|how much|total|pay|chopsticks|spoon|napkins?|tissue|tea|drink|spicy|less|bag"
       }
      ]
     }
