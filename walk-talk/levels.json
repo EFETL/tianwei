@@ -159,12 +159,12 @@
      ],
      "turns": [
       {
-       "say": "Look! These are flowers.",
-       "zh": "你看！這些是花。",
+       "say": "Look at my flowers! Are they pretty?",
+       "zh": "看看我的花！漂亮嗎？",
        "choices": [
         [
-         "Wow! They are pretty!",
-         "哇！它們好漂亮！",
+         "Yes, they are pretty!",
+         "是的，它們很漂亮！",
          1
         ],
         [
@@ -178,7 +178,9 @@
          0
         ]
        ],
-       "hint": "看到漂亮的花，你會說什麼？"
+       "hint": "pretty 是「漂亮的」。",
+       "start": "Yes, …",
+       "ok": "yes|yeah|yep|yup|sure|ok|okay|no|nope|pretty|beautiful|nice|wow|good|great|love|like|cute"
       },
       {
        "say": "What color is this flower?",
@@ -201,7 +203,9 @@
         ]
        ],
        "hint": "color 是「顏色」。",
-       "pic": "🌹"
+       "pic": "🌹",
+       "start": "It's …",
+       "ok": "red|read|rad"
       },
       {
        "say": "Do you like flowers?",
@@ -223,7 +227,9 @@
          0
         ]
        ],
-       "hint": "想說「喜歡」，可以回答 Yes, I do."
+       "hint": "想說「喜歡」，可以回答 Yes, I do.",
+       "start": "Yes, …",
+       "ok": "yes|yeah|yep|yup|sure|ok|okay|no|nope|i do|like|love|don't|not"
       },
       {
        "say": "How many flowers can you see?",
@@ -246,9 +252,12 @@
         ]
        ],
        "hint": "How many 是問「幾個」，要回答數字。",
-       "pic": "🌼🌼🌼🌼🌼"
+       "pic": "🌼🌼🌼🌼🌼",
+       "start": "… flowers!",
+       "ok": "five|5|fife|hive"
       }
-     ]
+     ],
+     "speak": true
     },
     {
      "id": "s3",
@@ -295,15 +304,17 @@
          0
         ]
        ],
-       "hint": "早上見面要說 Good morning。"
+       "hint": "早上見面要說 Good morning。",
+       "start": "Good …",
+       "ok": "morning|mornings|hello|hi|hey|grandpa"
       },
       {
-       "say": "It's sunny today.",
-       "zh": "今天是晴天。",
+       "say": "How's the weather today?",
+       "zh": "今天天氣怎麼樣？",
        "choices": [
         [
-         "Yes! I like sunny days.",
-         "對！我喜歡晴天。",
+         "It's sunny.",
+         "是晴天。",
          1
         ],
         [
@@ -317,7 +328,10 @@
          0
         ]
        ],
-       "hint": "sunny 是「晴朗的」。"
+       "hint": "weather 是「天氣」，sunny 是「晴朗的」。",
+       "start": "It's …",
+       "pic": "☀️",
+       "ok": "sunny|sonny|sun|hot|warm|nice|good|great|fine"
       },
       {
        "say": "Is it hot today?",
@@ -340,7 +354,9 @@
         ]
        ],
        "hint": "太陽好大！想說「是的，很熱」，可以回答 Yes, it is.",
-       "pic": "☀️🥵"
+       "pic": "☀️🥵",
+       "start": "Yes, …",
+       "ok": "yes|yeah|yep|yup|sure|ok|okay|no|nope|it is|it's|hot|very|not"
       },
       {
        "say": "What time is it?",
@@ -363,9 +379,12 @@
         ]
        ],
        "hint": "What time 是問「幾點」。",
-       "pic": "🕙"
+       "pic": "🕙",
+       "start": "It's …",
+       "ok": "ten|10|tan"
       }
-     ]
+     ],
+     "speak": true
     },
     {
      "id": "s4",
@@ -412,7 +431,9 @@
          0
         ]
        ],
-       "hint": "店員問要不要幫忙，要禮貌回答。"
+       "hint": "店員問要不要幫忙，要禮貌回答。",
+       "start": "Yes, …",
+       "ok": "yes|yeah|yep|yup|sure|ok|okay|no|nope|please|hello|hi|want|cactus|flowers?|help me"
       },
       {
        "say": "What do you want?",
@@ -434,11 +455,14 @@
          0
         ]
        ],
-       "hint": "want 是「想要」，回答 I want…"
+       "hint": "want 是「想要」，回答 I want…",
+       "start": "I want …",
+       "pic": "🌵",
+       "ok": "cactus|cactuses|cacti|catus|flowers?|plants?|trees?|roses?|want|like|please|this|that|one"
       },
       {
-       "say": "It's fifty dollars.",
-       "zh": "這個五十元。",
+       "say": "It's fifty dollars. OK?",
+       "zh": "五十元，可以嗎？",
        "choices": [
         [
          "OK. Here you are.",
@@ -456,7 +480,9 @@
          0
         ]
        ],
-       "hint": "付錢的時候可以說 Here you are.（給你）"
+       "hint": "付錢的時候可以說 Here you are.（給你）",
+       "start": "OK. …",
+       "ok": "yes|yeah|yep|yup|sure|ok|okay|no|nope|here|thanks?|thank"
       },
       {
        "say": "Here's your cactus. Have a nice day!",
@@ -478,9 +504,13 @@
          0
         ]
        ],
-       "hint": "拿到東西，要說謝謝。"
+       "hint": "拿到東西，要說謝謝。",
+       "start": "Thank …",
+       "echoOk": true,
+       "ok": "thanks?|thank|bye|goodbye|good bye|you too|have a nice day|see you|see ya"
       }
-     ]
+     ],
+     "speak": true
     },
     {
      "id": "s5",
@@ -527,7 +557,9 @@
          0
         ]
        ],
-       "hint": "第一次見面可以說 Nice to meet you."
+       "hint": "第一次見面可以說 Nice to meet you.",
+       "start": "Hi, …",
+       "ok": "hi|hello|hey|high|nice|meet|i'm|i am|my name"
       },
       {
        "say": "Nice to meet you, too. How old are you?",
@@ -549,7 +581,9 @@
          0
         ]
        ],
-       "hint": "How old 是問「幾歲」。"
+       "hint": "How old 是問「幾歲」。",
+       "start": "I'm … years old.",
+       "ok": "five|six|seven|eight|ate|nine|ten|eleven|twelve|thirteen|[0-9]+"
       },
       {
        "say": "Can you jump?",
@@ -571,15 +605,17 @@
          0
         ]
        ],
-       "hint": "想說「我會」，可以回答 Yes, I can."
+       "hint": "想說「我會」，可以回答 Yes, I can.",
+       "start": "Yes, …",
+       "ok": "yes|yeah|yep|yup|sure|ok|okay|no|nope|i can|jump|can't|cannot"
       },
       {
-       "say": "Let's take a picture!",
-       "zh": "我們來拍照吧！",
+       "say": "Do you want to take a picture?",
+       "zh": "你想拍照嗎？",
        "choices": [
         [
-         "Great! Say cheese!",
-         "好耶！笑一個，說 Cheese！",
+         "Yes! Say cheese!",
+         "好！笑一個，說 Cheese！",
          1
         ],
         [
@@ -593,9 +629,12 @@
          0
         ]
        ],
-       "hint": "拍照的時候大家會說 Say cheese!"
+       "hint": "take a picture 是「拍照」。拍照的時候大家會說 Say cheese!",
+       "start": "Yes! …",
+       "ok": "yes|yeah|yep|yup|sure|ok|okay|no|nope|cheese|great|good|cool|let's|i do|don't"
       }
-     ]
+     ],
+     "speak": true
     },
     {
      "id": "s6",
@@ -642,10 +681,12 @@
          0
         ]
        ],
-       "hint": "想說「我餓了」，可以回答 Yes, I am."
+       "hint": "想說「我餓了」，可以回答 Yes, I am.",
+       "start": "Yes, …",
+       "ok": "yes|yeah|yep|yup|sure|ok|okay|no|nope|i am|i'm|hungry|angry|not|hello|hi|good evening"
       },
       {
-       "say": "What do you like?",
+       "say": "What food do you like?",
        "zh": "你喜歡吃什麼？",
        "choices": [
         [
@@ -664,7 +705,10 @@
          0
         ]
        ],
-       "hint": "回答 I like…（我喜歡…）"
+       "hint": "food 是「食物」，回答 I like…（我喜歡…）",
+       "start": "I like …",
+       "any": true,
+       "no": "yes|no|fine|don't know|hello|hi|goodbye|bye|what|how|monday|blue|red"
       },
       {
        "say": "Do you want some juice?",
@@ -686,7 +730,9 @@
          0
         ]
        ],
-       "hint": "別人請你喝東西，可以說 Yes, please."
+       "hint": "別人請你喝東西，可以說 Yes, please.",
+       "start": "Yes, …",
+       "ok": "yes|yeah|yep|yup|sure|ok|okay|no|nope|please|juice|want|like|thanks?|thank"
       },
       {
        "say": "Here's your food. Goodbye!",
@@ -708,9 +754,12 @@
          0
         ]
        ],
-       "hint": "拿到餐點說謝謝，要離開了說再見。"
+       "hint": "拿到餐點說謝謝，要離開了說再見。",
+       "start": "Thank …",
+       "ok": "thanks?|thank|bye|goodbye|good bye|see you|see ya|yummy|delicious"
       }
-     ]
+     ],
+     "speak": true
     }
    ],
    "realSteps": 40

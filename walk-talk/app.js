@@ -222,7 +222,7 @@ function update(dt) {
   }
   const m = Math.hypot(vx, vy);
   if (m) {
-    const step = (S.auto ? TALK_SPEED : SPEED) * dt, ox = h.x, oy = h.y;
+    const step = (S.auto || SPEED) * dt, ox = h.x, oy = h.y;
     h.x = clampX(h.x + vx / m * step);
     h.y = clampY(h.y + vy / m * step);
     if (vx) h.face = vx > 0 ? 1 : -1;
@@ -253,7 +253,7 @@ function checkNear() {
   for (const st of LV.stations) if (Math.hypot(st.x - S.hero.x, st.y - S.hero.y) < 110) best = st;
   const moved = best !== S.near, b = $('talk');
   S.near = best;
-  b.hidden = S.auto || !best || !canTalk(best);
+  b.hidden = !!S.auto || !best || !canTalk(best);
   if (!b.hidden) b.textContent = best.speak ? '🎤 說英文 Speak' : '💬 說話 Talk';
   updNext();
   if (moved) updReal();
@@ -265,7 +265,7 @@ function checkNear() {
 // 下一站是口說站：按鈕改成「邊走邊說」，回答一題往前走一段
 function updNext() {
   const nx = nextStation(), g = $('goNext'), sp = !!(nx && nx.speak);
-  g.hidden = isReal() || S.auto || (sp && S.near === nx);
+  g.hidden = isReal() || !!S.auto || (sp && S.near === nx);
   g.textContent = sp ? '🎤 邊走邊說 Talk & Walk' : '➜ 下一站';
 }
 function persistPos() { lvSave(LV.id).pos = { x: S.hero.x, y: S.hero.y }; persist(); }
@@ -594,8 +594,9 @@ async function advance() {
 }
 /* 邊走邊說：答完一題，收起對話、往前走一段，撿到單字就念出來，再問下一題 */
 async function walkLeg(me) {
-  const f = me.i / me.st.turns.length, on = () => D === me && S.auto, wait = ms => new Promise(r => setTimeout(r, ms));
-  S.auto = true; $('dlg').classList.remove('on');
+  const f = me.i / me.st.turns.length, on = () => D === me && !!S.auto, wait = ms => new Promise(r => setTimeout(r, ms));
+  S.auto = Math.max(TALK_SPEED, Math.hypot(me.to.x - me.from.x, me.to.y - me.from.y) / me.st.turns.length / 4);   // 自動走的速度，每段最多約 4 秒
+  $('dlg').classList.remove('on');
   S.path = [{ x: me.from.x + (me.to.x - me.from.x) * f, y: me.from.y + (me.to.y - me.from.y) * f }];
   checkNear();
   while (on() && S.path.length) await wait(80);
@@ -622,7 +623,7 @@ function answered(t, heard) {
   const q = new Set(norm(t.say).split(' '));
   return heard.map(norm).some(h => {
     const w = h.split(' ');
-    if (!h || !/[a-z]/.test(h) || (w.length >= 3 && w.every(x => q.has(x)))) return false;      // 只是把題目念回來（或收到喇叭的聲音）
+    if (!h || !/[a-z0-9]/.test(h) || (!t.echoOk && w.length >= 3 && w.every(x => q.has(x)))) return false;      // 只是把題目念回來（或收到喇叭的聲音）
     return t.any ? !new RegExp(`\\b(?:${t.no})\\b`).test(h) : new RegExp(`\\b(?:${t.ok})\\b`).test(h);
   });
 }
@@ -733,10 +734,10 @@ function finishTalk() {
     <div class="stars">${'🌟'.repeat(stars)}${'☆'.repeat(3 - stars)}</div>
     ${first ? `<img src="${sprite}" alt=""><p>一隻花精靈加入你的隊伍了！<br><small>A flower sprite joined your team!</small></p>` : `<p>再練一次，更熟了！</p>`}
     <p>${nx ? `下一站：${nx.emoji} <b>${nx.name_zh}</b> ${nx.name_en}` : `🎉 ${LV.name_zh}全部完成！`}</p>
-    <button class="big" id="again2">🔁 再練一次</button><button class="big alt" id="go2">${nx ? (isReal() ? stepsLeft(nx) ? `👟 出發！再走 ${stepsLeft(nx)} 步` : `➜ 回到 ${nx.name_zh}` : '➜ 走去下一站') : '回地圖'}</button></div>`;
+    <button class="big" id="again2">🔁 再練一次</button><button class="big alt" id="go2">${nx ? (isReal() ? stepsLeft(nx) ? `👟 出發！再走 ${stepsLeft(nx)} 步` : `➜ 回到 ${nx.name_zh}` : nx.speak ? '🎤 邊走邊說，去下一站' : '➜ 走去下一站') : '回地圖'}</button></div>`;
   ding(true);
   $('again2').onclick = () => startTalk(st);
-  $('go2').onclick = () => { closeTalk(); if (nx && !isReal()) walkToNext(); };
+  $('go2').onclick = () => { closeTalk(); if (nx && !isReal()) nx.speak ? startTalk(nx) : walkToNext(); };
 }
 function closeTalk() { stopRec(); stopListen(); player.pause(); $('dlg').classList.remove('on'); D = null; if (isReal()) applyMode(); else { S.near = null; checkNear(); } }   // 真的走路：複習完回到原本走到的地方
 
