@@ -67,7 +67,7 @@ function ding(ok) {
 function renderMode() {
   document.querySelectorAll('#modeBox [data-m]').forEach(b => b.classList.toggle('on', b.dataset.m === save.mode));
   $('modeNote').innerHTML = isReal()
-    ? '👟 拿著手機真的走路，小旅人才會前進；每站要走一段路才到得了。<br><b>⚠️ 請和大人一起，在安全的地方走（校園、公園、人行道）；走路時看前面，到站「叮」一聲再停下來看手機。</b>'
+    ? '👟 帶著手機真的走路，小旅人才會前進（可以按「放口袋」把手機收起來）；每站要走一段路才到得了。<br><b>⚠️ 請和大人一起，在安全的地方走（校園、公園、人行道）；走路時看前面，聽到「到了」先停下來，再看手機。</b>'
     : '📱 點地圖或按「下一站」，小旅人就會走過去。在家、在教室都能玩。';
 }
 function renderHome() {
@@ -323,7 +323,7 @@ function draw(t) {
 function loop(now) {
   const dt = Math.min(0.05, (now - last) / 1000 || 0); last = now;
   if ($('map').classList.contains('on') && !$('dlg').classList.contains('on')) update(dt);
-  if ($('map').classList.contains('on')) draw(now);
+  if ($('map').classList.contains('on') && !Pocket.on) draw(now);      // 口袋模式不畫地圖，省電
   requestAnimationFrame(loop);
 }
 
@@ -357,11 +357,11 @@ function stopPed() {
 }
 function onMotion(e) {
   const a = e.accelerationIncludingGravity; if (!a || a.x == null) return;
-  if (!Ped.got) { Ped.got = true; if (Ped.msg) { Ped.msg = null; updReal(); } }
+  if (!Ped.got) { Ped.got = true; Ped.msg = null; updReal(); }
   const m = Math.hypot(a.x, a.y, a.z);
   Ped.base += (m - Ped.base) * 0.02;     // 慢慢跟著重力
   Ped.sm += (m - Ped.sm) * 0.35;         // 平滑一下
-  if (!walking()) { Ped.up = false; Ped.pend = 0; Ped.lastT = 0; return; }   // 對話中、首頁的晃動不留到下一段
+  if (!walking() || Pocket.quiet()) { Ped.up = false; Ped.pend = 0; Ped.lastT = 0; return; }   // 對話中、首頁的晃動不留到下一段
   const d = Ped.sm - Ped.base, now = performance.now();
   if (!Ped.up && d > 1.3 && now - Ped.lastT > 300) {
     Ped.up = true;
@@ -385,7 +385,8 @@ function realStep(n = 1) {
     const [A, B] = legOf(nx), f = got / need;
     S.path = [{ x: A.x + (B.x - A.x) * f, y: A.y + (B.y - A.y) * f }];
     if (got >= need && had < need) {
-      play('audio/sys_arrive.mp3'); try { navigator.vibrate && navigator.vibrate([120, 80, 120]); } catch (e) {}
+      if (Pocket.on) pocketArrive(); else play('audio/sys_arrive.mp3');
+      try { navigator.vibrate && navigator.vibrate([120, 80, 120]); } catch (e) {}
       toast(`🎉 到了！${nx.emoji} ${nx.name_zh}<br>先停下來，再按「說話」`, true);
     }
   }
@@ -393,6 +394,7 @@ function realStep(n = 1) {
 }
 function updReal() {
   const bar = $('realBar'); if (!bar) return;
+  updPocket();
   if (!isReal() || !LV) { bar.hidden = true; return; }
   bar.hidden = false;
   const nx = nextStation();
@@ -408,7 +410,7 @@ function updReal() {
     : `👟 再走 <b>${need - got}</b> 步 → ${nx.emoji} <b>${nx.name_zh}</b><div class="rb"><i style="width:${got / need * 100}%"></i></div>`;
 }
 function realMsg(kind) {
-  Ped.msg = kind;
+  Ped.msg = kind; updPocket();
   const bar = $('realBar'); if (!bar || !isReal()) return;
   bar.hidden = false;
   const why = kind === 'denied' ? '沒有拿到「動作與方向」權限，所以不能計步。按「再試一次」；如果沒有跳出詢問，請把這個網頁關掉再重開，然後按「允許」。' : '這台裝置偵測不到計步感應器（電腦沒有，請用手機或平板開）。';
@@ -434,6 +436,59 @@ function applyMode() {
   }
   checkNear(); updReal();
 }
+/* ---------- 口袋模式 ----------
+ * 不是真的鎖定（網頁鎖定後收不到感應器）：全黑畫面蓋住、螢幕保持開著，長按 2 秒才解開。
+ */
+const Pocket = { on: false, t0: 0, holdT: 0, holdId: null, remT: 0, note: '', quiet: () => Pocket.on && (performance.now() - Pocket.t0 < 3000 || !!Pocket.holdT) };   // 放進、拿出口袋的晃動不算步
+function updPocket() {
+  const nx = isReal() && LV ? nextStation() : null;
+  $('toPocket').hidden = !(nx && Ped.on && Ped.got && !Ped.msg && stepsLeft(nx) > 0);
+  if (!Pocket.on) return;
+  const left = nx ? stepsLeft(nx) : 0;
+  $('pocket').classList.toggle('arrive', !left);
+  $('pkMsg').innerHTML = left ? `🌙 口袋模式<br>再走 ${left} 步 → ${nx.name_zh}${Pocket.note ? '<br>' + Pocket.note : ''}` : `到了！${nx ? nx.name_zh : ''}<br>先停下來，再長按解開`;
+}
+const NOTE_WAKE = '⚠️ 這支手機可能會自動關螢幕，關掉就不會計步。請關閉「低耗電模式」，或把「自動鎖定」時間調長。';
+async function openPocket() {
+  Object.assign(Pocket, { on: true, t0: performance.now(), note: '' });
+  $('pocket').classList.add('on'); $('map').inert = true; updPocket();
+  play('audio/sys_pocket.mp3');
+  await wakeOn();
+  if (Pocket.on && !wake) { Pocket.note = NOTE_WAKE; updPocket(); }
+}
+function closePocket() {
+  endHold(); clearInterval(Pocket.remT); Pocket.on = false;
+  $('pocket').classList.remove('on', 'arrive'); $('map').inert = false; updReal();
+}
+function pocketArrive() {          // 沒拿出來就每 12 秒再提醒一次，最多 3 次
+  let n = 0; const say = () => play('audio/sys_arrive_pocket.mp3');
+  say(); clearInterval(Pocket.remT);
+  Pocket.remT = setInterval(() => { if (++n > 2) return clearInterval(Pocket.remT); if (document.visibilityState === 'visible') say(); }, 12000);
+}
+function startHold(id) {
+  endHold(); Pocket.holdId = id; $('pkHold').classList.add('hold');
+  Pocket.holdT = setTimeout(closePocket, 2000);
+}
+function endHold() { clearTimeout(Pocket.holdT); Pocket.holdT = 0; Pocket.holdId = null; $('pkHold').classList.remove('hold'); }
+$('toPocket').onclick = openPocket;
+$('pkHold').addEventListener('pointerdown', e => { if (e.isPrimary) { e.preventDefault(); startHold(e.pointerId); } });
+$('pocket').addEventListener('pointerdown', e => { if (!e.isPrimary) endHold(); });      // 兩點以上＝誤觸
+$('pkHold').addEventListener('pointermove', e => {
+  if (e.pointerId !== Pocket.holdId) return;
+  const r = $('pkHold').getBoundingClientRect();
+  if (Math.hypot(e.clientX - r.x - r.width / 2, e.clientY - r.y - r.height / 2) > r.width / 2 + 10) endHold();
+});
+['pointerup', 'pointercancel'].forEach(t => addEventListener(t, e => { if (e.pointerId === Pocket.holdId) endHold(); }));
+$('pkHold').addEventListener('keydown', e => { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) startHold('key'); });
+$('pkHold').addEventListener('keyup', endHold);
+$('pkHold').addEventListener('blur', endHold);
+$('pocket').addEventListener('contextmenu', e => e.preventDefault());
+document.addEventListener('visibilitychange', () => {
+  if (!Pocket.on) return;
+  endHold();
+  if (document.visibilityState === 'visible') { Pocket.t0 = performance.now(); Pocket.note = '⚠️ 剛才螢幕關掉或離開過，那段路沒有計步。'; updPocket(); }
+});
+
 let wake = null;
 async function wakeOn() { try { if (navigator.wakeLock && !wake) { wake = await navigator.wakeLock.request('screen'); wake.addEventListener('release', () => { wake = null; }); } } catch (e) {} }
 function wakeOff() { try { wake && wake.release(); } catch (e) {} wake = null; }

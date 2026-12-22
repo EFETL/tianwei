@@ -65,6 +65,15 @@ h1 small{display:block;font-size:16px;color:#4b6b58;font-weight:600}
 .big[hidden]{display:none}
 #toast{z-index:20;position:fixed;left:50%;top:70px;transform:translateX(-50%);background:rgba(36,53,43,.92);color:#fff;border-radius:14px;padding:10px 16px;font-size:17px;opacity:0;transition:.3s;pointer-events:none;text-align:center;max-width:90%}
 #toast.show{opacity:1}
+/* 口袋模式：全黑、防誤觸 */
+#pocket{position:fixed;inset:0;z-index:30;background:#000;color:#8d8d8d;display:none;flex-direction:column;align-items:center;justify-content:center;gap:26px;padding:24px;text-align:center;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#pocket.on{display:flex}
+#pkMsg{font-size:20px;line-height:1.6;min-height:96px;max-width:420px}
+#pocket.arrive #pkMsg{color:#fff;font-size:26px;font-weight:700}
+#pkHold{width:150px;height:150px;border-radius:50%;background:#000;border:3px solid #4a4a4a;color:#9a9a9a;font-size:17px;line-height:1.5;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#pocket.arrive #pkHold{border-color:var(--main2);color:#fff}
+#pkHold.hold{animation:pk 2s linear forwards}
+@keyframes pk{from{box-shadow:inset 0 0 0 0 var(--main)}to{box-shadow:inset 0 0 0 75px var(--main)}}
 /* 對話 */
 .sheet{position:fixed;inset:0;background:rgba(20,30,25,.45);display:none;align-items:flex-end;justify-content:center;z-index:5}
 .sheet.on{display:flex}
@@ -134,7 +143,8 @@ h1 small{display:block;font-size:16px;color:#4b6b58;font-weight:600}
       1. 點地圖，小旅人就會走過去（電腦可用方向鍵）。<br>
       2. 路上的 ⭐ 是單字，走過去就會念給你聽。<br>
       3. 走到發光的站點，按「開始對話」。聽完選出正確的回答，再按 🎤 跟著說一次。<br>
-      ※ 選「👟 真的走路」時，要拿著手機真的走，走夠步數才會到下一站，到了會用中文說「到了！請先停下來」（App 要開著、螢幕亮著才會計步）。<br>
+      ※ 選「👟 真的走路」時，要拿著手機真的走，走夠步數才會到下一站，到了會用中文說「到了！請先停下來」（App 要開著才會計步）。<br>
+      ※ 按「🌙 放口袋」，畫面會變黑、碰到也不會誤按，手機放進口袋也會繼續計步；聽到「到了」再拿出來，長按 2 秒解開。請把音量打開，不要按側邊的電源鍵。<br>
       4. 不用網路也能玩：看到「離線教材已準備好」之後，沒網路也能用。<br>
       <small>Tap the map to walk. ⭐ = word. Reach a glowing stop and start talking. Works offline.</small>
     </div>
@@ -154,6 +164,7 @@ h1 small{display:block;font-size:16px;color:#4b6b58;font-weight:600}
   </div>
   <div class="realbar" id="realBar" hidden></div>
   <div class="bottom">
+    <button class="big alt" id="toPocket" hidden>🌙 放口袋 Pocket</button>
     <button class="big alt" id="goNext">➜ 下一站</button>
     <button class="big" id="talk" hidden>💬 開始對話 Talk</button>
   </div>
@@ -161,6 +172,12 @@ h1 small{display:block;font-size:16px;color:#4b6b58;font-weight:600}
 
 <!-- 對話 -->
 <div class="sheet" id="dlg"><div class="panel" id="panel"></div></div>
+
+<!-- 口袋模式 -->
+<div id="pocket" role="dialog" aria-label="口袋模式">
+  <div id="pkMsg" role="status"></div>
+  <button id="pkHold">長按這裡<br>2 秒解開<br><small>Hold to unlock</small></button>
+</div>
 
 <div id="toast" role="status"></div>
 
