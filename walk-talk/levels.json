@@ -52,7 +52,9 @@
          0
         ]
        ],
-       "hint": "對方跟你打招呼，你也要打招呼喔！"
+       "hint": "對方跟你打招呼，你也要打招呼喔！",
+       "start": "Hello! …",
+       "ok": "hello|hi|high|hey|thanks?|thank|good (?:morning|afternoon|evening)|nice"
       },
       {
        "say": "What's your name?",
@@ -74,7 +76,11 @@
          0
         ]
        ],
-       "hint": "介紹自己的名字，可以說 My name is… 或 I'm…"
+       "hint": "介紹自己的名字，可以說 My name is… 或 I'm…",
+       "start": "My name is …",
+       "any": true,
+       "no": "yes|no|fine|good|don't|hello|hi|goodbye|bye|apples?|what|how",
+       "modelNote": "（換成你的名字）"
       },
       {
        "say": "How are you today?",
@@ -96,31 +102,36 @@
          0
         ]
        ],
-       "hint": "How are you 是問你好不好。"
+       "hint": "How are you 是問你好不好。",
+       "start": "I'm …",
+       "ok": "good|fine|find|great|ok|okay|happy|so so|not bad|bad|sad|tired|hungry|thirsty|sleepy|well|cool|nice|awesome|excited|hot|cold|sick"
       },
       {
-       "say": "Let's go see the flowers!",
-       "zh": "我們去看花吧！",
+       "say": "Are you ready to walk?",
+       "zh": "你準備好要走了嗎？",
        "choices": [
         [
-         "OK! Let's go!",
-         "好！走吧！",
+         "Yes, I'm ready!",
+         "好了，我準備好了！",
          1
         ],
         [
-         "No, it isn't.",
-         "不，它不是。",
+         "It's Monday.",
+         "今天星期一。",
          0
         ],
         [
-         "I'm Sam.",
-         "我是 Sam。",
+         "I'm eight years old.",
+         "我八歲。",
          0
         ]
        ],
-       "hint": "Let's go… 是邀請你一起去。"
+       "hint": "ready 是「準備好了」。",
+       "start": "Yes, …",
+       "ok": "yes|yeah|yep|yup|ready|ok|okay|sure|go|let's|i am|no|not"
       }
-     ]
+     ],
+     "speak": true
     },
     {
      "id": "s2",

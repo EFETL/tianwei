@@ -11,7 +11,8 @@ const CHAR = {
   sprites: ['img/sunflower.webp', 'img/rose.webp', 'img/orchid.webp'] // 每完成一站加入一隻
 };
 const WORLD = { w: 1200, h: 2300 };
-const START = { x: 600, y: 2160 };
+const START = { x: 300, y: 2110 };
+const TALK_SPEED = 36;        // 邊走邊說：答完一題慢慢走一小段
 const SPEED = 230;            // 每秒幾像素
 const PX_PER_STEP = 28;       // 換算「步數」
 const SAVE_KEY = 'walktalk-v1';
@@ -39,7 +40,7 @@ function loadImg(src) { return new Promise(r => { const i = new Image(); i.onloa
 let rec = null;               // 正在錄的那一次：{ on, stream, mr, timer }
 const player = new Audio();
 function play(src) {
-  if (rec) return Promise.resolve();      // 錄音中不播放，免得錄進去
+  if (rec || sr) return Promise.resolve();      // 錄音、辨識中不播放，免得錄進去
   return new Promise(res => {
     player.pause(); player.src = src; player.currentTime = 0;
     player.onended = res; player.onerror = res;
@@ -187,6 +188,7 @@ const keys = {};
 addEventListener('keydown', e => { keys[e.key.toLowerCase()] = 1; });
 addEventListener('keyup', e => { keys[e.key.toLowerCase()] = 0; });
 cv.addEventListener('pointerdown', e => {
+  if (S.auto) return;             // 邊走邊說時自動走，不受點擊影響
   const r = cv.getBoundingClientRect();
   const wx = clampX(cam.x + (e.clientX - r.left) / view.scale), wy = clampY(cam.y + (e.clientY - r.top) / view.scale);
   // 點到站點就直接走到站點旁
@@ -209,7 +211,7 @@ function walkToNext() {
 function update(dt) {
   const h = S.hero;
   let vx = 0, vy = 0;
-  if (!isReal()) {
+  if (!isReal() && !S.auto) {
     vx = (keys.arrowright || keys.d ? 1 : 0) - (keys.arrowleft || keys.a ? 1 : 0);
     vy = (keys.arrowdown || keys.s ? 1 : 0) - (keys.arrowup || keys.w ? 1 : 0);
   }
@@ -220,7 +222,7 @@ function update(dt) {
   }
   const m = Math.hypot(vx, vy);
   if (m) {
-    const step = SPEED * dt, ox = h.x, oy = h.y;
+    const step = (S.auto ? TALK_SPEED : SPEED) * dt, ox = h.x, oy = h.y;
     h.x = clampX(h.x + vx / m * step);
     h.y = clampY(h.y + vy / m * step);
     if (vx) h.face = vx > 0 ? 1 : -1;
@@ -251,13 +253,20 @@ function checkNear() {
   for (const st of LV.stations) if (Math.hypot(st.x - S.hero.x, st.y - S.hero.y) < 110) best = st;
   const moved = best !== S.near, b = $('talk');
   S.near = best;
-  b.hidden = !best || !canTalk(best);
-  if (!b.hidden) b.textContent = '💬 說話 Talk';
+  b.hidden = S.auto || !best || !canTalk(best);
+  if (!b.hidden) b.textContent = best.speak ? '🎤 說英文 Speak' : '💬 說話 Talk';
+  updNext();
   if (moved) updReal();
   if (moved && best) {
     if (!unlocked(best)) toast(`🔒 先完成上一站，才能來 ${best.name_zh} 喔！`);
     else persistPos();
   }
+}
+// 下一站是口說站：按鈕改成「邊走邊說」，回答一題往前走一段
+function updNext() {
+  const nx = nextStation(), g = $('goNext'), sp = !!(nx && nx.speak);
+  g.hidden = isReal() || S.auto || (sp && S.near === nx);
+  g.textContent = sp ? '🎤 邊走邊說 Talk & Walk' : '➜ 下一站';
 }
 function persistPos() { lvSave(LV.id).pos = { x: S.hero.x, y: S.hero.y }; persist(); }
 
@@ -308,7 +317,10 @@ function draw(t) {
     ctx.fillStyle = '#24352b'; ctx.fillText(label, st.x, st.y - 61);
     if (done) { ctx.font = '18px sans-serif'; ctx.fillText('🌟'.repeat(done), st.x, st.y + 66); }
     // NPC
-    shadow(st.x + 66, st.y + 38, 17); drawImg(CHAR.npc(st.id), st.x + 66, st.y + 38, st.id === 's5' ? 66 : 78, true);
+    const g = st.gp = st.gp || { x: st.x + 66, y: st.y + 38 }, guide = D && D.walk && D.st === st;   // 邊走邊說時，人物走過來陪你
+    const gx = guide ? S.hero.x + 66 : st.x + 66, gy = guide ? S.hero.y - 32 : st.y + 38;
+    g.x += (gx - g.x) * .06; g.y += (gy - g.y) * .06;
+    shadow(g.x, g.y, 17); drawImg(CHAR.npc(st.id), g.x, g.y, st.id === 's5' ? 66 : 78, true, S.auto && guide ? Math.abs(Math.sin(t / 160)) * 4 : 0);
   }
   // 隊伍：花精靈在後、小幫手緊跟、玩家最前
   const h = S.hero, n = Object.keys(sv.done).length;
@@ -425,7 +437,6 @@ function setMode(m) {
   renderMode(); if (onMap) { applyMode(); persistPos(); }
 }
 function applyMode() {
-  $('goNext').hidden = isReal();
   $('modePill').textContent = isReal() ? '👟' : '📱';
   $('modePill').title = isReal() ? '現在：真的走路（點一下改螢幕上走）' : '現在：螢幕上走（點一下改真的走路）';
   S.path = []; S.dist = 0; S.near = null;
@@ -512,7 +523,10 @@ function toast(msg, html) {
 /* ---------- 對話 ---------- */
 let D = null, recUrl = null;
 function startTalk(st) {
-  D = { st, i: 0, miss: 0, zh: false };
+  const h = S.hero, to = { x: st.x, y: st.y + 70 };
+  D = { st, i: 0, miss: 0, zh: false, tries: 0, from: { x: h.x, y: h.y }, to };
+  D.walk = !!st.speak && !isReal() && Math.hypot(h.x - to.x, h.y - to.y) > 60;
+  S.path = []; updNext(); $('talk').hidden = true;
   $('dlg').classList.add('on'); persistPos(); renderTurn();
 }
 function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = (Math.random() * (i + 1)) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; }
@@ -520,6 +534,8 @@ function renderTurn() {
   const st = D.st, t = st.turns[D.i];
   const order = shuffle(t.choices.map((c, j) => ({ c, j })));
   const npcSrc = `audio/${st.id}_t${D.i}_npc.mp3`;
+  const why = st.speak ? noSpeech() : 'x', spk = !why;         // spk：這一題先用說的
+  D.tries = 0; D.answered = false;
   $('panel').innerHTML = `
     <div class="top"><span style="font-size:30px">${st.emoji}</span>
       <div class="place">${st.name_zh}<small>${st.name_en}</small></div>
@@ -528,14 +544,18 @@ function renderTurn() {
     <div class="npc ${D.zh ? '' : 'zhoff'}" id="npcRow"><div class="face"><img src="${CHAR.npc(st.id)}" alt="${st.npc}"></div>
       <div class="bub"><div class="who">${st.npc}</div><div class="en">${t.say}</div>${t.pic ? `<div class="pic">${t.pic}</div>` : ''}<div class="zh">${t.zh}</div>
         <div style="margin-top:6px"><button class="ico" id="again">🔊 再聽一次</button><button class="ico" id="zhB">中文</button></div></div></div>
-    <div class="helper"><img src="${CHAR.buddy.img}" alt=""><div id="tip">${D.i === 0 ? `我是${CHAR.buddy.name}！聽聽看，選出最好的回答。` : '選出最好的回答吧！'}</div></div>
-    <div class="ch">${order.map(o => `<div class="c" data-j="${o.j}"><button class="t">${o.c[0]}<small class="zhc" ${D.zh ? '' : 'hidden'}>${o.c[1]}</small></button><button class="p" aria-label="聽">🔊</button></div>`).join('')}</div>
+    <div class="helper"><img src="${CHAR.buddy.img}" alt=""><div id="tip">${spk ? (D.i === 0 ? `我是${CHAR.buddy.name}！聽完按 🎤，用英文回答。說一個單字也可以喔！` : '換你說！說一個單字也可以。') : why !== 'x' ? why : D.i === 0 ? `我是${CHAR.buddy.name}！聽聽看，選出最好的回答。` : '選出最好的回答吧！'}</div></div>
+    ${spk ? `<div class="spk" id="spk"><button class="mic" id="mic">🎤 按這裡說英文</button>
+      <div class="heard" id="heard"></div>
+      <div class="row"><button class="ico" id="helpB">💡 幫我</button><span class="starter" id="starter"></span></div>
+      <div class="priv">🔒 按下才會聽。聲音會送到網路辨識，我們不會保存錄音。</div></div>` : ''}
+    <div class="ch" ${spk ? 'hidden' : ''}>${order.map(o => `<div class="c" data-j="${o.j}"><button class="t">${o.c[0]}<small class="zhc" ${D.zh ? '' : 'hidden'}>${o.c[1]}</small></button><button class="p" aria-label="聽">🔊</button></div>`).join('')}</div>
     <div class="say" id="say">
       <button class="ico" id="hearMe">🔊 聽正確說法</button>
       <button class="ico rec" id="recB">🎤 跟著說</button>
       <button class="ico" id="playMe" hidden>▶️ 聽我自己</button>
     </div>
-    <button class="big next" id="nextB" hidden>${D.i < st.turns.length - 1 ? '下一句 Next ➜' : '完成 Finish 🎉'}</button>`;
+    <button class="big next" id="nextB" hidden>${D.walk ? '往前走 Go ➜' : D.i < st.turns.length - 1 ? '下一句 Next ➜' : '完成 Finish 🎉'}</button>`;
   $('dx').onclick = closeTalk;
   $('again').onclick = () => play(npcSrc);
   $('zhB').onclick = () => { D.zh = !D.zh; $('npcRow').classList.toggle('zhoff', !D.zh); document.querySelectorAll('.zhc').forEach(e => e.hidden = !D.zh); };
@@ -544,6 +564,7 @@ function renderTurn() {
     el.querySelector('.p').onclick = () => play(src);
     el.querySelector('.t').onclick = () => choose(el, j, src);
   });
+  if (spk) { $('mic').onclick = listen; $('helpB').onclick = help; }
   play(npcSrc);
 }
 function choose(el, j, src) {
@@ -557,12 +578,109 @@ function choose(el, j, src) {
     $('say').classList.add('on'); $('nextB').hidden = false;
     $('hearMe').onclick = () => play(src);
     setupRec();
-    $('nextB').onclick = () => { D.answered = false; stopRec(); if (++D.i < D.st.turns.length) renderTurn(); else finishTalk(); };
+    $('nextB').onclick = advance;
   } else {
     D.miss++; el.classList.remove('wrong'); void el.offsetWidth; el.classList.add('wrong'); ding(false);
     $('tip').textContent = '💡 ' + t.hint;
   }
 }
+async function advance() {
+  const me = D; if (!me || me.moving) return;
+  me.moving = true; stopRec(); stopListen(); player.pause();
+  me.i++;
+  if (me.walk && !await walkLeg(me)) return;
+  me.moving = false;
+  if (me.i < me.st.turns.length) renderTurn(); else finishTalk();
+}
+/* 邊走邊說：答完一題，收起對話、往前走一段，撿到單字就念出來，再問下一題 */
+async function walkLeg(me) {
+  const f = me.i / me.st.turns.length, on = () => D === me && S.auto, wait = ms => new Promise(r => setTimeout(r, ms));
+  S.auto = true; $('dlg').classList.remove('on');
+  S.path = [{ x: me.from.x + (me.to.x - me.from.x) * f, y: me.from.y + (me.to.y - me.from.y) * f }];
+  checkNear();
+  while (on() && S.path.length) await wait(80);
+  for (let k = 0; k < 30 && on() && !player.paused && !player.ended; k++) await wait(100);     // 等單字念完
+  if (!on()) return false;
+  S.auto = false; persistPos(); $('dlg').classList.add('on');
+  return true;
+}
+function cancelTalk() { stopRec(); stopListen(); D = null; if (S) { S.auto = false; S.path = []; } }
+
+/* ---------- 口說回答 ----------
+ * 用瀏覽器內建語音辨識（要網路）。只看有沒有回答到：levels.json 的 ok＝聽到其中一個字就算對；any＝什麼答案都可以（例如名字）。
+ * 沒聽清楚不說孩子錯：第 1 次給開頭提示，第 2 次改成點選項。不能辨識時整題直接用選的。
+ */
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+let sr = null, srOff = '';
+function noSpeech() {
+  if (srOff) return srOff;
+  if (!SR) return '這個瀏覽器不能聽你說，先用選的，再跟著說。';
+  return navigator.onLine === false ? '📶 現在沒有網路，先用選的，再跟著說。' : '';
+}
+const norm = s => s.toLowerCase().replace(/[’‘]/g, "'").replace(/[^a-z0-9' ]+/g, ' ').replace(/\s+/g, ' ').trim();
+function answered(t, heard) {
+  const q = new Set(norm(t.say).split(' '));
+  return heard.map(norm).some(h => {
+    const w = h.split(' ');
+    if (!h || !/[a-z]/.test(h) || (w.length >= 3 && w.every(x => q.has(x)))) return false;      // 只是把題目念回來（或收到喇叭的聲音）
+    return t.any ? !new RegExp(`\\b(?:${t.no})\\b`).test(h) : new RegExp(`\\b(?:${t.ok})\\b`).test(h);
+  });
+}
+function listen() {
+  if (sr) { try { sr.r.stop(); } catch (e) {} return; }          // 再按一次＝說完了
+  if (!D || D.answered) return;
+  player.pause();
+  const me = sr = { r: new SR(), heard: [], err: '', talk: D, i: D.i }, r = me.r, b = $('mic');
+  r.lang = 'en-US'; r.interimResults = true; r.maxAlternatives = 5; r.continuous = false;
+  b.classList.add('live'); b.textContent = '👂 我在聽…說完按這裡'; $('panel').classList.add('recording'); $('heard').textContent = '';
+  const done = () => {
+    if (sr !== me) return;
+    clearTimeout(me.timer); sr = null;
+    $('panel').classList.remove('recording'); b.classList.remove('live'); b.textContent = '🎤 再說一次';
+    if (D === me.talk && D.i === me.i && !D.answered) judge(me);
+  };
+  r.onresult = e => {
+    const all = [...e.results], n = Math.max(...all.map(x => x.length));
+    me.heard = Array.from({ length: n }, (_, k) => all.map(x => (x[k] || x[0]).transcript).join(' ').trim()).filter(Boolean);
+    if (sr === me) $('heard').textContent = me.heard[0] ? '👂 ' + me.heard[0] : '';
+  };
+  r.onerror = e => { me.err = e.error; };
+  r.onend = done;
+  me.timer = setTimeout(() => { try { r.stop(); } catch (e) {} setTimeout(() => { try { r.abort(); } catch (e) {} done(); }, 1500); }, 9000);   // 有些手機不會自己結束
+  try { r.start(); } catch (e) { me.err = 'start'; done(); }
+}
+function stopListen() { if (!sr) return; const me = sr; sr = null; clearTimeout(me.timer); try { me.r.abort(); } catch (e) {} $('panel').classList.remove('recording'); }
+function judge(me) {
+  const t = D.st.turns[D.i], st = D.st, i = D.i, talk = D;
+  const same = () => D === talk && D.i === i && !D.moving;
+  if (answered(t, me.heard)) {
+    D.answered = true; ding(true);
+    const j = t.choices.findIndex(c => c[2]), c = t.choices[j], src = `audio/${st.id}_t${i}_c${j}.mp3`;
+    $('tip').textContent = ['太棒了！Great job!', '說得好！Well done!', '聽懂了！You did it!'][i % 3];
+    $('spk').innerHTML = `<div class="heard" id="heard"></div><div class="model">${c[0]}<small>${c[1]}<br>完整的說法${t.modelNote || ''}，想跟著說也可以</small></div><div class="row"><button class="ico" id="hearM">🔊 再聽一次</button></div>`;
+    $('heard').textContent = '👂 我聽到：' + me.heard[0];
+    $('hearM').onclick = () => play(src);                         // 想多聽幾次：停止自動往前，自己按
+    $('nextB').hidden = false; $('nextB').onclick = advance;
+    play('audio/sys_great.mp3').then(() => same() && play(src).then(() => setTimeout(() => { if (same() && (player.paused || player.ended)) advance(); }, 1500)));
+    return;
+  }
+  if (/not-allowed|service-not-allowed|audio-capture|language-not-supported|start/.test(me.err)) {
+    srOff = '🎤 不能使用麥克風，先用選的。要用說的，請允許麥克風再重開網頁。'; return showChoices(srOff);
+  }
+  if (me.err === 'network') return showChoices('📶 語音辨識連不上網路，這題先用選的。');
+  const got = me.heard[0];
+  $('heard').textContent = got ? '👂 我聽到：' + got : '';
+  if (++D.tries >= 2) { play('audio/sys_pick.mp3'); return showChoices('你很勇敢！沒關係，選一個你想說的。'); }
+  showStarter();
+  $('tip').textContent = got ? '很勇敢！再聽一次，再說說看。' : '我沒聽清楚，再說一次好嗎？';
+  play(got ? 'audio/sys_tryagain.mp3' : 'audio/sys_unclear.mp3').then(() => same() && !sr && !D.answered && play(`audio/${st.id}_t${i}_npc.mp3`));
+}
+function showStarter() { $('starter').textContent = D.st.turns[D.i].start || ''; }
+function help() {
+  if (!$('starter').textContent) { showStarter(); $('tip').textContent = '💡 ' + D.st.turns[D.i].hint; }
+  else showChoices('選一個你想說的，再跟著說。');
+}
+function showChoices(msg) { stopListen(); $('spk').hidden = true; document.querySelector('#panel .ch').hidden = false; $('tip').textContent = msg; }
 /* 錄音跟讀：離線可用，只在這台裝置播放，不上傳 */
 function setupRec() {
   const b = $('recB');
@@ -620,13 +738,13 @@ function finishTalk() {
   $('again2').onclick = () => startTalk(st);
   $('go2').onclick = () => { closeTalk(); if (nx && !isReal()) walkToNext(); };
 }
-function closeTalk() { stopRec(); player.pause(); $('dlg').classList.remove('on'); D = null; if (isReal()) applyMode(); else { S.near = null; checkNear(); } }   // 真的走路：複習完回到原本走到的地方
+function closeTalk() { stopRec(); stopListen(); player.pause(); $('dlg').classList.remove('on'); D = null; if (isReal()) applyMode(); else { S.near = null; checkNear(); } }   // 真的走路：複習完回到原本走到的地方
 
 /* ---------- 按鈕 ---------- */
 $('talk').onclick = () => { if (S.near && canTalk(S.near)) startTalk(S.near); };
-$('goNext').onclick = walkToNext;
-$('back').onclick = () => { persistPos(); stopPed(); player.pause(); $('map').classList.remove('on'); $('home').classList.add('on'); renderHome(); };
-$('modePill').onclick = () => { setMode(isReal() ? 'screen' : 'real'); toast(isReal() ? '👟 改成真的走路：拿著手機走就會前進' : '📱 改成螢幕上走：點地圖或按下一站'); };
+$('goNext').onclick = () => { const nx = nextStation(); if (nx && nx.speak) startTalk(nx); else walkToNext(); };
+$('back').onclick = () => { cancelTalk(); persistPos(); stopPed(); player.pause(); $('map').classList.remove('on'); $('home').classList.add('on'); renderHome(); };
+$('modePill').onclick = () => { cancelTalk(); setMode(isReal() ? 'screen' : 'real'); toast(isReal() ? '👟 改成真的走路：拿著手機走就會前進' : '📱 改成螢幕上走：點地圖或按下一站'); };
 document.querySelectorAll('#modeBox [data-m]').forEach(b => b.onclick = () => setMode(b.dataset.m));
 
 /* ---------- 離線教材狀態 ---------- */

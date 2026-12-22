@@ -65,6 +65,17 @@ h1 small{display:block;font-size:16px;color:#4b6b58;font-weight:600}
 .big[hidden]{display:none}
 #toast{z-index:20;position:fixed;left:50%;top:70px;transform:translateX(-50%);background:rgba(36,53,43,.92);color:#fff;border-radius:14px;padding:10px 16px;font-size:17px;opacity:0;transition:.3s;pointer-events:none;text-align:center;max-width:90%}
 #toast.show{opacity:1}
+/* 口說回答 */
+.ch[hidden],.spk[hidden]{display:none}
+.spk{text-align:center;margin-top:8px}
+.mic{width:100%;background:var(--main);color:#fff;border-radius:18px;padding:18px;font-size:22px;font-weight:700;box-shadow:0 3px 8px rgba(0,0,0,.18)}
+.mic.live{background:#e8573a}
+.spk .row{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:12px;min-height:40px;flex-wrap:wrap}
+.spk .starter{font-size:20px;font-weight:700;color:#a3561a}
+.spk .heard{font-size:17px;min-height:26px;margin-top:8px;color:#3d4f43}
+.spk .priv{font-size:13px;color:#6a7b70;margin-top:6px}
+.model{background:#e7f5ec;border:2px solid var(--main);border-radius:16px;padding:12px 14px;font-size:20px;font-weight:700;margin-top:10px;text-align:center}
+.model small{display:block;font-size:14px;font-weight:500;color:#4b6b58}
 /* 口袋模式：全黑、防誤觸 */
 #pocket{position:fixed;inset:0;z-index:30;background:#000;color:#8d8d8d;display:none;flex-direction:column;align-items:center;justify-content:center;gap:26px;padding:24px;text-align:center;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 #pocket.on{display:flex}
@@ -145,6 +156,7 @@ h1 small{display:block;font-size:16px;color:#4b6b58;font-weight:600}
       3. 走到發光的站點，按「開始對話」。聽完選出正確的回答，再按 🎤 跟著說一次。<br>
       ※ 選「👟 真的走路」時，要拿著手機真的走，走夠步數才會到下一站，到了會用中文說「到了！請先停下來」（App 要開著才會計步）。<br>
       ※ 按「🌙 放口袋」，畫面會變黑、碰到也不會誤按，手機放進口袋也會繼續計步；聽到「到了」再拿出來，長按 2 秒解開。請把音量打開，不要按側邊的電源鍵。<br>
+      ※ 「遊客中心」是口說試做：按 🎤 用英文回答，說一個單字也可以，答完小旅人就會往前走。說不出來按「💡 幫我」。聲音會送到網路上的語音辨識服務，我們不會保存錄音；沒有網路時改成點選項。<br>
       4. 不用網路也能玩：看到「離線教材已準備好」之後，沒網路也能用。<br>
       <small>Tap the map to walk. ⭐ = word. Reach a glowing stop and start talking. Works offline.</small>
     </div>
