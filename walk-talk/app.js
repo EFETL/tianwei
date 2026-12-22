@@ -7,7 +7,7 @@
 const CHAR = {
   hero:  { img: 'img/hero.webp',  name: '小旅人', h: 74 },          // 玩家
   buddy: { img: 'img/buddy.webp', name: '小幫手', h: 58 },           // 陪伴角色
-  npc: id => `img/npc_${id}.webp`,                                   // 各站說話的人，檔名＝npc_站id
+  npc: st => `img/npc_${st.who || st.id}.webp`,                      // 各站說話的人；各級共用六位，who＝s1～s6
   sprites: ['img/sunflower.webp', 'img/rose.webp', 'img/orchid.webp'] // 每完成一站加入一隻
 };
 const WORLD = { w: 1200, h: 2300 };
@@ -173,11 +173,11 @@ function buildBg() {
   });
   g.setLineDash([10, 14]); g.strokeStyle = '#c8b27f'; g.lineWidth = 3; g.beginPath();
   pts.forEach((p, i) => i ? g.lineTo(p.x, p.y) : g.moveTo(p.x, p.y)); g.stroke(); g.setLineDash([]);
-  // 之後關卡才開放的地點（示意）
+  // 路過的地點（示意，沒有對話）
   [['🏛️', '鄉公所', 'Township Office', 1000, 2000], ['📮', '郵局', 'Post Office', 160, 2080], ['🚲', '自行車道', 'Bike Path', 160, 760]].forEach(([e, zh, en, x, y]) => {
     g.globalAlpha = .55; g.font = '40px sans-serif'; g.textAlign = 'center'; g.fillText(e, x, y);
     g.font = '600 15px sans-serif'; g.fillStyle = '#3d4f43'; g.fillText(zh + ' ' + en, x, y + 26);
-    g.font = '13px sans-serif'; g.fillText('下一級開放', x, y + 44); g.globalAlpha = 1;
+    g.globalAlpha = 1;
   });
 }
 function roundRect(g, x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
@@ -320,7 +320,7 @@ function draw(t) {
     const g = st.gp = st.gp || { x: st.x + 66, y: st.y + 38 }, guide = D && D.walk && D.st === st;   // 邊走邊說時，人物走過來陪你
     const gx = guide ? S.hero.x + 66 : st.x + 66, gy = guide ? S.hero.y - 32 : st.y + 38;
     g.x += (gx - g.x) * .06; g.y += (gy - g.y) * .06;
-    shadow(g.x, g.y, 17); drawImg(CHAR.npc(st.id), g.x, g.y, st.id === 's5' ? 66 : 78, true, S.auto && guide ? Math.abs(Math.sin(t / 160)) * 4 : 0);
+    shadow(g.x, g.y, 17); drawImg(CHAR.npc(st), g.x, g.y, (st.who || st.id) === 's5' ? 66 : 78, true, S.auto && guide ? Math.abs(Math.sin(t / 160)) * 4 : 0);
   }
   // 隊伍：花精靈在後、小幫手緊跟、玩家最前
   const h = S.hero, n = Object.keys(sv.done).length;
@@ -535,16 +535,16 @@ function renderTurn() {
   const order = shuffle(t.choices.map((c, j) => ({ c, j })));
   const npcSrc = `audio/${st.id}_t${D.i}_npc.mp3`;
   const why = st.speak ? noSpeech() : 'x', spk = !why;         // spk：這一題先用說的
-  D.tries = 0; D.answered = false;
+  D.tries = 0; D.answered = false; D.short = false;
   $('panel').innerHTML = `
     <div class="top"><span style="font-size:30px">${st.emoji}</span>
       <div class="place">${st.name_zh}<small>${st.name_en}</small></div>
       <div class="dots">${st.turns.map((_, k) => `<i class="${k < D.i ? 'ok' : k === D.i ? 'on' : ''}"></i>`).join('')}</div>
       <button class="x" id="dx">✕</button></div>
-    <div class="npc ${D.zh ? '' : 'zhoff'}" id="npcRow"><div class="face"><img src="${CHAR.npc(st.id)}" alt="${st.npc}"></div>
+    <div class="npc ${D.zh ? '' : 'zhoff'}" id="npcRow"><div class="face"><img src="${CHAR.npc(st)}" alt="${st.npc}"></div>
       <div class="bub"><div class="who">${st.npc}</div><div class="en">${t.say}</div>${t.pic ? `<div class="pic">${t.pic}</div>` : ''}<div class="zh">${t.zh}</div>
         <div style="margin-top:6px"><button class="ico" id="again">🔊 再聽一次</button><button class="ico" id="zhB">中文</button></div></div></div>
-    <div class="helper"><img src="${CHAR.buddy.img}" alt=""><div id="tip">${spk ? (D.i === 0 ? `我是${CHAR.buddy.name}！聽完按 🎤，用英文回答。說一個單字也可以喔！` : '換你說！說一個單字也可以。') : why !== 'x' ? why : D.i === 0 ? `我是${CHAR.buddy.name}！聽聽看，選出最好的回答。` : '選出最好的回答吧！'}</div></div>
+    <div class="helper"><img src="${CHAR.buddy.img}" alt=""><div id="tip">${spk ? (D.i === 0 ? `我是${CHAR.buddy.name}！聽完按 🎤，用英文回答。${LV.tip || '說一個單字也可以喔！'}` : '換你說！' + (LV.tip || '說一個單字也可以。')) : why !== 'x' ? why : D.i === 0 ? `我是${CHAR.buddy.name}！聽聽看，選出最好的回答。` : '選出最好的回答吧！'}</div></div>
     ${spk ? `<div class="spk" id="spk"><button class="mic" id="mic">🎤 按這裡說英文</button>
       <div class="heard" id="heard"></div>
       <div class="row"><button class="ico" id="helpB">💡 幫我</button><span class="starter" id="starter"></span></div>
@@ -620,10 +620,10 @@ function noSpeech() {
 }
 const norm = s => s.toLowerCase().replace(/[’‘]/g, "'").replace(/[^a-z0-9' ]+/g, ' ').replace(/\s+/g, ' ').trim();
 function answered(t, heard) {
-  const q = new Set(norm(t.say).split(' '));
+  const say = norm(t.say).split(' '), q = new Set(say);
   return heard.map(norm).some(h => {
     const w = h.split(' ');
-    if (!h || !/[a-z0-9]/.test(h) || (!t.echoOk && w.length >= 3 && w.every(x => q.has(x)))) return false;      // 只是把題目念回來（或收到喇叭的聲音）
+    if (!h || !/[a-z0-9]/.test(h) || (!t.echoOk && w.length >= 3 && w.length >= say.length * .7 && w.every(x => q.has(x)))) return false;      // 只是把題目念回來（或收到喇叭的聲音）
     return t.any ? !new RegExp(`\\b(?:${t.no})\\b`).test(h) : new RegExp(`\\b(?:${t.ok})\\b`).test(h);
   });
 }
@@ -632,7 +632,7 @@ function listen() {
   if (!D || D.answered) return;
   player.pause();
   const me = sr = { r: new SR(), heard: [], err: '', talk: D, i: D.i }, r = me.r, b = $('mic');
-  r.lang = 'en-US'; r.interimResults = true; r.maxAlternatives = 5; r.continuous = false;
+  r.lang = 'en-US'; r.interimResults = true; r.maxAlternatives = 5; r.continuous = (LV.min || 1) >= 4;      // 國中以上要說比較長，中間停頓不結束，按一下才算說完
   b.classList.add('live'); b.textContent = '👂 我在聽…說完按這裡'; $('panel').classList.add('recording'); $('heard').textContent = '';
   const done = () => {
     if (sr !== me) return;
@@ -647,18 +647,25 @@ function listen() {
   };
   r.onerror = e => { me.err = e.error; };
   r.onend = done;
-  me.timer = setTimeout(() => { try { r.stop(); } catch (e) {} setTimeout(() => { try { r.abort(); } catch (e) {} done(); }, 1500); }, 9000);   // 有些手機不會自己結束
+  me.timer = setTimeout(() => { try { r.stop(); } catch (e) {} setTimeout(() => { try { r.abort(); } catch (e) {} done(); }, 1500); }, r.continuous ? 30000 : 9000);   // 有些手機不會自己結束
   try { r.start(); } catch (e) { me.err = 'start'; done(); }
 }
 function stopListen() { if (!sr) return; const me = sr; sr = null; clearTimeout(me.timer); try { me.r.abort(); } catch (e) {} $('panel').classList.remove('recording'); }
 function judge(me) {
   const t = D.st.turns[D.i], st = D.st, i = D.i, talk = D;
   const same = () => D === talk && D.i === i && !D.moving;
+  const said = norm(me.heard[0] || '').split(' ').filter(Boolean).length;
+  if (answered(t, me.heard) && said < (LV.min || 1) && !D.short) {      // 答到了但太短：鼓勵多說一點，只問一次，再說就過關
+    D.short = true; showStarter();
+    $('heard').textContent = '👂 我聽到：' + me.heard[0];
+    $('tip').textContent = '👍 聽懂了！再多說一點點，' + LV.tip;
+    play('audio/sys_more.mp3'); return;
+  }
   if (answered(t, me.heard)) {
     D.answered = true; ding(true);
     const j = t.choices.findIndex(c => c[2]), c = t.choices[j], src = `audio/${st.id}_t${i}_c${j}.mp3`;
     $('tip').textContent = ['太棒了！Great job!', '說得好！Well done!', '聽懂了！You did it!'][i % 3];
-    $('spk').innerHTML = `<div class="heard" id="heard"></div><div class="model">${c[0]}<small>${c[1]}<br>完整的說法${t.modelNote || ''}，想跟著說也可以</small></div><div class="row"><button class="ico" id="hearM">🔊 再聽一次</button></div>`;
+    $('spk').innerHTML = `<div class="heard" id="heard"></div><div class="model">${c[0]}<small>${c[1]}<br>${LV.min ? '參考說法' : '完整的說法'}${t.modelNote || ''}，想跟著說也可以</small></div><div class="row"><button class="ico" id="hearM">🔊 再聽一次</button></div>`;
     $('heard').textContent = '👂 我聽到：' + me.heard[0];
     $('hearM').onclick = () => play(src);                         // 想多聽幾次：停止自動往前，自己按
     $('nextB').hidden = false; $('nextB').onclick = advance;
@@ -779,7 +786,7 @@ async function setupOffline() {
 (async function init() {
   loadSave();
   DATA = await (await fetch('levels.json')).json();
-  await Promise.all([CHAR.hero.img, CHAR.buddy.img, ...CHAR.sprites, ...DATA.levels.flatMap(l => l.stations.map(st => CHAR.npc(st.id)))].map(loadImg));
+  await Promise.all([CHAR.hero.img, CHAR.buddy.img, ...CHAR.sprites, ...new Set(DATA.levels.flatMap(l => l.stations.map(st => CHAR.npc(st))))].map(loadImg));
   renderHome();
   setupOffline();
 })();

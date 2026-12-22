@@ -766,35 +766,3114 @@
   },
   {
    "id": "e2",
-   "open": false,
+   "open": true,
    "name_zh": "國小四到六年級",
    "name_en": "Grades 4–6",
-   "stations": [],
-   "realSteps": 60
+   "stations": [
+    {
+     "id": "e2s1",
+     "who": "s1",
+     "emoji": "🏡",
+     "x": 600,
+     "y": 1880,
+     "name_zh": "遊客中心",
+     "name_en": "Visitor Center",
+     "npc": "Helper Amy",
+     "voice": "en-US-JennyNeural",
+     "speak": true,
+     "words": [
+      [
+       "ride",
+       "騎"
+      ],
+      [
+       "weekend",
+       "週末"
+      ],
+      [
+       "map",
+       "地圖"
+      ]
+     ],
+     "turns": [
+      {
+       "say": "Welcome to Tianwei! Where are you from?",
+       "zh": "歡迎來到田尾！你從哪裡來？",
+       "choices": [
+        [
+         "I'm from Taichung.",
+         "我從臺中來。",
+         1
+        ],
+        [
+         "I'm twelve years old.",
+         "我十二歲。",
+         0
+        ],
+        [
+         "I'm very happy.",
+         "我很開心。",
+         0
+        ]
+       ],
+       "hint": "題目是問：歡迎來到田尾！你從哪裡來？",
+       "start": "I'm from …",
+       "any": true,
+       "no": "don't know|no idea|yes|fine|years old|happy",
+       "modelNote": "（換成你的答案也可以）"
+      },
+      {
+       "say": "Who are you here with?",
+       "zh": "你和誰一起來？",
+       "choices": [
+        [
+         "I'm here with my family.",
+         "我和家人一起來。",
+         1
+        ],
+        [
+         "It's on the table.",
+         "它在桌上。",
+         0
+        ],
+        [
+         "I'm in the fifth grade.",
+         "我五年級。",
+         0
+        ]
+       ],
+       "hint": "題目是問：你和誰一起來？",
+       "start": "I'm here …",
+       "ok": "family|friends?|mom|mother|mommy|dad|father|daddy|brothers?|sisters?|parents?|teachers?|classmates?|grandma|grandpa|grandmother|grandfather|cousins?|uncle|aunt|alone|myself|with"
+      },
+      {
+       "say": "What do you do on weekends?",
+       "zh": "你週末都做什麼？",
+       "choices": [
+        [
+         "I usually ride my bike.",
+         "我通常騎腳踏車。",
+         1
+        ],
+        [
+         "It's Sunday.",
+         "今天星期天。",
+         0
+        ],
+        [
+         "I'm wearing a hat.",
+         "我戴著帽子。",
+         0
+        ]
+       ],
+       "hint": "題目是問：你週末都做什麼？",
+       "start": "I usually …",
+       "any": true,
+       "no": "don't know|no idea|yes|fine|it's sunday|wearing",
+       "modelNote": "（換成你的答案也可以）"
+      },
+      {
+       "say": "Do you want a map?",
+       "zh": "你想要一張地圖嗎？",
+       "choices": [
+        [
+         "Yes, please. Thank you.",
+         "好，麻煩你。謝謝。",
+         1
+        ],
+        [
+         "Yes, I am.",
+         "是的，我是。",
+         0
+        ],
+        [
+         "It's a nice day.",
+         "今天天氣很好。",
+         0
+        ]
+       ],
+       "hint": "題目是問：你想要一張地圖嗎？",
+       "start": "Yes, …",
+       "ok": "yes|yeah|yep|yup|sure|ok|okay|no|nope|please|thanks?|thank"
+      }
+     ]
+    },
+    {
+     "id": "e2s2",
+     "who": "s2",
+     "emoji": "🌼",
+     "x": 300,
+     "y": 1500,
+     "name_zh": "公路花園",
+     "name_en": "Highway Garden",
+     "npc": "Farmer Ben",
+     "voice": "en-US-GuyNeural",
+     "speak": true,
+     "words": [
+      [
+       "water",
+       "澆水；水"
+      ],
+      [
+       "need",
+       "需要"
+      ],
+      [
+       "sunlight",
+       "陽光"
+      ]
+     ],
+     "turns": [
+      {
+       "say": "Hi! What are you doing?",
+       "zh": "嗨！你在做什麼？",
+       "choices": [
+        [
+         "I'm looking at the flowers.",
+         "我在看花。",
+         1
+        ],
+        [
+         "I'm a student.",
+         "我是學生。",
+         0
+        ],
+        [
+         "I did my homework.",
+         "我寫完功課了。",
+         0
+        ]
+       ],
+       "hint": "題目是問：嗨！你在做什麼？",
+       "start": "I'm …",
+       "ok": "looking|watching|walking|talking|visiting|taking|playing|seeing|smelling|learning|standing|practicing|speaking|studying|flowers?"
+      },
+      {
+       "say": "Which do you like better, roses or sunflowers?",
+       "zh": "玫瑰和向日葵，你比較喜歡哪一種？",
+       "choices": [
+        [
+         "I like sunflowers better.",
+         "我比較喜歡向日葵。",
+         1
+        ],
+        [
+         "They are on the desk.",
+         "它們在書桌上。",
+         0
+        ],
+        [
+         "Yes, I do.",
+         "是的，我喜歡。",
+         0
+        ]
+       ],
+       "hint": "題目是問：玫瑰和向日葵，你比較喜歡哪一種？",
+       "start": "I like …",
+       "ok": "roses?|sunflowers?|sun flowers?|both|red|yellow",
+       "pic": "🌹🌻"
+      },
+      {
+       "say": "Can you help me water the flowers?",
+       "zh": "你可以幫我澆花嗎？",
+       "choices": [
+        [
+         "Sure! I can help you.",
+         "當然！我可以幫你。",
+         1
+        ],
+        [
+         "No, it isn't.",
+         "不，它不是。",
+         0
+        ],
+        [
+         "It's under the tree.",
+         "它在樹下。",
+         0
+        ]
+       ],
+       "hint": "題目是問：你可以幫我澆花嗎？",
+       "start": "Sure! I …",
+       "ok": "yes|yeah|yep|yup|sure|ok|okay|no|nope|i can|help|of course|can't|sorry"
+      },
+      {
+       "say": "What do flowers need?",
+       "zh": "花需要什麼？",
+       "choices": [
+        [
+         "They need water and sunlight.",
+         "它們需要水和陽光。",
+         1
+        ],
+        [
+         "They are my friends.",
+         "它們是我的朋友。",
+         0
+        ],
+        [
+         "It's five o'clock.",
+         "現在五點。",
+         0
+        ]
+       ],
+       "hint": "題目是問：花需要什麼？",
+       "start": "They need …",
+       "ok": "water|sun|sunlight|sunshine|light|love|air|soil|rain|time|care|food|earth"
+      }
+     ]
+    },
+    {
+     "id": "e2s3",
+     "who": "s3",
+     "emoji": "🏮",
+     "x": 860,
+     "y": 1240,
+     "name_zh": "天乙宮",
+     "name_en": "Tianyi Temple",
+     "npc": "Grandpa Lee",
+     "voice": "en-US-ChristopherNeural",
+     "speak": true,
+     "words": [
+      [
+       "breakfast",
+       "早餐"
+      ],
+      [
+       "family",
+       "家人"
+      ],
+      [
+       "usually",
+       "通常"
+      ]
+     ],
+     "turns": [
+      {
+       "say": "Good afternoon! Did you have lunch?",
+       "zh": "午安！你吃午餐了嗎？",
+       "choices": [
+        [
+         "Yes, I did.",
+         "吃了。",
+         1
+        ],
+        [
+         "Yes, it is.",
+         "是的，它是。",
+         0
+        ],
+        [
+         "I'm at school.",
+         "我在學校。",
+         0
+        ]
+       ],
+       "hint": "題目是問：午安！你吃午餐了嗎？",
+       "start": "Yes, I …",
+       "ok": "yes|yeah|yep|yup|sure|ok|okay|no|nope|i did|didn't|had|ate|eight|lunch|not yet"
+      },
+      {
+       "say": "What did you have for breakfast today?",
+       "zh": "你今天早餐吃了什麼？",
+       "choices": [
+        [
+         "I had rice and eggs.",
+         "我吃了飯和蛋。",
+         1
+        ],
+        [
+         "It was sunny.",
+         "那時是晴天。",
+         0
+        ],
+        [
+         "I went to school.",
+         "我去上學了。",
+         0
+        ]
+       ],
+       "hint": "題目是問：你今天早餐吃了什麼？",
+       "start": "I had …",
+       "any": true,
+       "no": "don't know|no idea|yes|fine|sunny|went",
+       "modelNote": "（換成你的答案也可以）"
+      },
+      {
+       "say": "How many people are there in your family?",
+       "zh": "你家有幾個人？",
+       "choices": [
+        [
+         "There are four people in my family.",
+         "我家有四個人。",
+         1
+        ],
+        [
+         "She is my mother.",
+         "她是我媽媽。",
+         0
+        ],
+        [
+         "It's my house.",
+         "這是我的房子。",
+         0
+        ]
+       ],
+       "hint": "題目是問：你家有幾個人？",
+       "start": "There are …",
+       "ok": "one|two|to|too|three|four|for|five|six|seven|eight|nine|ten|[0-9]+"
+      },
+      {
+       "say": "What do you usually do after dinner?",
+       "zh": "你晚餐後通常做什麼？",
+       "choices": [
+        [
+         "I usually do my homework.",
+         "我通常寫功課。",
+         1
+        ],
+        [
+         "I was at school.",
+         "我那時在學校。",
+         0
+        ],
+        [
+         "It's on Friday.",
+         "在星期五。",
+         0
+        ]
+       ],
+       "hint": "題目是問：你晚餐後通常做什麼？",
+       "start": "I usually …",
+       "any": true,
+       "no": "don't know|no idea|yes|fine|it's|was",
+       "modelNote": "（換成你的答案也可以）"
+      }
+     ]
+    },
+    {
+     "id": "e2s4",
+     "who": "s4",
+     "emoji": "🪴",
+     "x": 420,
+     "y": 940,
+     "name_zh": "花間小舖",
+     "name_en": "Flower Shop",
+     "npc": "Shop Owner Mia",
+     "voice": "en-US-AriaNeural",
+     "speak": true,
+     "words": [
+      [
+       "gift",
+       "禮物"
+      ],
+      [
+       "color",
+       "顏色"
+      ],
+      [
+       "bag",
+       "袋子"
+      ]
+     ],
+     "turns": [
+      {
+       "say": "Hi! Are you looking for a gift?",
+       "zh": "嗨！你在找禮物嗎？",
+       "choices": [
+        [
+         "Yes. It's for my mom.",
+         "對，要送我媽媽。",
+         1
+        ],
+        [
+         "Yes, I can swim.",
+         "是的，我會游泳。",
+         0
+        ],
+        [
+         "No, she isn't.",
+         "不，她不是。",
+         0
+        ]
+       ],
+       "hint": "題目是問：嗨！你在找禮物嗎？",
+       "start": "Yes. It's …",
+       "ok": "yes|yeah|yep|yup|sure|ok|okay|no|nope|for|gift|present|mom|mother|looking"
+      },
+      {
+       "say": "Look at these flowers! What color do you like?",
+       "zh": "看看這些花！你喜歡什麼顏色？",
+       "choices": [
+        [
+         "I like pink.",
+         "我喜歡粉紅色。",
+         1
+        ],
+        [
+         "It's Wednesday.",
+         "今天星期三。",
+         0
+        ],
+        [
+         "I'm eleven.",
+         "我十一歲。",
+         0
+        ]
+       ],
+       "hint": "題目是問：看看這些花！你喜歡什麼顏色？",
+       "start": "I like …",
+       "ok": "red|read|pink|white|yellow|blue|purple|orange|green|black|brown|gold|any"
+      },
+      {
+       "say": "This one costs a hundred dollars. Is that OK?",
+       "zh": "這個賣一百元，可以嗎？",
+       "choices": [
+        [
+         "Yes, I'll take it.",
+         "可以，我要買。",
+         1
+        ],
+        [
+         "Yes, she can.",
+         "是的，她會。",
+         0
+        ],
+        [
+         "I'm taller than you.",
+         "我比你高。",
+         0
+        ]
+       ],
+       "hint": "題目是問：這個賣一百元，可以嗎？",
+       "start": "Yes, I'll …",
+       "ok": "yes|yeah|yep|yup|sure|ok|okay|no|nope|take|expensive|cheap|cheaper|too much|fine|good"
+      },
+      {
+       "say": "Do you need a bag?",
+       "zh": "你需要袋子嗎？",
+       "choices": [
+        [
+         "No, thank you. I have one.",
+         "不用，謝謝。我有一個。",
+         1
+        ],
+        [
+         "No, he can't.",
+         "不，他不會。",
+         0
+        ],
+        [
+         "The chair is brown.",
+         "椅子是棕色的。",
+         0
+        ]
+       ],
+       "hint": "題目是問：你需要袋子嗎？",
+       "start": "No, thank you. …",
+       "ok": "yes|yeah|yep|yup|sure|ok|okay|no|nope|thanks?|thank|please|need|have"
+      }
+     ]
+    },
+    {
+     "id": "e2s5",
+     "who": "s5",
+     "emoji": "🌳",
+     "x": 820,
+     "y": 640,
+     "name_zh": "怡心園",
+     "name_en": "Yixin Garden",
+     "npc": "New Friend Kiki",
+     "voice": "en-GB-MaisieNeural",
+     "speak": true,
+     "words": [
+      [
+       "subject",
+       "科目"
+      ],
+      [
+       "summer",
+       "夏天"
+      ],
+      [
+       "tag",
+       "鬼抓人"
+      ]
+     ],
+     "turns": [
+      {
+       "say": "Hi! What's your favorite subject?",
+       "zh": "嗨！你最喜歡哪個科目？",
+       "choices": [
+        [
+         "My favorite subject is English.",
+         "我最喜歡英文。",
+         1
+        ],
+        [
+         "My favorite color is red.",
+         "我最喜歡紅色。",
+         0
+        ],
+        [
+         "I'm in the library.",
+         "我在圖書館。",
+         0
+        ]
+       ],
+       "hint": "題目是問：嗨！你最喜歡哪個科目？",
+       "start": "My favorite subject is …",
+       "ok": "english|math|maths|mathematics|science|art|arts|music|pe|p e|gym|history|chinese|social|computer|sports?|taiwanese"
+      },
+      {
+       "say": "What are you good at?",
+       "zh": "你擅長什麼？",
+       "choices": [
+        [
+         "I'm good at drawing.",
+         "我擅長畫畫。",
+         1
+        ],
+        [
+         "I'm good, thank you.",
+         "我很好，謝謝。",
+         0
+        ],
+        [
+         "I'm at home.",
+         "我在家。",
+         0
+        ]
+       ],
+       "hint": "題目是問：你擅長什麼？",
+       "start": "I'm good at …",
+       "any": true,
+       "no": "don't know|no idea|yes|fine|thank|at home",
+       "modelNote": "（換成你的答案也可以）"
+      },
+      {
+       "say": "Did you go swimming last summer?",
+       "zh": "你上個夏天有去游泳嗎？",
+       "choices": [
+        [
+         "Yes, I did. It was fun.",
+         "有，很好玩。",
+         1
+        ],
+        [
+         "Yes, she can.",
+         "是的，她會。",
+         0
+        ],
+        [
+         "It's my swimsuit.",
+         "這是我的泳衣。",
+         0
+        ]
+       ],
+       "hint": "題目是問：你上個夏天有去游泳嗎？",
+       "start": "Yes, I …",
+       "ok": "yes|yeah|yep|yup|sure|ok|okay|no|nope|i did|didn't|went|fun|swim|not"
+      },
+      {
+       "say": "Let's play together! What do you want to play?",
+       "zh": "我們一起玩吧！你想玩什麼？",
+       "choices": [
+        [
+         "Let's play tag!",
+         "我們來玩鬼抓人！",
+         1
+        ],
+        [
+         "The playground is big.",
+         "操場很大。",
+         0
+        ],
+        [
+         "It's my ball.",
+         "這是我的球。",
+         0
+        ]
+       ],
+       "hint": "題目是問：我們一起玩吧！你想玩什麼？",
+       "start": "Let's play …",
+       "any": true,
+       "no": "don't know|no idea|yes|fine|it's my|is big",
+       "modelNote": "（換成你的答案也可以）"
+      }
+     ]
+    },
+    {
+     "id": "e2s6",
+     "who": "s6",
+     "emoji": "🍜",
+     "x": 380,
+     "y": 330,
+     "name_zh": "週六夜市",
+     "name_en": "Saturday Night Market",
+     "npc": "Food Seller Tom",
+     "voice": "en-US-EricNeural",
+     "speak": true,
+     "words": [
+      [
+       "dumplings",
+       "水餃"
+      ],
+      [
+       "hot sauce",
+       "辣醬"
+      ],
+      [
+       "delicious",
+       "好吃的"
+      ]
+     ],
+     "turns": [
+      {
+       "say": "Good evening! What would you like to eat?",
+       "zh": "嗨！你想吃什麼？",
+       "choices": [
+        [
+         "I'd like some dumplings, please.",
+         "我想要一些水餃，麻煩你。",
+         1
+        ],
+        [
+         "My school is near my house.",
+         "我的學校在我家附近。",
+         0
+        ],
+        [
+         "It's in the kitchen.",
+         "它在廚房。",
+         0
+        ]
+       ],
+       "hint": "題目是問：嗨！你想吃什麼？",
+       "start": "I'd like …",
+       "any": true,
+       "no": "don't know|no idea|yes|fine|my school|kitchen",
+       "modelNote": "（換成你的答案也可以）"
+      },
+      {
+       "say": "Do you want some hot sauce?",
+       "zh": "你要加辣醬嗎？",
+       "choices": [
+        [
+         "No, thank you.",
+         "不用，謝謝。",
+         1
+        ],
+        [
+         "No, it isn't mine.",
+         "不，那不是我的。",
+         0
+        ],
+        [
+         "Yes, he can.",
+         "是的，他會。",
+         0
+        ]
+       ],
+       "hint": "題目是問：你要加辣醬嗎？",
+       "start": "No, …",
+       "ok": "yes|yeah|yep|yup|sure|ok|okay|no|nope|spicy|little|bit|please|not|thanks?|thank|sauce|want"
+      },
+      {
+       "say": "Would you like something to drink?",
+       "zh": "你想喝點什麼嗎？",
+       "choices": [
+        [
+         "Yes. I'd like some milk tea.",
+         "好，我想要奶茶。",
+         1
+        ],
+        [
+         "It's on the wall.",
+         "它在牆上。",
+         0
+        ],
+        [
+         "Yes, I was at home.",
+         "是的，我那時在家。",
+         0
+        ]
+       ],
+       "hint": "題目是問：你想喝點什麼嗎？",
+       "start": "Yes. I'd like …",
+       "ok": "yes|yeah|yep|yup|sure|ok|okay|no|nope|tea|milk|juice|water|coke|cola|soda|please|thanks?|thank|smoothie|lemonade"
+      },
+      {
+       "say": "How's the food?",
+       "zh": "好吃嗎？",
+       "choices": [
+        [
+         "It's delicious!",
+         "很好吃！",
+         1
+        ],
+        [
+         "It's Tuesday.",
+         "今天星期二。",
+         0
+        ],
+        [
+         "I'm late.",
+         "我遲到了。",
+         0
+        ]
+       ],
+       "hint": "題目是問：好吃嗎？",
+       "start": "It's …",
+       "ok": "delicious|good|great|yummy|nice|tasty|sweet|salty|sour|hot|spicy|love|like|wonderful|amazing|ok|okay|bad|best"
+      }
+     ]
+    }
+   ],
+   "realSteps": 60,
+   "min": 2,
+   "tip": "試著說一個完整的句子。",
+   "playerVoice": "en-US-AnaNeural"
   },
   {
    "id": "j1",
-   "open": false,
+   "open": true,
    "name_zh": "國中",
    "name_en": "Junior High",
-   "stations": [],
-   "realSteps": 60
+   "stations": [
+    {
+     "id": "j1s1",
+     "who": "s1",
+     "emoji": "🏡",
+     "x": 600,
+     "y": 1880,
+     "name_zh": "遊客中心",
+     "name_en": "Visitor Center",
+     "npc": "Helper Amy",
+     "voice": "en-US-JennyNeural",
+     "speak": true,
+     "words": [
+      [
+       "before",
+       "以前"
+      ],
+      [
+       "beautiful",
+       "美麗的"
+      ],
+      [
+       "rain",
+       "下雨"
+      ]
+     ],
+     "turns": [
+      {
+       "say": "Hi! Have you been to Tianwei before?",
+       "zh": "嗨！你以前來過田尾嗎？",
+       "choices": [
+        [
+         "Yes, I have. I came here last year.",
+         "來過，我去年來的。",
+         1
+        ],
+        [
+         "The door wasn't open.",
+         "門那時沒開。",
+         0
+        ],
+        [
+         "The bus is full.",
+         "公車客滿了。",
+         0
+        ]
+       ],
+       "hint": "題目是問：嗨！你以前來過田尾嗎？",
+       "start": "Yes, I have. …",
+       "ok": "yes|yeah|yep|yup|sure|ok|okay|no|nope|have|haven't|never|been|came|first time|once|twice"
+      },
+      {
+       "say": "How did you get here today?",
+       "zh": "你今天怎麼來的？",
+       "choices": [
+        [
+         "I came here by bus with my friends.",
+         "我和朋友搭公車來的。",
+         1
+        ],
+        [
+         "I will get a new bike tomorrow.",
+         "我明天會有一輛新腳踏車。",
+         0
+        ],
+        [
+         "It costs a lot of money.",
+         "那要花很多錢。",
+         0
+        ]
+       ],
+       "hint": "題目是問：你今天怎麼來的？",
+       "start": "I came here by …",
+       "ok": "by|bus|car|train|bicycle|scooter|motorcycle|walk|walked|foot|drove|took|rode|road|taxi|mrt"
+      },
+      {
+       "say": "What do you want to see here, and why?",
+       "zh": "你想在這裡看什麼？為什麼？",
+       "choices": [
+        [
+         "I want to see the flowers because they are beautiful.",
+         "我想看花，因為花很美。",
+         1
+        ],
+        [
+         "I saw a movie because it was raining.",
+         "因為下雨，我看了電影。",
+         0
+        ],
+        [
+         "I can see better with my glasses.",
+         "我戴眼鏡看得比較清楚。",
+         0
+        ]
+       ],
+       "hint": "題目是問：你想在這裡看什麼？為什麼？",
+       "start": "I want to see …",
+       "ok": "flowers?|garden|gardens|temple|market|plants?|trees?|food|want to|like to"
+      },
+      {
+       "say": "If it rains, what will you do?",
+       "zh": "如果下雨，你會做什麼？",
+       "choices": [
+        [
+         "If it rains, I will visit a café.",
+         "如果下雨，我會去咖啡廳。",
+         1
+        ],
+        [
+         "It rained a lot last night.",
+         "昨晚下了很多雨。",
+         0
+        ],
+        [
+         "My umbrella is blue.",
+         "我的雨傘是藍色的。",
+         0
+        ]
+       ],
+       "hint": "題目是問：如果下雨，你會做什麼？",
+       "start": "If it rains, I will …",
+       "any": true,
+       "no": "don't know|no idea|last night|umbrella is",
+       "modelNote": "（換成你的答案也可以）"
+      }
+     ]
+    },
+    {
+     "id": "j1s2",
+     "who": "s2",
+     "emoji": "🌼",
+     "x": 300,
+     "y": 1500,
+     "name_zh": "公路花園",
+     "name_en": "Highway Garden",
+     "npc": "Farmer Ben",
+     "voice": "en-US-GuyNeural",
+     "speak": true,
+     "words": [
+      [
+       "season",
+       "季節"
+      ],
+      [
+       "plant",
+       "種植；植物"
+      ],
+      [
+       "careful",
+       "小心的"
+      ]
+     ],
+     "turns": [
+      {
+       "say": "Which season do you like best? Why?",
+       "zh": "你最喜歡哪個季節？為什麼？",
+       "choices": [
+        [
+         "I like spring best because it's warm.",
+         "我最喜歡春天，因為很溫暖。",
+         1
+        ],
+        [
+         "I was born in a hospital.",
+         "我在醫院出生。",
+         0
+        ],
+        [
+         "The best student is Amy.",
+         "最棒的學生是 Amy。",
+         0
+        ]
+       ],
+       "hint": "題目是問：你最喜歡哪個季節？為什麼？",
+       "start": "I like …",
+       "ok": "spring|summer|fall|autumn|winter"
+      },
+      {
+       "say": "Have you ever planted anything?",
+       "zh": "你種過植物嗎？",
+       "choices": [
+        [
+         "Yes. I planted a small tree at school.",
+         "有，我在學校種過一棵小樹。",
+         1
+        ],
+        [
+         "The park is over there.",
+         "公園在那邊。",
+         0
+        ],
+        [
+         "The plan didn't work.",
+         "那個計畫沒有成功。",
+         0
+        ]
+       ],
+       "hint": "題目是問：你種過植物嗎？",
+       "start": "Yes. I planted …",
+       "ok": "yes|yeah|yep|yup|sure|ok|okay|no|nope|have|haven't|never|planted|grew|trees?|flowers?|beans?"
+      },
+      {
+       "say": "Why do you think I water these flowers?",
+       "zh": "你覺得我為什麼要幫這些花澆水？",
+       "choices": [
+        [
+         "Because they need water to grow.",
+         "因為它們需要水才能長大。",
+         1
+        ],
+        [
+         "Because they are watching TV.",
+         "因為它們在看電視。",
+         0
+        ],
+        [
+         "Because I got up late.",
+         "因為我起床晚了。",
+         0
+        ]
+       ],
+       "hint": "題目是問：你覺得我為什麼要幫這些花澆水？",
+       "start": "Because they …",
+       "ok": "water|grow|need|hot|sun|dry|thirsty|die|healthy|cool"
+      },
+      {
+       "say": "Be careful! The ground is wet. What should we do?",
+       "zh": "小心！地上是溼的。我們應該怎麼做？",
+       "choices": [
+        [
+         "We should walk slowly.",
+         "我們應該慢慢走。",
+         1
+        ],
+        [
+         "We went there by train.",
+         "我們搭火車去那裡。",
+         0
+        ],
+        [
+         "The ground floor is closed.",
+         "一樓沒有開放。",
+         0
+        ]
+       ],
+       "hint": "題目是問：小心！地上是溼的。我們應該怎麼做？",
+       "start": "We should …",
+       "ok": "slow|slowly|careful|carefully|walk|should|shoes|watch|hold|stop|run|wait|clean|dry"
+      }
+     ]
+    },
+    {
+     "id": "j1s3",
+     "who": "s3",
+     "emoji": "🏮",
+     "x": 860,
+     "y": 1240,
+     "name_zh": "天乙宮",
+     "name_en": "Tianyi Temple",
+     "npc": "Grandpa Lee",
+     "voice": "en-US-ChristopherNeural",
+     "speak": true,
+     "words": [
+      [
+       "visit",
+       "拜訪；參觀"
+      ],
+      [
+       "exercise",
+       "運動"
+      ],
+      [
+       "spend",
+       "花費（時間）"
+      ]
+     ],
+     "turns": [
+      {
+       "say": "When I was young, I played outside all day. What did you do when you were little?",
+       "zh": "我小時候整天在外面玩。你小時候都做什麼？",
+       "choices": [
+        [
+         "I played with toys at home.",
+         "我在家玩玩具。",
+         1
+        ],
+        [
+         "I will play outside tomorrow morning.",
+         "我明天早上會去外面玩。",
+         0
+        ],
+        [
+         "You are younger than my brother.",
+         "你比我弟弟年輕。",
+         0
+        ]
+       ],
+       "hint": "題目是問：我小時候整天在外面玩。你小時候都做什麼？",
+       "start": "I …",
+       "any": true,
+       "no": "don't know|no idea|tomorrow|younger",
+       "modelNote": "（換成你的答案也可以）"
+      },
+      {
+       "say": "Do you live with your grandparents?",
+       "zh": "你和祖父母住在一起嗎？",
+       "choices": [
+        [
+         "No, but I visit them every month.",
+         "沒有，但是我每個月去看他們。",
+         1
+        ],
+        [
+         "My grandpa's hat is old.",
+         "我爺爺的帽子很舊。",
+         0
+        ],
+        [
+         "The living room is clean.",
+         "客廳很乾淨。",
+         0
+        ]
+       ],
+       "hint": "題目是問：你和祖父母住在一起嗎？",
+       "start": "No, but I …",
+       "ok": "yes|yeah|yep|yup|sure|ok|okay|no|nope|live|them|with|visit|grandma|grandpa|don't"
+      },
+      {
+       "say": "How often do you exercise?",
+       "zh": "你多久運動一次？",
+       "choices": [
+        [
+         "I exercise three times a week.",
+         "我一個星期運動三次。",
+         1
+        ],
+        [
+         "It's three kilometers long.",
+         "它有三公里長。",
+         0
+        ],
+        [
+         "I have three notebooks.",
+         "我有三本筆記本。",
+         0
+        ]
+       ],
+       "hint": "題目是問：你多久運動一次？",
+       "start": "I exercise …",
+       "ok": "every|day|week|once|twice|times?|never|always|usually|sometimes|seldom|month|daily|weekends?"
+      },
+      {
+       "say": "People look at their phones too much. What do you think?",
+       "zh": "大家看手機的時間太長了。你覺得呢？",
+       "choices": [
+        [
+         "I think you're right. We should spend more time with our families.",
+         "我覺得你說得對。我們應該多花時間陪家人。",
+         1
+        ],
+        [
+         "My phone number is new.",
+         "我的電話號碼是新的。",
+         0
+        ],
+        [
+         "I think it's ten thirty.",
+         "我想現在是十點半。",
+         0
+        ]
+       ],
+       "hint": "題目是問：大家看手機的時間太長了。你覺得呢？",
+       "start": "I think …",
+       "ok": "agree|disagree|should|because|right|true|time|eyes|yes|no|bad|useful|need"
+      }
+     ]
+    },
+    {
+     "id": "j1s4",
+     "who": "s4",
+     "emoji": "🪴",
+     "x": 420,
+     "y": 940,
+     "name_zh": "花間小舖",
+     "name_en": "Flower Shop",
+     "npc": "Shop Owner Mia",
+     "voice": "en-US-AriaNeural",
+     "speak": true,
+     "words": [
+      [
+       "easy",
+       "容易的"
+      ],
+      [
+       "birthday",
+       "生日"
+      ],
+      [
+       "discount",
+       "折扣"
+      ]
+     ],
+     "turns": [
+      {
+       "say": "Hi! What kind of plant are you looking for?",
+       "zh": "嗨！你在找哪一種植物？",
+       "choices": [
+        [
+         "I'm looking for a plant that is easy to grow.",
+         "我在找容易種的植物。",
+         1
+        ],
+        [
+         "I'm looking after my little brother.",
+         "我在照顧弟弟。",
+         0
+        ],
+        [
+         "I look like my father.",
+         "我長得像爸爸。",
+         0
+        ]
+       ],
+       "hint": "題目是問：嗨！你在找哪一種植物？",
+       "start": "I'm looking for …",
+       "any": true,
+       "no": "don't know|no idea|brother|father",
+       "modelNote": "（換成你的答案也可以）"
+      },
+      {
+       "say": "Is it for you or for someone else?",
+       "zh": "是你自己要的，還是要送人？",
+       "choices": [
+        [
+         "It's for my teacher. Her birthday is coming.",
+         "要送老師，她的生日快到了。",
+         1
+        ],
+        [
+         "I did it by myself.",
+         "我自己完成的。",
+         0
+        ],
+        [
+         "Someone is knocking on the door.",
+         "有人在敲門。",
+         0
+        ]
+       ],
+       "hint": "題目是問：是你自己要的，還是要送人？",
+       "start": "It's for …",
+       "ok": "for|me|friends?|teacher|mom|mother|dad|father|gift|present|birthday"
+      },
+      {
+       "say": "This one is bigger, but that one is cheaper. Which one will you choose?",
+       "zh": "這盆比較大，但那盆比較便宜。你會選哪一盆？",
+       "choices": [
+        [
+         "I'll take the cheaper one because I don't have much money.",
+         "我選比較便宜的，因為我的錢不多。",
+         1
+        ],
+        [
+         "I took the wrong bus.",
+         "我搭錯公車了。",
+         0
+        ],
+        [
+         "They are as old as me.",
+         "他們和我一樣大。",
+         0
+        ]
+       ],
+       "hint": "題目是問：這盆比較大，但那盆比較便宜。你會選哪一盆？",
+       "start": "I'll take …",
+       "ok": "cheaper|cheap|bigger|big|this|that|first|second|smaller|small|both"
+      },
+      {
+       "say": "If you buy two, you can get a discount. Would you like another one?",
+       "zh": "買兩盆有折扣。你要再買一盆嗎？",
+       "choices": [
+        [
+         "No, thanks. I'll just take one.",
+         "不用，謝謝。我買一盆就好。",
+         1
+        ],
+        [
+         "The other girl is my sister.",
+         "另一個女孩是我姊姊。",
+         0
+        ],
+        [
+         "I have been to two countries.",
+         "我去過兩個國家。",
+         0
+        ]
+       ],
+       "hint": "題目是問：買兩盆有折扣。你要再買一盆嗎？",
+       "start": "No, thanks. I'll …",
+       "ok": "yes|yeah|yep|yup|sure|ok|okay|no|nope|take|another|good|idea|enough|thanks?|thank|great|just|one|two"
+      }
+     ]
+    },
+    {
+     "id": "j1s5",
+     "who": "s5",
+     "emoji": "🌳",
+     "x": 820,
+     "y": 640,
+     "name_zh": "怡心園",
+     "name_en": "Yixin Garden",
+     "npc": "New Friend Kiki",
+     "voice": "en-GB-MaisieNeural",
+     "speak": true,
+     "words": [
+      [
+       "nervous",
+       "緊張的"
+      ],
+      [
+       "practice",
+       "練習"
+      ],
+      [
+       "future",
+       "未來"
+      ]
+     ],
+     "turns": [
+      {
+       "say": "Hey! What do you usually do in your free time?",
+       "zh": "嘿！你有空的時候通常做什麼？",
+       "choices": [
+        [
+         "I usually listen to music or play basketball.",
+         "我通常聽音樂或打籃球。",
+         1
+        ],
+        [
+         "This seat is free.",
+         "這個座位沒有人坐。",
+         0
+        ],
+        [
+         "The tickets were free.",
+         "票是免費的。",
+         0
+        ]
+       ],
+       "hint": "題目是問：嘿！你有空的時候通常做什麼？",
+       "start": "I usually …",
+       "any": true,
+       "no": "don't know|no idea|seat|tickets",
+       "modelNote": "（換成你的答案也可以）"
+      },
+      {
+       "say": "I'm nervous about my English speech. What should I do?",
+       "zh": "英文演講讓我很緊張。我該怎麼辦？",
+       "choices": [
+        [
+         "You should practice in front of a mirror.",
+         "你應該對著鏡子練習。",
+         1
+        ],
+        [
+         "You were late for the speech.",
+         "你演講遲到了。",
+         0
+        ],
+        [
+         "You are in front of the house.",
+         "你在房子前面。",
+         0
+        ]
+       ],
+       "hint": "題目是問：英文演講讓我很緊張。我該怎麼辦？",
+       "start": "You should …",
+       "ok": "should|practice|practise|relax|breath|breathe|try|don't|can|worry|mirror|believe|calm"
+      },
+      {
+       "say": "Would you like to ride bikes with me this Saturday?",
+       "zh": "這個星期六要和我一起騎腳踏車嗎？",
+       "choices": [
+        [
+         "I'd love to. That sounds like fun!",
+         "好啊！聽起來很好玩！",
+         1
+        ],
+        [
+         "Your bike was made in Taiwan.",
+         "你的腳踏車是臺灣製造的。",
+         0
+        ],
+        [
+         "I was sick last Saturday.",
+         "我上星期六生病了。",
+         0
+        ]
+       ],
+       "hint": "題目是問：這個星期六要和我一起騎腳踏車嗎？",
+       "start": "I'd love to …",
+       "ok": "yes|yeah|yep|yup|sure|ok|okay|no|nope|love|i'd|like to|sorry|busy|can't|great|good|time|have to"
+      },
+      {
+       "say": "What do you want to be in the future? Why?",
+       "zh": "你將來想做什麼？為什麼？",
+       "choices": [
+        [
+         "I want to be a doctor because I like helping people.",
+         "我想當醫生，因為我喜歡幫助別人。",
+         1
+        ],
+        [
+         "The doctor told me to rest.",
+         "醫生叫我休息。",
+         0
+        ],
+        [
+         "I was a baby then.",
+         "我那時候是嬰兒。",
+         0
+        ]
+       ],
+       "hint": "題目是問：你將來想做什麼？為什麼？",
+       "start": "I want to be …",
+       "any": true,
+       "no": "don't know|no idea|told me|baby",
+       "modelNote": "（換成你的答案也可以）"
+      }
+     ]
+    },
+    {
+     "id": "j1s6",
+     "who": "s6",
+     "emoji": "🍜",
+     "x": 380,
+     "y": 330,
+     "name_zh": "週六夜市",
+     "name_en": "Saturday Night Market",
+     "npc": "Food Seller Tom",
+     "voice": "en-US-EricNeural",
+     "speak": true,
+     "words": [
+      [
+       "order",
+       "點餐"
+      ],
+      [
+       "noodles",
+       "麵"
+      ],
+      [
+       "try",
+       "嘗試"
+      ]
+     ],
+     "turns": [
+      {
+       "say": "Welcome! Are you ready to order?",
+       "zh": "歡迎！可以點餐了嗎？",
+       "choices": [
+        [
+         "Yes. I'd like fried chicken and a cup of tea.",
+         "可以，我要炸雞和一杯茶。",
+         1
+        ],
+        [
+         "The books are in good order.",
+         "書排得很整齊。",
+         0
+        ],
+        [
+         "I ordered a book yesterday.",
+         "我昨天訂了一本書。",
+         0
+        ]
+       ],
+       "hint": "題目是問：歡迎！可以點餐了嗎？",
+       "start": "Yes. I'd like …",
+       "ok": "yes|yeah|yep|yup|sure|ok|okay|no|nope|like|want|have|please|chicken|noodles?|rice|not yet|minute"
+      },
+      {
+       "say": "We also have fried noodles. Would you like some?",
+       "zh": "我們也有炒麵。你要來一份嗎？",
+       "choices": [
+        [
+         "Yes, I'll have some fried noodles.",
+         "好，我要一份炒麵。",
+         1
+        ],
+        [
+         "The chicken is on the farm.",
+         "雞在農場裡。",
+         0
+        ],
+        [
+         "I'm sorry for being late.",
+         "抱歉我遲到了。",
+         0
+        ]
+       ],
+       "hint": "題目是問：我們也有炒麵。你要來一份嗎？",
+       "start": "Yes, I'll …",
+       "ok": "yes|yeah|yep|yup|sure|ok|okay|no|nope|have|like|please|thanks?|thank|full|some|one"
+      },
+      {
+       "say": "What do you think of night markets?",
+       "zh": "你覺得夜市怎麼樣？",
+       "choices": [
+        [
+         "I think they are fun because there is a lot of good food.",
+         "我覺得很好玩，因為有很多好吃的。",
+         1
+        ],
+        [
+         "I thought it was Monday.",
+         "我以為是星期一。",
+         0
+        ],
+        [
+         "The night bus is late.",
+         "夜班公車遲到了。",
+         0
+        ]
+       ],
+       "hint": "題目是問：你覺得夜市怎麼樣？",
+       "start": "I think they are …",
+       "any": true,
+       "no": "don't know|no idea|monday|bus is",
+       "modelNote": "（換成你的答案也可以）"
+      },
+      {
+       "say": "My friend Jack is visiting Taiwan. What Taiwanese food should he try?",
+       "zh": "我的朋友 Jack 來臺灣玩。他應該試試哪種臺灣食物？",
+       "choices": [
+        [
+         "He should try beef noodles.",
+         "他應該試試牛肉麵。",
+         1
+        ],
+        [
+         "He tried to open the window.",
+         "他試著打開窗戶。",
+         0
+        ],
+        [
+         "He comes from Canada.",
+         "他來自加拿大。",
+         0
+        ]
+       ],
+       "hint": "題目是問：我的朋友 Jack 來臺灣玩。他應該試試哪種臺灣食物？",
+       "start": "He should try …",
+       "any": true,
+       "no": "don't know|no idea|window|canada",
+       "modelNote": "（換成你的答案也可以）"
+      }
+     ]
+    }
+   ],
+   "realSteps": 60,
+   "min": 4,
+   "tip": "試著說一到兩句，可以加上原因。",
+   "playerVoice": "en-US-AvaNeural"
   },
   {
    "id": "hs",
-   "open": false,
+   "open": true,
    "name_zh": "高中",
    "name_en": "Senior High",
-   "stations": [],
-   "realSteps": 60
+   "stations": [
+    {
+     "id": "hss1",
+     "who": "s1",
+     "emoji": "🏡",
+     "x": 600,
+     "y": 1880,
+     "name_zh": "遊客中心",
+     "name_en": "Visitor Center",
+     "npc": "Helper Amy",
+     "voice": "en-US-JennyNeural",
+     "speak": true,
+     "words": [
+      [
+       "impression",
+       "印象"
+      ],
+      [
+       "tourism",
+       "觀光業"
+      ],
+      [
+       "hometown",
+       "家鄉"
+      ]
+     ],
+     "turns": [
+      {
+       "say": "What's your first impression of Tianwei?",
+       "zh": "你對田尾的第一印象是什麼？",
+       "choices": [
+        [
+         "I think Tianwei is a peaceful town with colorful flowers everywhere.",
+         "我覺得田尾是個寧靜的小鎮，到處都有色彩繽紛的花。",
+         1
+        ],
+        [
+         "My first class starts at eight.",
+         "我的第一堂課八點開始。",
+         0
+        ],
+        [
+         "I like his new haircut.",
+         "我喜歡他的新髮型。",
+         0
+        ]
+       ],
+       "hint": "題目是問：你對田尾的第一印象是什麼？",
+       "start": "I think …",
+       "any": true,
+       "no": "don't know|no idea|first class|haircut",
+       "modelNote": "（換成你的答案也可以）"
+      },
+      {
+       "say": "Why do you think tourists enjoy visiting small towns?",
+       "zh": "你覺得遊客為什麼喜歡去小鎮？",
+       "choices": [
+        [
+         "They can relax and experience local culture.",
+         "他們可以放鬆，體驗當地文化。",
+         1
+        ],
+        [
+         "They left their passports at the hotel.",
+         "他們把護照忘在飯店了。",
+         0
+        ],
+        [
+         "The town hall was built of brick.",
+         "鎮公所是用磚蓋的。",
+         0
+        ]
+       ],
+       "hint": "題目是問：你覺得遊客為什麼喜歡去小鎮？",
+       "start": "They can …",
+       "any": true,
+       "no": "don't know|no idea|passports?|brick",
+       "modelNote": "（換成你的答案也可以）"
+      },
+      {
+       "say": "Tourism brings in money, but it also causes traffic problems. How can we solve this?",
+       "zh": "觀光帶來收入，也造成交通問題。我們要怎麼解決？",
+       "choices": [
+        [
+         "We could encourage visitors to take buses or ride bicycles.",
+         "我們可以鼓勵遊客搭公車或騎腳踏車。",
+         1
+        ],
+        [
+         "I solved the math problem in five minutes.",
+         "我五分鐘就解出那題數學。",
+         0
+        ],
+        [
+         "The traffic light turned green.",
+         "綠燈亮了。",
+         0
+        ]
+       ],
+       "hint": "題目是問：觀光帶來收入，也造成交通問題。我們要怎麼解決？",
+       "start": "We could …",
+       "any": true,
+       "no": "don't know|no idea|math|turned green",
+       "modelNote": "（換成你的答案也可以）"
+      },
+      {
+       "say": "Where would you take a visitor in your hometown?",
+       "zh": "你會帶訪客去家鄉的哪裡？",
+       "choices": [
+        [
+         "I would take them to a traditional market because they could see how local people live.",
+         "我會帶他們去傳統市場，因為可以看到當地人怎麼生活。",
+         1
+        ],
+        [
+         "The visitor forgot his umbrella.",
+         "訪客忘了帶傘。",
+         0
+        ],
+        [
+         "I showed my ticket to the driver.",
+         "我把車票拿給司機看。",
+         0
+        ]
+       ],
+       "hint": "題目是問：你會帶訪客去家鄉的哪裡？",
+       "start": "I would take them to …",
+       "any": true,
+       "no": "don't know|no idea|umbrella|ticket",
+       "modelNote": "（換成你的答案也可以）"
+      }
+     ]
+    },
+    {
+     "id": "hss2",
+     "who": "s2",
+     "emoji": "🌼",
+     "x": 300,
+     "y": 1500,
+     "name_zh": "公路花園",
+     "name_en": "Highway Garden",
+     "npc": "Farmer Ben",
+     "voice": "en-US-GuyNeural",
+     "speak": true,
+     "words": [
+      [
+       "drone",
+       "無人機"
+      ],
+      [
+       "affect",
+       "影響"
+      ],
+      [
+       "technology",
+       "科技"
+      ]
+     ],
+     "turns": [
+      {
+       "say": "Would you like to be a farmer? Why or why not?",
+       "zh": "你想當農夫嗎？為什麼？",
+       "choices": [
+        [
+         "No, because the work is hard, but I respect farmers.",
+         "不想，因為工作很辛苦，但我很尊敬農夫。",
+         1
+        ],
+        [
+         "The farmer isn't at home right now.",
+         "農夫現在不在家。",
+         0
+        ],
+        [
+         "The farm is next to the river.",
+         "農場在河邊。",
+         0
+        ]
+       ],
+       "hint": "題目是問：你想當農夫嗎？為什麼？",
+       "start": "No, because … / Yes, because …",
+       "any": true,
+       "no": "don't know|no idea|at home|next to the river",
+       "modelNote": "（換成你的答案也可以）"
+      },
+      {
+       "say": "Summers are getting hotter. How could this affect my flowers?",
+       "zh": "夏天愈來愈熱。這可能會怎麼影響我的花？",
+       "choices": [
+        [
+         "The flowers may not grow well if it's too hot.",
+         "太熱的話，花可能長不好。",
+         1
+        ],
+        [
+         "The weather report is on Channel Five.",
+         "氣象報告在第五台。",
+         0
+        ],
+        [
+         "I'd better wear a jacket tonight.",
+         "我今晚最好穿外套。",
+         0
+        ]
+       ],
+       "hint": "題目是問：夏天愈來愈熱。這可能會怎麼影響我的花？",
+       "start": "The flowers may …",
+       "any": true,
+       "no": "don't know|no idea|channel|jacket",
+       "modelNote": "（換成你的答案也可以）"
+      },
+      {
+       "say": "Some farmers use new technology, such as drones. What do you think about that?",
+       "zh": "有些農夫使用無人機等新科技。你有什麼看法？",
+       "choices": [
+        [
+         "I think drones save time and make the work easier.",
+         "我覺得無人機省時，也讓工作更輕鬆。",
+         1
+        ],
+        [
+         "Drones are sold on the third floor.",
+         "無人機在三樓賣。",
+         0
+        ],
+        [
+         "I used my phone to call a taxi.",
+         "我用手機叫計程車。",
+         0
+        ]
+       ],
+       "hint": "題目是問：有些農夫使用無人機等新科技。你有什麼看法？",
+       "start": "I think …",
+       "any": true,
+       "no": "don't know|no idea|third floor|taxi",
+       "modelNote": "（換成你的答案也可以）"
+      },
+      {
+       "say": "How can we get more young people interested in farming?",
+       "zh": "要怎麼讓更多年輕人對農業有興趣？",
+       "choices": [
+        [
+         "Schools could offer farm visits and hands-on classes.",
+         "學校可以安排農場參觀和實作課程。",
+         1
+        ],
+        [
+         "The young man got on the wrong train.",
+         "那個年輕人搭錯火車了。",
+         0
+        ],
+        [
+         "I'm interested in that blue shirt.",
+         "我對那件藍襯衫有興趣。",
+         0
+        ]
+       ],
+       "hint": "題目是問：要怎麼讓更多年輕人對農業有興趣？",
+       "start": "Schools could …",
+       "any": true,
+       "no": "don't know|no idea|wrong train|shirt",
+       "modelNote": "（換成你的答案也可以）"
+      }
+     ]
+    },
+    {
+     "id": "hss3",
+     "who": "s3",
+     "emoji": "🏮",
+     "x": 860,
+     "y": 1240,
+     "name_zh": "天乙宮",
+     "name_en": "Tianyi Temple",
+     "npc": "Grandpa Lee",
+     "voice": "en-US-ChristopherNeural",
+     "speak": true,
+     "words": [
+      [
+       "tradition",
+       "傳統"
+      ],
+      [
+       "generation",
+       "世代"
+      ],
+      [
+       "patient",
+       "有耐心的"
+      ]
+     ],
+     "turns": [
+      {
+       "say": "Which family tradition is important to you?",
+       "zh": "哪一項家庭傳統對你很重要？",
+       "choices": [
+        [
+         "Having dinner together on Lunar New Year's Eve is important to me.",
+         "除夕一起吃年夜飯對我很重要。",
+         1
+        ],
+        [
+         "It is important to lock the door.",
+         "鎖門很重要。",
+         0
+        ],
+        [
+         "My family name is easy to spell.",
+         "我的姓很好拼。",
+         0
+        ]
+       ],
+       "hint": "題目是問：哪一項家庭傳統對你很重要？",
+       "start": "… is important to me.",
+       "any": true,
+       "no": "don't know|no idea|lock|spell",
+       "modelNote": "（換成你的答案也可以）"
+      },
+      {
+       "say": "Do you think young people still care about traditions?",
+       "zh": "你覺得年輕人還在乎傳統嗎？",
+       "choices": [
+        [
+         "Yes, but they follow traditions in new ways.",
+         "在乎，不過他們用新的方式延續傳統。",
+         1
+        ],
+        [
+         "The young trees need more water.",
+         "小樹需要更多水。",
+         0
+        ],
+        [
+         "I don't care for coffee.",
+         "我不喜歡咖啡。",
+         0
+        ]
+       ],
+       "hint": "題目是問：你覺得年輕人還在乎傳統嗎？",
+       "start": "Yes, but … / No, because …",
+       "any": true,
+       "no": "don't know|no idea|trees|coffee",
+       "modelNote": "（換成你的答案也可以）"
+      },
+      {
+       "say": "What can older people learn from the younger generation?",
+       "zh": "長輩可以向年輕世代學什麼？",
+       "choices": [
+        [
+         "They can learn how to use new technology.",
+         "他們可以學習使用新科技。",
+         1
+        ],
+        [
+         "They are sitting next to the old building.",
+         "他們坐在舊大樓旁邊。",
+         0
+        ],
+        [
+         "I learned to swim when I was six.",
+         "我六歲學會游泳。",
+         0
+        ]
+       ],
+       "hint": "題目是問：長輩可以向年輕世代學什麼？",
+       "start": "They can learn …",
+       "any": true,
+       "no": "don't know|no idea|sitting|swim",
+       "modelNote": "（換成你的答案也可以）"
+      },
+      {
+       "say": "What have you learned from your grandparents?",
+       "zh": "你從祖父母身上學到什麼？",
+       "choices": [
+        [
+         "I have learned to be patient and not to waste food.",
+         "我學會要有耐心，不浪費食物。",
+         1
+        ],
+        [
+         "My grandparents live on the second floor.",
+         "我祖父母住二樓。",
+         0
+        ],
+        [
+         "I have lost my grandfather's address.",
+         "我弄丟了爺爺的地址。",
+         0
+        ]
+       ],
+       "hint": "題目是問：你從祖父母身上學到什麼？",
+       "start": "I have learned to …",
+       "any": true,
+       "no": "don't know|no idea|second floor|address",
+       "modelNote": "（換成你的答案也可以）"
+      }
+     ]
+    },
+    {
+     "id": "hss4",
+     "who": "s4",
+     "emoji": "🪴",
+     "x": 420,
+     "y": 940,
+     "name_zh": "花間小舖",
+     "name_en": "Flower Shop",
+     "npc": "Shop Owner Mia",
+     "voice": "en-US-AriaNeural",
+     "speak": true,
+     "words": [
+      [
+       "product",
+       "產品"
+      ],
+      [
+       "environment",
+       "環境"
+      ],
+      [
+       "service",
+       "服務"
+      ]
+     ],
+     "turns": [
+      {
+       "say": "Hi! Do you prefer shopping online or in a store? Why?",
+       "zh": "嗨！你比較喜歡網購還是到店裡買？為什麼？",
+       "choices": [
+        [
+         "I prefer shopping in a store because I can see the products in person.",
+         "我比較喜歡到店裡買，因為可以親眼看到商品。",
+         1
+        ],
+        [
+         "I prefer to sit by the window.",
+         "我比較想坐窗邊。",
+         0
+        ],
+        [
+         "The bank is on the corner.",
+         "銀行在轉角。",
+         0
+        ]
+       ],
+       "hint": "題目是問：嗨！你比較喜歡網購還是到店裡買？為什麼？",
+       "start": "I prefer …",
+       "ok": "online|on line|stores?|shops?|both|internet"
+      },
+      {
+       "say": "Some shops no longer give out plastic bags. Is that a good idea?",
+       "zh": "有些商店不再提供塑膠袋。這是好主意嗎？",
+       "choices": [
+        [
+         "Yes, because it reduces waste and protects the environment.",
+         "是，因為可以減少垃圾、保護環境。",
+         1
+        ],
+        [
+         "The plastic chair is broken.",
+         "塑膠椅壞了。",
+         0
+        ],
+        [
+         "I took the train to work yesterday.",
+         "我昨天搭火車上班。",
+         0
+        ]
+       ],
+       "hint": "題目是問：有些商店不再提供塑膠袋。這是好主意嗎？",
+       "start": "Yes, because … / No, because …",
+       "any": true,
+       "no": "don't know|no idea|chair|train",
+       "modelNote": "（換成你的答案也可以）"
+      },
+      {
+       "say": "A customer is unhappy because her plant died. What should I say to her?",
+       "zh": "有位客人因為植物死了不開心。我該對她說什麼？",
+       "choices": [
+        [
+         "You could say you're sorry to hear that and help her choose another plant.",
+         "你可以說聽到這件事你很遺憾，再幫她選另一盆。",
+         1
+        ],
+        [
+         "She said her plane was delayed.",
+         "她說她的班機延誤了。",
+         0
+        ],
+        [
+         "You should turn left at the corner.",
+         "你應該在轉角左轉。",
+         0
+        ]
+       ],
+       "hint": "題目是問：有位客人因為植物死了不開心。我該對她說什麼？",
+       "start": "You could say …",
+       "any": true,
+       "no": "don't know|no idea|plane|turn left",
+       "modelNote": "（換成你的答案也可以）"
+      },
+      {
+       "say": "How can a small shop compete with big online stores?",
+       "zh": "小店要怎麼和大型網路商店競爭？",
+       "choices": [
+        [
+         "It can offer friendly service and special products.",
+         "它可以提供親切的服務和特別的產品。",
+         1
+        ],
+        [
+         "It can hold two liters of water.",
+         "它可以裝兩公升的水。",
+         0
+        ],
+        [
+         "The competition begins at noon.",
+         "比賽中午開始。",
+         0
+        ]
+       ],
+       "hint": "題目是問：小店要怎麼和大型網路商店競爭？",
+       "start": "It can offer …",
+       "any": true,
+       "no": "don't know|no idea|liters|noon",
+       "modelNote": "（換成你的答案也可以）"
+      }
+     ]
+    },
+    {
+     "id": "hss5",
+     "who": "s5",
+     "emoji": "🌳",
+     "x": 820,
+     "y": 640,
+     "name_zh": "怡心園",
+     "name_en": "Yixin Garden",
+     "npc": "New Friend Kiki",
+     "voice": "en-GB-MaisieNeural",
+     "speak": true,
+     "words": [
+      [
+       "stress",
+       "壓力"
+      ],
+      [
+       "design",
+       "設計"
+      ],
+      [
+       "advice",
+       "建議"
+      ]
+     ],
+     "turns": [
+      {
+       "say": "I've got so many tests this week. How do you deal with stress?",
+       "zh": "我這星期有好多考試。你怎麼面對壓力？",
+       "choices": [
+        [
+         "I usually go jogging or talk to my friends.",
+         "我通常去慢跑，或找朋友聊聊。",
+         1
+        ],
+        [
+         "I made a deal to buy the car.",
+         "我談好要買那輛車。",
+         0
+        ],
+        [
+         "The test paper is on your desk.",
+         "考卷在你桌上。",
+         0
+        ]
+       ],
+       "hint": "題目是問：我這星期有好多考試。你怎麼面對壓力？",
+       "start": "I usually …",
+       "any": true,
+       "no": "don't know|no idea|the car|your desk",
+       "modelNote": "（換成你的答案也可以）"
+      },
+      {
+       "say": "Is it a good idea for students to have part-time jobs? What do you think?",
+       "zh": "學生打工是個好主意嗎？你覺得呢？",
+       "choices": [
+        [
+         "I think it's fine as long as it doesn't affect their studies.",
+         "我覺得可以，只要不影響課業。",
+         1
+        ],
+        [
+         "The students are waiting for the bus.",
+         "學生們在等公車。",
+         0
+        ],
+        [
+         "The job interview is on the second floor.",
+         "面試在二樓。",
+         0
+        ]
+       ],
+       "hint": "題目是問：學生打工是個好主意嗎？你覺得呢？",
+       "start": "I think it's …",
+       "any": true,
+       "no": "don't know|no idea|waiting for|second floor",
+       "modelNote": "（換成你的答案也可以）"
+      },
+      {
+       "say": "What do you want to study in college, and why?",
+       "zh": "你大學想念什麼？為什麼？",
+       "choices": [
+        [
+         "I want to study design because I enjoy creating things.",
+         "我想念設計，因為我喜歡創作。",
+         1
+        ],
+        [
+         "I studied in the library until it closed.",
+         "我在圖書館念書念到關門。",
+         0
+        ],
+        [
+         "The college gate is painted white.",
+         "大學的校門漆成白色。",
+         0
+        ]
+       ],
+       "hint": "題目是問：你大學想念什麼？為什麼？",
+       "start": "I want to study …",
+       "any": true,
+       "no": "don't know|no idea|library|gate",
+       "modelNote": "（換成你的答案也可以）"
+      },
+      {
+       "say": "My friend spends too much time on social media. What advice would you give her?",
+       "zh": "我朋友花太多時間在社群媒體上。你會給她什麼建議？",
+       "choices": [
+        [
+         "I would tell her to set a daily time limit.",
+         "我會建議她設定每天的使用時間上限。",
+         1
+        ],
+        [
+         "I would give her ten dollars for the ticket.",
+         "我會給她十元買票。",
+         0
+        ],
+        [
+         "She told me to take the next train.",
+         "她叫我搭下一班火車。",
+         0
+        ]
+       ],
+       "hint": "題目是問：我朋友花太多時間在社群媒體上。你會給她什麼建議？",
+       "start": "I would tell her to …",
+       "any": true,
+       "no": "don't know|no idea|ticket|next train",
+       "modelNote": "（換成你的答案也可以）"
+      }
+     ]
+    },
+    {
+     "id": "hss6",
+     "who": "s6",
+     "emoji": "🍜",
+     "x": 380,
+     "y": 330,
+     "name_zh": "週六夜市",
+     "name_en": "Saturday Night Market",
+     "npc": "Food Seller Tom",
+     "voice": "en-US-EricNeural",
+     "speak": true,
+     "words": [
+      [
+       "atmosphere",
+       "氣氛"
+      ],
+      [
+       "healthy",
+       "健康的"
+      ],
+      [
+       "reusable",
+       "可重複使用的"
+      ]
+     ],
+     "turns": [
+      {
+       "say": "Why do you think people love night markets?",
+       "zh": "你覺得大家為什麼喜歡夜市？",
+       "choices": [
+        [
+         "People love them because the food is cheap and the atmosphere is lively.",
+         "大家喜歡夜市，因為食物便宜、氣氛熱鬧。",
+         1
+        ],
+        [
+         "People park their cars in the basement.",
+         "大家把車停在地下室。",
+         0
+        ],
+        [
+         "The night bus leaves at eleven.",
+         "夜班公車十一點開。",
+         0
+        ]
+       ],
+       "hint": "題目是問：你覺得大家為什麼喜歡夜市？",
+       "start": "People love them because …",
+       "any": true,
+       "no": "don't know|no idea|basement|night bus",
+       "modelNote": "（換成你的答案也可以）"
+      },
+      {
+       "say": "Is night market food healthy? What do you think?",
+       "zh": "夜市的食物健康嗎？你覺得呢？",
+       "choices": [
+        [
+         "It depends on what you eat. Fried food can be unhealthy if you eat it too often.",
+         "要看你吃什麼。太常吃油炸食物可能不健康。",
+         1
+        ],
+        [
+         "The market is two blocks away.",
+         "市場離這裡兩個街區。",
+         0
+        ],
+        [
+         "My teacher looks healthy today.",
+         "老師今天看起來很健康。",
+         0
+        ]
+       ],
+       "hint": "題目是問：夜市的食物健康嗎？你覺得呢？",
+       "start": "It depends on …",
+       "any": true,
+       "no": "don't know|no idea|blocks|my teacher",
+       "modelNote": "（換成你的答案也可以）"
+      },
+      {
+       "say": "We use a lot of paper cups and plastic forks. How can we reduce waste?",
+       "zh": "我們用很多紙杯和塑膠叉。要怎麼減少垃圾？",
+       "choices": [
+        [
+         "Customers could bring their own reusable cups and forks.",
+         "客人可以自己帶可重複使用的杯子和叉子。",
+         1
+        ],
+        [
+         "I'd like another cup of coffee.",
+         "我想再來一杯咖啡。",
+         0
+        ],
+        [
+         "The fork is on the left side of the plate.",
+         "叉子在盤子左邊。",
+         0
+        ]
+       ],
+       "hint": "題目是問：我們用很多紙杯和塑膠叉。要怎麼減少垃圾？",
+       "start": "Customers could …",
+       "any": true,
+       "no": "don't know|no idea|coffee|left side",
+       "modelNote": "（換成你的答案也可以）"
+      },
+      {
+       "say": "If you had your own food stand, what would you sell?",
+       "zh": "如果你有自己的小吃攤，你會賣什麼？",
+       "choices": [
+        [
+         "I would sell fruit tea because it's popular and easy to make.",
+         "我會賣水果茶，因為受歡迎又容易做。",
+         1
+        ],
+        [
+         "I stood in line for twenty minutes.",
+         "我排隊排了二十分鐘。",
+         0
+        ],
+        [
+         "I sold my old bike last week.",
+         "我上星期賣掉舊腳踏車。",
+         0
+        ]
+       ],
+       "hint": "題目是問：如果你有自己的小吃攤，你會賣什麼？",
+       "start": "I would sell …",
+       "any": true,
+       "no": "don't know|no idea|in line|last week",
+       "modelNote": "（換成你的答案也可以）"
+      }
+     ]
+    }
+   ],
+   "realSteps": 60,
+   "min": 6,
+   "tip": "說出你的看法，再加上理由。",
+   "playerVoice": "en-US-AvaNeural"
   },
   {
    "id": "ad",
-   "open": false,
+   "open": true,
    "name_zh": "成人",
    "name_en": "Adults",
-   "stations": [],
-   "realSteps": 60
+   "stations": [
+    {
+     "id": "ads1",
+     "who": "s1",
+     "emoji": "🏡",
+     "x": 600,
+     "y": 1880,
+     "name_zh": "遊客中心",
+     "name_en": "Visitor Center",
+     "npc": "Helper Amy",
+     "voice": "en-US-JennyNeural",
+     "speak": true,
+     "words": [
+      [
+       "information",
+       "資訊"
+      ],
+      [
+       "rent",
+       "租"
+      ],
+      [
+       "nearby",
+       "在附近"
+      ]
+     ],
+     "turns": [
+      {
+       "say": "Good morning! How can I help you today?",
+       "zh": "早安！今天需要什麼協助？",
+       "choices": [
+        [
+         "Hi, I'd like some information about the gardens.",
+         "你好，我想要一些花園的資訊。",
+         1
+        ],
+        [
+         "I helped my neighbor yesterday.",
+         "我昨天幫了鄰居。",
+         0
+        ],
+        [
+         "Good night. Sleep well.",
+         "晚安，好好睡。",
+         0
+        ]
+       ],
+       "hint": "題目是問：早安！今天需要什麼協助？",
+       "start": "I'd like …",
+       "any": true,
+       "no": "don't know|no idea|yesterday|good night",
+       "modelNote": "（換成你的答案也可以）"
+      },
+      {
+       "say": "How long are you planning to stay?",
+       "zh": "你打算待多久？",
+       "choices": [
+        [
+         "Just for the day. I'm leaving this evening.",
+         "只待一天，我今天傍晚離開。",
+         1
+        ],
+        [
+         "It's about two meters long.",
+         "它大約兩公尺長。",
+         0
+        ],
+        [
+         "I stayed up late last night.",
+         "我昨晚熬夜。",
+         0
+        ]
+       ],
+       "hint": "題目是問：你打算待多久？",
+       "start": "Just for …",
+       "ok": "days?|hours?|weeks?|morning|afternoon|evening|tonight|today|tomorrow|until|one|two|three|half|nights?"
+      },
+      {
+       "say": "Would you prefer to walk around or rent a bike?",
+       "zh": "你想走路逛逛，還是租腳踏車？",
+       "choices": [
+        [
+         "I'd like to rent a bike, please.",
+         "我想租腳踏車，麻煩你。",
+         1
+        ],
+        [
+         "I walked into the wrong room.",
+         "我走錯房間了。",
+         0
+        ],
+        [
+         "The bank closes at three thirty.",
+         "銀行三點半關門。",
+         0
+        ]
+       ],
+       "hint": "題目是問：你想走路逛逛，還是租腳踏車？",
+       "start": "I'd like to …",
+       "ok": "walk|walking|bike|bikes|bicycle|rent|car|drive|either|both"
+      },
+      {
+       "say": "Is there anything else you'd like to know?",
+       "zh": "還有什麼想知道的嗎？",
+       "choices": [
+        [
+         "Yes. Is there a restroom nearby?",
+         "有，附近有洗手間嗎？",
+         1
+        ],
+        [
+         "Everyone knows my name.",
+         "大家都知道我的名字。",
+         0
+        ],
+        [
+         "I know his older brother.",
+         "我認識他哥哥。",
+         0
+        ]
+       ],
+       "hint": "題目是問：還有什麼想知道的嗎？",
+       "start": "Yes. Is there …",
+       "ok": "yes|yeah|yep|yup|sure|ok|okay|no|nope|where|is there|nothing|that's all|that's it|thanks?|thank|how|what|when|can|restroom|parking|good"
+      }
+     ]
+    },
+    {
+     "id": "ads2",
+     "who": "s2",
+     "emoji": "🌼",
+     "x": 300,
+     "y": 1500,
+     "name_zh": "公路花園",
+     "name_en": "Highway Garden",
+     "npc": "Farmer Ben",
+     "voice": "en-US-GuyNeural",
+     "speak": true,
+     "words": [
+      [
+       "plant",
+       "植物"
+      ],
+      [
+       "indoors",
+       "在室內"
+      ],
+      [
+       "sunlight",
+       "陽光"
+      ]
+     ],
+     "turns": [
+      {
+       "say": "Hello! Are you interested in growing plants?",
+       "zh": "你好！你對種植物有興趣嗎？",
+       "choices": [
+        [
+         "Yes, I have a few on my balcony.",
+         "有，我陽台上有幾盆。",
+         1
+        ],
+        [
+         "The shop opens at nine.",
+         "那家店九點開門。",
+         0
+        ],
+        [
+         "The interest rate is low.",
+         "利率很低。",
+         0
+        ]
+       ],
+       "hint": "題目是問：你好！你對種植物有興趣嗎？",
+       "start": "Yes, I have …",
+       "ok": "yes|yeah|yep|yup|sure|ok|okay|no|nope|have|like|love|balcony|garden|not|never|interested|few"
+      },
+      {
+       "say": "If you bought a plant, would you keep it indoors or outdoors?",
+       "zh": "如果你買了一盆植物，你會放在室內還是室外？",
+       "choices": [
+        [
+         "I'd keep it indoors, next to a window.",
+         "我會放室內，靠窗的地方。",
+         1
+        ],
+        [
+         "I keep my money in the bank.",
+         "我把錢存在銀行。",
+         0
+        ],
+        [
+         "The door is locked.",
+         "門鎖住了。",
+         0
+        ]
+       ],
+       "hint": "題目是問：如果你買了一盆植物，你會放在室內還是室外？",
+       "start": "I'd keep it …",
+       "ok": "indoors?|in doors?|outdoors?|out doors?|inside|outside|window|balcony|living|kitchen|office|garden|yard|both|home"
+      },
+      {
+       "say": "This plant usually needs watering twice a week. Would that work for you?",
+       "zh": "這種植物通常一星期要澆兩次水。你可以嗎？",
+       "choices": [
+        [
+         "That's fine. I can do that.",
+         "沒問題，我做得到。",
+         1
+        ],
+        [
+         "The meeting is next week.",
+         "會議在下星期。",
+         0
+        ],
+        [
+         "She is standing over there.",
+         "她站在那邊。",
+         0
+        ]
+       ],
+       "hint": "題目是問：這種植物通常一星期要澆兩次水。你可以嗎？",
+       "start": "That's …",
+       "ok": "yes|yeah|yep|yup|sure|ok|okay|no|nope|fine|good|great|problem|can|easy|perfect|busy|forget|work|works"
+      },
+      {
+       "say": "Do you have any questions about this plant?",
+       "zh": "關於這盆植物，你有什麼想問的嗎？",
+       "choices": [
+        [
+         "Yes. How much sunlight does it need?",
+         "有，它需要多少陽光？",
+         1
+        ],
+        [
+         "I answered the phone.",
+         "我接了電話。",
+         0
+        ],
+        [
+         "The next bus leaves at ten.",
+         "下一班公車十點開。",
+         0
+        ]
+       ],
+       "hint": "題目是問：關於這盆植物，你有什麼想問的嗎？",
+       "start": "Yes. How …",
+       "ok": "yes|yeah|yep|yup|sure|ok|okay|no|nope|how|what|when|where|does|can|is it|nothing|thanks?|thank|that's all|should"
+      }
+     ]
+    },
+    {
+     "id": "ads3",
+     "who": "s3",
+     "emoji": "🏮",
+     "x": 860,
+     "y": 1240,
+     "name_zh": "天乙宮",
+     "name_en": "Tianyi Temple",
+     "npc": "Grandpa Lee",
+     "voice": "en-US-ChristopherNeural",
+     "speak": true,
+     "words": [
+      [
+       "living",
+       "生計"
+      ],
+      [
+       "hometown",
+       "家鄉"
+      ],
+      [
+       "practice",
+       "練習"
+      ]
+     ],
+     "turns": [
+      {
+       "say": "Nice to meet you. What do you do for a living?",
+       "zh": "很高興認識你。你從事什麼工作？",
+       "choices": [
+        [
+         "I work in an office as an accountant.",
+         "我在辦公室擔任會計。",
+         1
+        ],
+        [
+         "I live on the third floor.",
+         "我住三樓。",
+         0
+        ],
+        [
+         "I do the dishes after dinner.",
+         "我晚餐後洗碗。",
+         0
+        ]
+       ],
+       "hint": "題目是問：很高興認識你。你從事什麼工作？",
+       "start": "I work …",
+       "any": true,
+       "no": "don't know|no idea|live on|dishes",
+       "modelNote": "（換成你的答案也可以）"
+      },
+      {
+       "say": "What is your hometown like?",
+       "zh": "你的家鄉是什麼樣子？",
+       "choices": [
+        [
+         "It's a small town near the sea.",
+         "是個靠海的小鎮。",
+         1
+        ],
+        [
+         "I'd like a cup of tea.",
+         "我想要一杯茶。",
+         0
+        ],
+        [
+         "My home phone is broken.",
+         "我家的電話壞了。",
+         0
+        ]
+       ],
+       "hint": "題目是問：你的家鄉是什麼樣子？",
+       "start": "It's a …",
+       "any": true,
+       "no": "don't know|no idea|cup of tea|broken",
+       "modelNote": "（換成你的答案也可以）"
+      },
+      {
+       "say": "How do you stay healthy?",
+       "zh": "你怎麼保持健康？",
+       "choices": [
+        [
+         "I take a walk every evening.",
+         "我每天傍晚散步。",
+         1
+        ],
+        [
+         "I stayed at a hotel.",
+         "我住在飯店。",
+         0
+        ],
+        [
+         "The hospital is on the right.",
+         "醫院在右邊。",
+         0
+        ]
+       ],
+       "hint": "題目是問：你怎麼保持健康？",
+       "start": "I …",
+       "any": true,
+       "no": "don't know|no idea|hotel|hospital",
+       "modelNote": "（換成你的答案也可以）"
+      },
+      {
+       "say": "You speak English well! How do you practice?",
+       "zh": "你英文說得很好！你平常怎麼練習？",
+       "choices": [
+        [
+         "Thank you. I practice speaking a little every day.",
+         "謝謝，我每天都會練習說一點。",
+         1
+        ],
+        [
+         "The library closes at five.",
+         "圖書館五點關門。",
+         0
+        ],
+        [
+         "I feel much better now.",
+         "我現在好多了。",
+         0
+        ]
+       ],
+       "hint": "題目是問：你英文說得很好！你平常怎麼練習？",
+       "start": "Thank you. I …",
+       "any": true,
+       "no": "don't know|no idea|closes|feel much better",
+       "modelNote": "（換成你的答案也可以）"
+      }
+     ]
+    },
+    {
+     "id": "ads4",
+     "who": "s4",
+     "emoji": "🪴",
+     "x": 420,
+     "y": 940,
+     "name_zh": "花間小舖",
+     "name_en": "Flower Shop",
+     "npc": "Shop Owner Mia",
+     "voice": "en-US-AriaNeural",
+     "speak": true,
+     "words": [
+      [
+       "budget",
+       "預算"
+      ],
+      [
+       "wrap",
+       "包裝"
+      ],
+      [
+       "receipt",
+       "收據"
+      ]
+     ],
+     "turns": [
+      {
+       "say": "Hi there! Are you looking for anything special?",
+       "zh": "你好！你在找什麼特別的東西嗎？",
+       "choices": [
+        [
+         "I'm looking for a gift for a friend.",
+         "我在找送朋友的禮物。",
+         1
+        ],
+        [
+         "The fridge is empty.",
+         "冰箱是空的。",
+         0
+        ],
+        [
+         "My flight was cancelled.",
+         "我的班機取消了。",
+         0
+        ]
+       ],
+       "hint": "題目是問：你好！你在找什麼特別的東西嗎？",
+       "start": "I'm looking for …",
+       "ok": "yes|yeah|yep|yup|sure|ok|okay|no|nope|gift|present|looking|flowers?|plants?|want|need|something|browsing|for|cactus"
+      },
+      {
+       "say": "What's your budget?",
+       "zh": "你的預算是多少？",
+       "choices": [
+        [
+         "Around five hundred dollars.",
+         "大約五百元。",
+         1
+        ],
+        [
+         "My bus leaves at five.",
+         "我的公車五點開。",
+         0
+        ],
+        [
+         "It's five kilometers from here.",
+         "離這裡五公里。",
+         0
+        ]
+       ],
+       "hint": "題目是問：你的預算是多少？",
+       "start": "Around …",
+       "ok": "hundred|thousand|dollars|[0-9]+|around|about|under|less|more|nt|fifty|cheap|limit"
+      },
+      {
+       "say": "How about this gift box? Shall I wrap it for you?",
+       "zh": "這個禮盒怎麼樣？要幫你包裝嗎？",
+       "choices": [
+        [
+         "Yes, please. That would be great.",
+         "好，麻煩你，太好了。",
+         1
+        ],
+        [
+         "I'll be back on Monday.",
+         "我星期一回來。",
+         0
+        ],
+        [
+         "The map is wrong.",
+         "地圖是錯的。",
+         0
+        ]
+       ],
+       "hint": "題目是問：這個禮盒怎麼樣？要幫你包裝嗎？",
+       "start": "Yes, please. …",
+       "ok": "yes|yeah|yep|yup|sure|ok|okay|no|nope|please|great|thanks?|thank|need|nice|fine|wrap"
+      },
+      {
+       "say": "Would you like to pay in cash or by card?",
+       "zh": "你要付現還是刷卡？",
+       "choices": [
+        [
+         "In cash, please. Could I have a receipt?",
+         "付現，麻煩給我收據。",
+         1
+        ],
+        [
+         "I sent her a birthday card.",
+         "我寄了生日卡給她。",
+         0
+        ],
+        [
+         "Please pay attention.",
+         "請專心。",
+         0
+        ]
+       ],
+       "hint": "題目是問：你要付現還是刷卡？",
+       "start": "In cash … / By card …",
+       "ok": "cash|catch|card|credit|line pay|apple|phone|mobile|cart"
+      }
+     ]
+    },
+    {
+     "id": "ads5",
+     "who": "s5",
+     "emoji": "🌳",
+     "x": 820,
+     "y": 640,
+     "name_zh": "怡心園",
+     "name_en": "Yixin Garden",
+     "npc": "New Friend Kiki",
+     "voice": "en-GB-MaisieNeural",
+     "speak": true,
+     "words": [
+      [
+       "photo",
+       "照片"
+      ],
+      [
+       "map",
+       "地圖"
+      ],
+      [
+       "kind",
+       "親切的"
+      ]
+     ],
+     "turns": [
+      {
+       "say": "Excuse me! Could you take a photo of us?",
+       "zh": "不好意思！可以幫我們拍張合照嗎？",
+       "choices": [
+        [
+         "Sure! Say cheese!",
+         "當然！笑一個！",
+         1
+        ],
+        [
+         "I took the medicine at noon.",
+         "我中午吃了藥。",
+         0
+        ],
+        [
+         "The photo shop is closed.",
+         "照相館關門了。",
+         0
+        ]
+       ],
+       "hint": "題目是問：不好意思！可以幫我們拍張合照嗎？",
+       "start": "Sure! …",
+       "ok": "yes|yeah|yep|yup|sure|ok|okay|no|nope|cheese|of course|problem|love to|happy|ready"
+      },
+      {
+       "say": "By the way, where are you heading?",
+       "zh": "對了，你要去哪裡？",
+       "choices": [
+        [
+         "I'm trying to find the night market.",
+         "我在找夜市。",
+         1
+        ],
+        [
+         "I lost my umbrella last month.",
+         "我上個月弄丟了雨傘。",
+         0
+        ],
+        [
+         "I'm going to be fifty next year.",
+         "我明年五十歲。",
+         0
+        ]
+       ],
+       "hint": "題目是問：對了，你要去哪裡？",
+       "start": "I'm …",
+       "ok": "market|temple|garden|shop|station|bus|restroom|toilet|parking|hotel|flowers?|find|looking for|center|home|not lost|no"
+      },
+      {
+       "say": "Let's check the map together. Do you have one on your phone?",
+       "zh": "我們一起看地圖吧。你的手機上有地圖嗎？",
+       "choices": [
+        [
+         "Yes, I do. Here it is.",
+         "有，在這裡。",
+         1
+        ],
+        [
+         "The sky is clear tonight.",
+         "今晚天空很晴朗。",
+         0
+        ],
+        [
+         "I left my keys at home.",
+         "我把鑰匙忘在家裡。",
+         0
+        ]
+       ],
+       "hint": "題目是問：我們一起看地圖吧。你的手機上有地圖嗎？",
+       "start": "Yes, I do. …",
+       "ok": "yes|yeah|yep|yup|sure|ok|okay|no|nope|i do|don't|here|have|battery|sorry"
+      },
+      {
+       "say": "Would you like me to show you the way?",
+       "zh": "要我帶你去嗎？",
+       "choices": [
+        [
+         "Yes, please. That's very kind of you.",
+         "好，麻煩你，你人真好。",
+         1
+        ],
+        [
+         "I bought these shoes last week.",
+         "這雙鞋是我上星期買的。",
+         0
+        ],
+        [
+         "The show starts at ten.",
+         "表演十點開始。",
+         0
+        ]
+       ],
+       "hint": "題目是問：要我帶你去嗎？",
+       "start": "Yes, please. …",
+       "ok": "yes|yeah|yep|yup|sure|ok|okay|no|nope|kind|thanks?|thank|please|nice|great|fine|appreciate"
+      }
+     ]
+    },
+    {
+     "id": "ads6",
+     "who": "s6",
+     "emoji": "🍜",
+     "x": 380,
+     "y": 330,
+     "name_zh": "週六夜市",
+     "name_en": "Saturday Night Market",
+     "npc": "Food Seller Tom",
+     "voice": "en-US-EricNeural",
+     "speak": true,
+     "words": [
+      [
+       "soup",
+       "湯"
+      ],
+      [
+       "allergic",
+       "過敏的"
+      ],
+      [
+       "bill",
+       "帳單"
+      ]
+     ],
+     "turns": [
+      {
+       "say": "Good evening! Is this for here or to go?",
+       "zh": "您好！內用還是外帶？",
+       "choices": [
+        [
+         "For here, please.",
+         "內用，麻煩你。",
+         1
+        ],
+        [
+         "I go there every summer.",
+         "我每年夏天都去那裡。",
+         0
+        ],
+        [
+         "Here is my passport.",
+         "這是我的護照。",
+         0
+        ]
+       ],
+       "hint": "題目是問：您好！內用還是外帶？",
+       "start": "For …",
+       "ok": "for here|for hear|to go|take out|takeout|take away|stay|eat in|here please"
+      },
+      {
+       "say": "What can I get for you?",
+       "zh": "你要點什麼？",
+       "choices": [
+        [
+         "I'll have the fried rice and a bowl of soup.",
+         "我要炒飯和一碗湯。",
+         1
+        ],
+        [
+         "I'll get off at the next stop.",
+         "我下一站下車。",
+         0
+        ],
+        [
+         "You can get it fixed tomorrow.",
+         "你明天可以送修。",
+         0
+        ]
+       ],
+       "hint": "題目是問：你要點什麼？",
+       "start": "I'll have …",
+       "any": true,
+       "no": "don't know|no idea|next stop|fixed",
+       "modelNote": "（換成你的答案也可以）"
+      },
+      {
+       "say": "Do you have any food allergies?",
+       "zh": "你有食物過敏嗎？",
+       "choices": [
+        [
+         "Yes, I'm allergic to peanuts.",
+         "有，我對花生過敏。",
+         1
+        ],
+        [
+         "The food is in the car.",
+         "食物在車上。",
+         0
+        ],
+        [
+         "My kitchen is small.",
+         "我的廚房很小。",
+         0
+        ]
+       ],
+       "hint": "題目是問：你有食物過敏嗎？",
+       "start": "Yes, I'm … / No, I …",
+       "ok": "yes|yeah|yep|yup|sure|ok|okay|no|nope|allergic|allergy|allergies|peanuts?|seafood|shrimp|milk|eggs?|nuts|none|nothing"
+      },
+      {
+       "say": "Thanks for letting me know. Is there anything else you need?",
+       "zh": "謝謝你告訴我。還需要什麼嗎？",
+       "choices": [
+        [
+         "Could I have the bill, please?",
+         "可以幫我結帳嗎？",
+         1
+        ],
+        [
+         "Everyone is on the bus.",
+         "大家都在公車上。",
+         0
+        ],
+        [
+         "I like to get up early.",
+         "我喜歡早起。",
+         0
+        ]
+       ],
+       "hint": "題目是問：謝謝你告訴我。還需要什麼嗎？",
+       "start": "Could I …",
+       "ok": "yes|yeah|yep|yup|sure|ok|okay|no|nope|great|good|delicious|nice|bill|check|fine|thanks?|thank|full|please|water|enough|wonderful|perfect|that's all|could|can|that's it|nothing"
+      }
+     ]
+    }
+   ],
+   "realSteps": 60,
+   "min": 2,
+   "tip": "用平常說話的方式回答，把事情說清楚就可以。",
+   "playerVoice": "en-US-AvaNeural"
   }
  ]
 }
