@@ -814,7 +814,18 @@ async function setupOffline() {
   if (!sw || location.protocol === 'file:') { el.textContent = '📶 這個瀏覽器不能存離線教材，請連著網路使用。'; return; }
   const fail = () => { el.innerHTML = '⚠️ 離線教材沒有下載成功，現在要連著網路才能用。 <button class="ico" id="offRetry">🔁 再試一次</button>'; $('offRetry').onclick = setupOffline; };
   const ready = () => { el.textContent = '✅ 離線教材已準備好，沒有網路也能用。'; };
-  const offerUpdate = w => { el.innerHTML = '🆕 有新版教材。 <button class="ico" id="offUpd">更新</button>'; $('offUpd').onclick = () => w.postMessage('update'); };
+  // 更新提示放在首頁最上面；六站選單也看得到。按下當時才找最新的一版
+  const offerUpdate = w => {
+    ready();
+    document.querySelectorAll('.updbar').forEach(b => {
+      b.hidden = false; b.disabled = false; b.innerHTML = '<b>🆕 有新版！按這裡更新</b><small>New version. Tap to update.　金幣和進度都會保留</small>';
+      b.onclick = async () => {
+        document.querySelectorAll('.updbar').forEach(x => { x.disabled = true; x.innerHTML = '<b>⏳ 更新中…</b>'; });
+        const r = await sw.getRegistration().catch(() => null); ((r && r.waiting) || w).postMessage('update');
+        setTimeout(() => location.reload(), 6000);      // 萬一沒有自動換，重新開一次
+      };
+    });
+  };
   if (sw.controller && !setupOffline.on) { setupOffline.on = true; sw.addEventListener('controllerchange', () => location.reload(), { once: true }); }   // 任一分頁按更新，所有分頁一起換新版
   try {
     const reg = await sw.register('sw.js');
@@ -830,6 +841,11 @@ async function setupOffline() {
     if (reg.waiting && reg.active) offerUpdate(reg.waiting);
     if (reg.installing) watch(reg.installing);
     reg.addEventListener('updatefound', () => { if (reg.installing) watch(reg.installing); });
+    if (!setupOffline.chk) {                              // App 一直開著：切回來、重新連上網路時，檢查有沒有新版（最多 1 分鐘一次）
+      setupOffline.chk = true; let last = Date.now();
+      const check = () => { if (document.visibilityState !== 'visible' || !navigator.onLine || Date.now() - last < 60000) return; last = Date.now(); reg.update().catch(() => {}); };
+      document.addEventListener('visibilitychange', check); addEventListener('online', check); addEventListener('pageshow', check);
+    }
   } catch (e) {
     if (await sw.getRegistration().catch(() => null)) ready(); else fail();
   }

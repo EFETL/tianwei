@@ -275,6 +275,8 @@ h1 small{display:block;font-size:16px;color:#4b6b58;font-weight:600}
 #tourIn{position:fixed;left:0;top:0;bottom:0;width:45%;height:auto}#tourBody{margin:0 0 0 45%;max-width:none;padding:10px 16px 14px}#tourBody .tw{position:fixed;left:0;bottom:4%;width:45%;height:58%}#tourBody .tw.win img{height:auto}
 #tourBody h2{font-size:24px;margin:4px 0 0}#tourBody h2 b{font-size:40px;line-height:1.1}#tourBody p{font-size:16px;margin:2px 0 6px}#tourBody .rb{height:12px;margin-bottom:6px}#tourBody .big{margin:4px auto;padding-top:9px;padding-bottom:9px}#tourBody .tset{margin-top:8px}
 .sfc{padding:10px 18px}.sfc h2{font-size:23px}.sfc li{font-size:16px;padding-top:4px;padding-bottom:4px}.sfc ul{margin:4px 0 8px}.sfc .ico{margin-top:6px}#safe{padding:8px}}
+/* 更新提示 */
+.updbar{display:block;width:100%;background:#d6452b;color:#fff;border-radius:16px;padding:11px 14px;margin:0 0 12px;text-align:center;box-shadow:0 3px 10px rgba(0,0,0,.2)}.updbar[hidden]{display:none}.updbar b{display:block;font-size:19px}.updbar small{font-size:14px}
 /* 金幣（coin.js） */
 .gc{width:1.25em;height:1.25em;vertical-align:-.27em}
 .hubtop{display:flex;justify-content:space-between}.coinbtn{font-weight:700;background:#fff3c4}#tourCoin{position:absolute;right:12px;top:calc(env(safe-area-inset-top) + 12px)}.homecoin{text-align:center;margin:0 0 14px}.homecoin small{font-size:15px}
@@ -320,6 +322,7 @@ h1 small{display:block;font-size:16px;color:#4b6b58;font-weight:600}
 <!-- 首頁 -->
 <section id="home" class="screen on">
   <div class="wrap">
+    <button class="updbar" hidden></button>
     <div class="hero">
       <img src="img/hero.webp" alt=""><img class="pal" src="img/buddy.webp" alt="">
       <h1>田尾散步說英語<small>Walk &amp; Talk in Tianwei</small></h1>
@@ -385,7 +388,7 @@ h1 small{display:block;font-size:16px;color:#4b6b58;font-weight:600}
 <section id="coin" class="screen"><button class="pill" id="coinBack">‹ 返回</button><div id="coinBody"></div></section>
 <div id="safe"></div>
 <section id="hub" class="screen">
-  <div class="hubin"><div class="hubtop"><button class="pill" id="hubBack">‹ 首頁</button><button class="pill coinbtn"></button></div><h2>說英文，變變變！</h2><p>Say it. See it! 選一站，說英文，畫面就會變！</p><button id="hubWalk"><b>👟 邊走邊玩</b><span>Walk and play</span><small id="hubWalkN"></small></button><p class="hor">🪑 或是坐著玩，直接選一站：</p><div id="hubList"></div></div>
+  <div class="hubin"><button class="updbar" hidden></button><div class="hubtop"><button class="pill" id="hubBack">‹ 首頁</button><button class="pill coinbtn"></button></div><h2>說英文，變變變！</h2><p>Say it. See it! 選一站，說英文，畫面就會變！</p><button id="hubWalk"><b>👟 邊走邊玩</b><span>Walk and play</span><small id="hubWalkN"></small></button><p class="hor">🪑 或是坐著玩，直接選一站：</p><div id="hubList"></div></div>
 </section>
 
 <!-- 遊戲畫面（六站共用） -->
