@@ -53,7 +53,7 @@ async function openGarden(sid, lv) {
   play('audio/sys_go.mp3');                                   // 點擊當下先播一次，iPhone 之後才准自動播音
   $('home').classList.remove('on'); $('map').classList.remove('on'); $('garden').classList.add('on'); $('gUi').hidden = true; $('gEnd').hidden = true;
   G.on = true; const run = ++G.run; G.sid = sid; G.game = sid === 's2' ? null : STN[sid]; G.pre = G.game ? `x_${sid}_` : 'g_';
-  try { G.TT = G.TT || { s2: await (await fetch('garden.json')).json(), ...await (await fetch('stations.json')).json() }; G.PL = G.PL || await (await fetch('play.json')).json(); } catch (e) { if (!gLive(run)) return; toast('📶 花園沒有載入成功，請再試一次。'); return closeGarden(); }
+  try { G.TT = G.TT || { s2: await (await fetch('garden.json', { cache: 'no-cache' })).json(), ...await (await fetch('stations.json', { cache: 'no-cache' })).json() }; G.PL = G.PL || await (await fetch('play.json', { cache: 'no-cache' })).json(); } catch (e) { if (!gLive(run)) return; toast('📶 花園沒有載入成功，請再試一次。'); return closeGarden(); }
   if (!gLive(run)) return;                                    // 等資料時已經換到別站
   G.T = G.TT[sid]; G.lv = lv; G.L = G.PL[lv] && G.PL[lv][sid]; startGarden();
 }

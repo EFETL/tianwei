@@ -665,7 +665,7 @@ async function setupOffline() {
 /* ---------- 開始 ---------- */
 (async function init() {
   loadSave();
-  DATA = await (await fetch('levels.json')).json();
+  DATA = await (await fetch('levels.json', { cache: 'no-cache' })).json();
   await Promise.all([CHAR.hero.img, CHAR.buddy.img, ...CHAR.sprites, ...new Set(DATA.levels.flatMap(l => l.stations.map(st => CHAR.npc(st))))].map(loadImg));
   if (DOOR) doorStart(); else jHome();
   setupOffline();
