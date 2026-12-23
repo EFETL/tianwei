@@ -1,0 +1,299 @@
+{
+ "voice": {
+  "ben": "en-US-GuyNeural",
+  "me": "en-US-AnaNeural"
+ },
+ "tip": {
+  "need": "花需要什麼？說說看，一個單字也可以！",
+  "color": "說一個顏色，花就會開！也可以說兩個。",
+  "many": "說 1 到 10 的數字，就會開幾朵。",
+  "act": "說一個動作，花精靈就會做給你看！"
+ },
+ "hint": {
+  "need": "可以說 water 或 sun。",
+  "color": "可以說 red 或 blue。",
+  "many": "可以說 three 或 ten。",
+  "act": "可以說 jump 或 dance。"
+ },
+ "num": [
+  null,
+  "one",
+  "two",
+  "three",
+  "four",
+  "five",
+  "six",
+  "seven",
+  "eight",
+  "nine",
+  "ten"
+ ],
+ "ben": {
+  "q1": [
+   "Oh no! My flowers are sick. What do they need?",
+   "糟糕！我的花生病了。它們需要什麼？"
+  ],
+  "water1": [
+   "The flowers love water! What else do they need?",
+   "花好喜歡水！它們還需要什麼？"
+  ],
+  "sun1": [
+   "The sun is out! What else do they need?",
+   "太陽出來了！它們還需要什麼？"
+  ],
+  "love": [
+   "Aww! Flowers need love, too. What else do they need?",
+   "好溫暖！花也需要愛。它們還需要什麼？"
+  ],
+  "again_water": [
+   "They have water now. What else do they need?",
+   "它們有水了。還需要什麼？"
+  ],
+  "again_sun": [
+   "They have sun now. What else do they need?",
+   "它們有陽光了。還需要什麼？"
+  ],
+  "silly": [
+   "Ha ha! That's for you, not for flowers! What do they need?",
+   "哈哈！那是給你的，不是給花的！花需要什麼？"
+  ],
+  "q2": [
+   "Wow! They look great! What color do you want?",
+   "哇！它們好有精神！你想要什麼顏色？"
+  ],
+  "c_rainbow": [
+   "Rainbow flowers! Wow!",
+   "彩虹花！哇！"
+  ],
+  "c_mix": [
+   "Two colors! So pretty!",
+   "兩種顏色！好漂亮！"
+  ],
+  "q3": [
+   "How many flowers do you want?",
+   "你想要幾朵花？"
+  ],
+  "many": [
+   "Wow! So many! Let's grow ten!",
+   "哇！好多！我們來種十朵！"
+  ],
+  "q4": [
+   "Look! A flower sprite! What can it do?",
+   "你看！是花精靈！它會做什麼？"
+  ],
+  "q5": [
+   "What else can it do?",
+   "它還會做什麼？"
+  ],
+  "end": [
+   "Thank you! You saved my garden!",
+   "謝謝你！你救了我的花園！"
+  ],
+  "c_red": [
+   "Red flowers! So pretty!",
+   "紅色的花！好漂亮！"
+  ],
+  "c_orange": [
+   "Orange flowers! So pretty!",
+   "橘色的花！好漂亮！"
+  ],
+  "c_yellow": [
+   "Yellow flowers! So pretty!",
+   "黃色的花！好漂亮！"
+  ],
+  "c_blue": [
+   "Blue flowers! So pretty!",
+   "藍色的花！好漂亮！"
+  ],
+  "c_purple": [
+   "Purple flowers! So pretty!",
+   "紫色的花！好漂亮！"
+  ],
+  "c_pink": [
+   "Pink flowers! So pretty!",
+   "粉紅色的花！好漂亮！"
+  ],
+  "c_white": [
+   "White flowers! So pretty!",
+   "白色的花！好漂亮！"
+  ],
+  "n_1": [
+   "One flower! Beautiful!",
+   "一朵花！真美！"
+  ],
+  "n_2": [
+   "Two flowers! Beautiful!",
+   "兩朵花！真美！"
+  ],
+  "n_3": [
+   "Three flowers! Beautiful!",
+   "三朵花！真美！"
+  ],
+  "n_4": [
+   "Four flowers! Beautiful!",
+   "四朵花！真美！"
+  ],
+  "n_5": [
+   "Five flowers! Beautiful!",
+   "五朵花！真美！"
+  ],
+  "n_6": [
+   "Six flowers! Beautiful!",
+   "六朵花！真美！"
+  ],
+  "n_7": [
+   "Seven flowers! Beautiful!",
+   "七朵花！真美！"
+  ],
+  "n_8": [
+   "Eight flowers! Beautiful!",
+   "八朵花！真美！"
+  ],
+  "n_9": [
+   "Nine flowers! Beautiful!",
+   "九朵花！真美！"
+  ],
+  "n_10": [
+   "Ten flowers! Beautiful!",
+   "十朵花！真美！"
+  ],
+  "a_jump": [
+   "Wow! It can jump!",
+   "哇！它會跳！"
+  ],
+  "a_dance": [
+   "Wow! It can dance!",
+   "哇！它會跳舞！"
+  ],
+  "a_run": [
+   "Wow! It can run!",
+   "哇！它會跑步！"
+  ],
+  "a_fly": [
+   "Wow! It can fly!",
+   "哇！它會飛！"
+  ],
+  "a_swim": [
+   "Wow! It can swim!",
+   "哇！它會游泳！"
+  ],
+  "a_sing": [
+   "Wow! It can sing!",
+   "哇！它會唱歌！"
+  ],
+  "a_sleep": [
+   "Wow! It can sleep!",
+   "哇！它會睡覺！"
+  ],
+  "a_eat": [
+   "Wow! It can eat!",
+   "哇！它會吃東西！"
+  ],
+  "a_spin": [
+   "Wow! It can spin!",
+   "哇！它會轉圈！"
+  ],
+  "a_hide": [
+   "Wow! It can hide!",
+   "哇！它會躲起來！"
+  ]
+ },
+ "me": {
+  "water": [
+   "They need water."
+  ],
+  "sun": [
+   "They need sun."
+  ],
+  "love": [
+   "They need love."
+  ],
+  "c_rainbow": [
+   "I want rainbow flowers."
+  ],
+  "c_mix": [
+   "I want two colors."
+  ],
+  "c_red": [
+   "I want red flowers."
+  ],
+  "c_orange": [
+   "I want orange flowers."
+  ],
+  "c_yellow": [
+   "I want yellow flowers."
+  ],
+  "c_blue": [
+   "I want blue flowers."
+  ],
+  "c_purple": [
+   "I want purple flowers."
+  ],
+  "c_pink": [
+   "I want pink flowers."
+  ],
+  "c_white": [
+   "I want white flowers."
+  ],
+  "n_1": [
+   "I want one flower."
+  ],
+  "n_2": [
+   "I want two flowers."
+  ],
+  "n_3": [
+   "I want three flowers."
+  ],
+  "n_4": [
+   "I want four flowers."
+  ],
+  "n_5": [
+   "I want five flowers."
+  ],
+  "n_6": [
+   "I want six flowers."
+  ],
+  "n_7": [
+   "I want seven flowers."
+  ],
+  "n_8": [
+   "I want eight flowers."
+  ],
+  "n_9": [
+   "I want nine flowers."
+  ],
+  "n_10": [
+   "I want ten flowers."
+  ],
+  "a_jump": [
+   "It can jump."
+  ],
+  "a_dance": [
+   "It can dance."
+  ],
+  "a_run": [
+   "It can run."
+  ],
+  "a_fly": [
+   "It can fly."
+  ],
+  "a_swim": [
+   "It can swim."
+  ],
+  "a_sing": [
+   "It can sing."
+  ],
+  "a_sleep": [
+   "It can sleep."
+  ],
+  "a_eat": [
+   "It can eat."
+  ],
+  "a_spin": [
+   "It can spin."
+  ],
+  "a_hide": [
+   "It can hide."
+  ]
+ }
+}

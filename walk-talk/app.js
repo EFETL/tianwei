@@ -84,6 +84,7 @@ function renderHome() {
     b.onclick = () => lv.open ? openLevel(lv) : toast('這一級還在準備中，先玩「國小二三年級」喔！');
     box.appendChild(b);
   });
+  if (typeof gardenCard === 'function') gardenCard(box);      // 試玩：幫農夫救花（garden.js）
 }
 
 /* ---------- 進入關卡 ---------- */
