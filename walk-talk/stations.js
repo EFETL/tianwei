@@ -19,7 +19,7 @@ const S_ZH = { map: '地圖', water: '水', hat: '帽子', camera: '相機', umb
   cat: '貓', dog: '狗', bird: '鳥', rabbit: '兔子', frog: '青蛙', duck: '鴨子', squirrel: '松鼠', butterfly: '蝴蝶', cheese: '起司',
   egg: '蛋', beef: '牛肉', fish: '魚', corn: '玉米', tomato: '番茄', mushroom: '香菇', candy: '糖果', yummy: '好吃', sour: '酸', sweet: '甜', salty: '鹹', yucky: '難吃' };
 const zhOf = k => S_ZH[k] || G_ZH[k] || '';
-const npc = n => `<img class="snpc" src="img/npc_${n}.webp" alt="">`;
+const npc = n => `<img class="snpc" src="${nSrc(n, 'stand')}" alt="">`;
 const ANIMALS = { elephant: '🐘', lion: '🦁', tiger: '🐯', panda: '🐼', bear: '🐻', monkey: '🐵', pig: '🐷', cow: '🐮', horse: '🐴', sheep: '🐑', dinosaur: '🦖', snake: '🐍', turtle: '🐢', mouse: '🐭', penguin: '🐧', fox: '🦊', bee: '🐝' };
 
 const STN = {
@@ -40,9 +40,9 @@ const STN = {
         re: rx({ go: 'go|goes|going|let\'s go|start', stop: 'stop|stops|stopped|red light', fast: 'fast|faster|quick|quickly|hurry', slow: 'slow|slowly|slower|so low', turn: 'turn|turns|around|left|right', back: 'back|backwards?', jump: 'jump|jumps|jumping|hop', fly: 'fly|flies|flying|fry|up' }),
         neg: h => /\bdon't (?:go|move)\b/.test(h) ? ['stop'] : /\bdon't stop\b/.test(h) ? ['go'] : null,
         prune: g => g.some(k => /fast|slow|back/.test(k)) ? g.filter(k => k !== 'go') : g,
-        enter() { q$('.snpc').classList.add('away'); },
+        enter() { q$('.snpc').remove(); const d = document.createElement('div'); d.className = 'nbub'; d.innerHTML = `<img src="${nSrc('s1', 'stand')}" alt="">`; $('sScene').append(d); },
         run(k) {
-          const v = G.v, r = q$('.ride'), im = r.querySelector('img');
+          $('sScene').classList.remove('space'); const v = G.v, r = q$('.ride'), im = r.querySelector('img');
           if (k === 'stop') { v.sp = 0; r.classList.remove('fly'); }
           if (k === 'go') { v.sp = 1; v.bk = 1; } if (k === 'fast') { v.sp = 3.6; } if (k === 'slow') v.sp = .35;
           if (k === 'back') { v.bk = -1; v.sp = v.sp || 1; } if (k === 'turn') { v.dir *= -1; v.bk = 1; v.sp = v.sp || 1; im.classList.toggle('fl', v.dir < 0); }
@@ -106,7 +106,7 @@ const STN = {
     coll: ['egg', 'beef', 'fish', 'corn', 'tomato', 'mushroom', 'cheese', 'candy'], cimg: k => pic('food_' + k), unit: '種',
     scene: () => `<img class="sbg" src="${X('s6_bg')}" alt="">${npc('s6')}<div class="eater"><img class="face" src="${X('face_wait')}" alt=""><span class="fire"></span></div><div class="bowl"><img class="bw" src="${X('bowl')}" alt=""><div class="tops"></div></div>`,
     steps: {
-      food: { list: ['egg', 'beef', 'fish', 'corn', 'tomato', 'mushroom', 'cheese', 'candy'], need: 3, max: 3, next: 'hot', icon: k => pic('food_' + k), sillyIn: true,
+      food: { list: ['egg', 'beef', 'fish', 'corn', 'tomato', 'mushroom', 'cheese', 'candy'], need: 3, max: 3, next: 'hot', silly: { ...ANIMALS, monster: '👾', shoe: '👟', sock: '🧦', rock: '🪨', book: '📕', flower: '🌻', car: '🚗', ball: '⚽', soap: '🧼', poop: '💩', robot: '🤖' }, icon: k => pic('food_' + k), sillyIn: true,
         re: rx({ egg: 'eggs?|ache', beef: 'beef|meat|meet|steak|pork', fish: 'fish|fishes', corn: 'corns?|con', tomato: 'tomato|tomatoes|tomatos', mushroom: 'mushrooms?|mushroom', cheese: 'cheese|cheeses', candy: 'candy|candies' }),
         run(k) { sTop(`<img src="${X('food_' + k)}" alt="">`); sAdd(k); }, re2(k) { sTop(`<img src="${X('food_' + k)}" alt="">`); } },
       hot: { num: true, zero: true, noun: 'chil(?:i|ies|lies|li|e|es|is)|chilly|peppers?|hot', next: 'taste', emoji: '🌶️', count() { sTop('<span>🌶️</span>', true); },
@@ -150,7 +150,7 @@ function sStart() {
   const run = ++G.run, g = G.game; gStop();
   Object.assign(G, { step: g.first, got: [], ok: {}, acts: 0, tries: 0, busy: false, pics: false, colors: [], fresh: [], run });
   $('gStage').className = 'gstage st'; $('gFx').innerHTML = ''; $('gBed').innerHTML = ''; $('gEnd').hidden = true; $('gUi').hidden = false; $('gSprite').hidden = true;
-  $('sScene').className = 'sc-' + G.sid; $('sScene').innerHTML = g.scene(); if (g.init) g.init();
+  $('sScene').className = 'sc-' + G.sid; $('sScene').innerHTML = g.scene(); if (g.init) g.init(); fReset();
   sGoals(); gAsk('q_' + g.first);
 }
 function sGoals() { $('gGoal').innerHTML = G.game.goals.map(([e, s]) => `<i class="${G.ok[s] ? 'ok' : ''}">${e}</i>`).join(''); }
@@ -184,9 +184,10 @@ async function sDo(keys) {
   if (keys[0] === 'fin') return sNext();
   if (keys[0].startsWith('silly:')) {
     const w = keys[0].slice(6), odd = (st.odd || {})[w], e = odd ? odd[1] : (st.silly || {})[w] || G_SILLY[w];
-    if (st.sillyIn) { sTop(`<span>${e}</span>`); if (!G.got.includes(keys[0])) G.got.push(keys[0]); } else { gDrop(e); gShake(); }
+    if (st.sillyIn) { sTop(`<span>${e}</span>`); if (!G.got.includes(keys[0])) G.got.push(keys[0]); } else fHead(e); if (st.sillyIn) { fPose('laugh'); fBoing(); }
     const full = st.sillyIn && G.got.length >= st.need;
-    await gLine(odd ? odd[2] : 'silly_' + step); if (!live()) return;
+    const mon = full && G.sid === 's6' && G.got.every(x => /^silly/.test(x));
+    await gLine(mon ? fShow('monster') : odd ? odd[2] : 'silly_' + step); if (!live()) return;
     if (full) { G.ok[step] = 1; return sNext(); }
     G.busy = false; gUi(); return;
   }
@@ -194,7 +195,7 @@ async function sDo(keys) {
     const many = +keys[0] > 10, n = Math.min(10, +keys[0]);
     if (many) { await gLine('many'); if (!live()) return; } else if (!await me('n_' + n)) return;
     for (let i = 0; i < n; i++) { st.count(i); $('gTip').textContent = (st.emoji || '🏮') + ' ' + G.T.num[i + 1]; ding(true); await gWait(i ? 330 : 420); if (!live()) return; }
-    G.ok[step] = 1; sGoals();
+    G.ok[step] = 1; sGoals(); G.chili = n;
     await gLine(st.after ? st.after(n) : 'n_' + n); if (!live()) return;
     return sNext();
   }
@@ -207,10 +208,10 @@ async function sDo(keys) {
   const fresh = st.need ? keys.filter(k => !G.got.includes(k)) : keys;
   if (!fresh.length) { if (st.re2) st.re2(keys[0]); await gLine('again_' + step); if (live()) { G.busy = false; gUi(); } return; }
   for (const k of fresh) {
-    st.run(k); if (st.need) G.got.push(k); const main = !st.list || st.list.includes(k); if (main) G.acts++;      // 順便改大小、時間不算這一步完成
+    const egg = fEgg(k, step); st.run(k); fAct(k, step); if (st.need) G.got.push(k); const main = !st.list || st.list.includes(k); if (main) G.acts++;      // 順便改大小、時間不算這一步完成
     if (st.need ? G.got.length >= st.need : main) G.ok[step] = 1; sGoals();
     if (!await me(st.me ? st.me(k) : k)) return;
-    if (st.line) { await gLine(st.line(k)); if (!live()) return; }
+    if (egg || st.line) { await gLine(egg ? fShow(egg) : st.line(k)); if (!live()) return; }
   }
   if (st.last) { await gWait(1300); if (live()) { G.busy = false; sFinish(); } return; }
   if (st.repeat || (st.need && G.got.length < st.need)) return gAsk('more_' + step);
@@ -228,7 +229,7 @@ async function sFinish() {
   $('gEnd').innerHTML = `<b>🎉 ${gm.done}</b>
     <p>${f.length ? `新的${gm.what}：<b>${f.map(zhOf).join('、')}</b>！` : '又玩了一次，好棒！'}　找到 ${n}／${gm.coll.length} ${gm.unit}</p>
     <div class="gcol">${gm.coll.map(k => `<span class="${g.got[k] ? '' : 'q'}">${gm.cimg(k)}</span>`).join('')}</div>
-    <p>${n < gm.coll.length ? '再玩一次，說說看別的！' : '全部找到了，好厲害！'}</p>
+    ${fEnd()}<p>${n < gm.coll.length ? '再玩一次，說說看別的！' : '全部找到了，好厲害！'}</p>
     <button class="big" id="gAgain">🔁 再玩一次</button> <button class="big alt" id="gHome">玩別站</button>`;
   $('gAgain').onclick = startGarden; $('gHome').onclick = closeGarden;
   await gLine('end'); if (gLive(run)) G.busy = false;
@@ -245,8 +246,10 @@ function gardenCard(box) {
   b.onclick = openHub; box.prepend(b);
 }
 function openHub() {
+  coinDraw();
   $('home').classList.remove('on'); $('hub').classList.add('on');
-  $('hubList').innerHTML = HUB.map(s => { const i = hubInfo(s); return `<button data-s="${s}" style="background-image:url(${i.bg})"><img src="img/npc_${s}.webp" alt=""><span><b>${i.title}</b><small>${i.en}</small><small>${i.zh}　⭐ ${i.n}／8</small></span></button>`; }).join('');
+  $('hubWalk').onclick = openTour; { const t = tSave(); $('hubWalkN').textContent = t.total ? `今天 ${t.n} 步・下一站 ${hubInfo(tSid()).zh}` : '走 40 步到一站，停下來說英文'; }
+  $('hubList').innerHTML = HUB.map(s => { const i = hubInfo(s); return `<button data-s="${s}" style="background-image:url(${i.bg})"><img src="img/npc_${s}.webp" alt=""><span><b>${i.title}</b><small>${i.en}</small><small>${i.zh}</small><small class="cnt">⭐ ${i.n}/8　🎁 ${eggN(s)}/3</small></span></button>`; }).join('');
   $('hubList').querySelectorAll('button').forEach(b => b.onclick = () => openGarden(b.dataset.s));
 }
 $('hubBack').onclick = () => { $('hub').classList.remove('on'); $('home').classList.add('on'); renderHome(); };

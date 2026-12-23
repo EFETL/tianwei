@@ -47,6 +47,7 @@ async function openGarden(sid) {
 }
 function closeGarden() {
   G.on = false; G.run++; gStop(); player.pause();
+  if (Tour.on) return tBack();
   $('garden').classList.remove('on'); openHub();
 }
 function startGarden() {
@@ -55,14 +56,14 @@ function startGarden() {
   const run = ++G.run; gStop();
   Object.assign(G, { step: 'need', water: false, sun: false, colors: [], n: 0, acts: 0, tries: 0, busy: false, pics: false, run });
   $('gStage').className = 'gstage'; $('gFx').innerHTML = ''; $('gEnd').hidden = true; $('gUi').hidden = false;
-  $('gBen').src = 'img/g_ben_sad.webp'; $('gSprite').hidden = true; $('gSprite').className = 'gsprite';
+  fReset(); $('gSprite').hidden = true; $('gSprite').className = 'gsprite';
   $('gBed').innerHTML = G_SPOT.map(([x, y], i) => `<img class="gf" alt="" data-i="${i}" style="left:${x}%;bottom:${y}%;z-index:${50 - y}" ${i > 4 ? 'hidden' : ''} src="img/g_wilted.webp">`).join('');
   gDone(); gAsk('q1');
 }
 const gLive = run => G.on && G.run === run;
 
 /* ---------- 農夫說話、作答區 ---------- */
-function gLine(id) { if (!G.T.ben[id]) { console.error('沒有這句台詞', G.sid, id); return Promise.resolve(); } const [en, zh] = G.T.ben[id]; $('gEn').textContent = en; $('gZh').textContent = zh; G.last = `audio/${G.pre}${id}.mp3`; return gPlay(G.last); }
+function gLine(id) { if (!G.T.ben[id]) { console.error('沒有這句台詞', G.sid, id); return Promise.resolve(); } const run = G.run, [en, zh] = G.T.ben[id]; $('gEn').textContent = en; $('gZh').textContent = zh; fPose(fPoseOf(id) || fRest()); if (id === 'end' && Tour.on) $('gHome').textContent = '👟 走到下一站'; G.last = `audio/${G.pre}${id}.mp3`; return gPlay(G.last).then(() => { if (gLive(run) && /^(?:silly|again)/.test(id)) fPose(fRest()); }); }
 async function gAsk(id) {
   const run = G.run; G.busy = false; G.tries = 0; gUi();
   await gLine(id); if (!gLive(run)) return;
@@ -149,15 +150,15 @@ async function gDo(keys) {
   const me = async id => { const t = G.T.me[id]; if (t) { $('gTip').textContent = '💬 ' + t[0]; await gPlay(`audio/${G.pre}me_${id}.mp3`); } return live(); };
   if (step === 'need') {
     if (keys[0].startsWith('silly:')) {
-      gDrop(G_SILLY[keys[0].slice(6)]); gShake(); await gLine('silly'); if (live()) { G.busy = false; gUi(); } return;
+      fHead(G_SILLY[keys[0].slice(6)]); gShake(); await gLine('silly'); if (live()) { G.busy = false; gUi(); } return;
     }
     const fresh = keys.filter(k => k === 'love' || !G[k]);
-    if (!fresh.length) { await gLine('again_' + keys[0]); if (live()) { G.busy = false; gUi(); } return; }
+    if (!fresh.length) { const e = fEgg(keys[0], step); await gLine(e ? fShow(e) : 'again_' + keys[0]); if (live()) { G.busy = false; gUi(); } return; }
     for (const k of fresh) {
-      gNeed(k); if (!await me(k)) return;
+      gNeed(k); fAct(k, step); if (!await me(k)) return;
       await gWait(k === 'love' ? 600 : 900); if (!live()) return;
     }
-    if (G.water && G.sun) { G.step = 'color'; $('gBen').src = 'img/g_ben_happy.webp'; return gAsk('q2'); }
+    if (G.water && G.sun) { G.step = 'color'; return gAsk('q2'); }
     return gAsk({ water: 'water1', sun: 'sun1', love: 'love' }[fresh.find(k => k !== 'love') || 'love']);
   }
   if (step === 'color') {
@@ -177,9 +178,9 @@ async function gDo(keys) {
     G.step = 'act'; return gAsk('q4');
   }
   for (const k of keys) {
-    gAct(k); G.acts++; gDone();
+    gAct(k); fAct(k, step); G.acts++; gDone(); const egg = fEgg(k, step);
     if (!await me('a_' + k)) return;
-    await gLine('a_' + k); if (!live()) return;
+    await gLine(egg ? fShow(egg) : 'a_' + k); if (!live()) return;
   }
   gAsk('q5');
 }
@@ -225,7 +226,7 @@ async function gFinish() {
   $('gEnd').innerHTML = `<b>🎉 你救了花園！ You saved the garden!</b>
     <p>${G.isNew ? `新朋友：<b>${G.T.num && G_ZH[G.sprite]}花精靈</b>！` : `${G_ZH[G.sprite]}花精靈又來找你玩了！`}　找到 ${n}／8 隻</p>
     <div class="gcol">${Object.keys(G_COLOR).map(c => `<img src="img/g_sprite_${c}.webp" alt="${c}" class="${g.sprites[c] ? '' : 'q'}">`).join('')}</div>
-    <p>${n < 8 ? '說別的顏色，會有不同的花精靈喔！' : '全部找到了，好厲害！'}</p>
+    ${fEnd()}<p>${n < 8 ? '說別的顏色，會有不同的花精靈喔！' : '全部找到了，好厲害！'}</p>
     <button class="big" id="gAgain">🔁 再救一次花園</button> <button class="big alt" id="gHome">玩別站</button>`;
   $('gAgain').onclick = startGarden; $('gHome').onclick = closeGarden;
   await gLine('end'); if (gLive(run)) G.busy = false;

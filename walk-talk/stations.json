@@ -206,6 +206,18 @@
    "r_fly": [
     "Wow! We are flying!",
     "哇！我們在飛！"
+   ],
+   "egg_dizzy": [
+    "Oh no! I'm so dizzy!",
+    "喔不！我頭好暈！"
+   ],
+   "egg_space": [
+    "Wow! We are in space!",
+    "哇！我們在外太空！"
+   ],
+   "egg_snail": [
+    "Too slow! Look! A snail!",
+    "太慢了！你看！蝸牛！"
    ]
   }
  },
@@ -449,12 +461,12 @@
     "哈哈！那不是天氣！天氣怎麼樣？"
    ],
    "r_sunny": [
-    "It's sunny! I need my hat!",
-    "出太陽了！我要戴帽子！"
+    "It's sunny! I need my sunglasses!",
+    "出太陽了！我要戴太陽眼鏡！"
    ],
    "r_rainy": [
-    "It's rainy! I need my umbrella!",
-    "下雨了！我要撐傘！"
+    "It's rainy! Look at my umbrella!",
+    "下雨了！你看我的雨傘！"
    ],
    "r_cloudy": [
     "It's cloudy! Look at the clouds!",
@@ -559,6 +571,18 @@
    "n_10": [
     "Ten lanterns! Beautiful!",
     "十個燈籠！真美！"
+   ],
+   "egg_moon": [
+    "The sun at night? Ha ha! The moon can't sleep!",
+    "晚上出太陽？哈哈！月亮睡不著了！"
+   ],
+   "egg_melt": [
+    "Oh no! My snowman!",
+    "喔不！我的雪人！"
+   ],
+   "egg_gale": [
+    "Oh no! Come back, lanterns!",
+    "喔不！燈籠，快回來！"
    ]
   }
  },
@@ -813,6 +837,18 @@
    "c_rainbow": [
     "A rainbow pot! I like it!",
     "彩虹色花盆！我喜歡！"
+   ],
+   "egg_giant": [
+    "Help! It's too big!",
+    "救命！它太大了！"
+   ],
+   "egg_king": [
+    "The king is angry! Run!",
+    "國王生氣了！快跑！"
+   ],
+   "egg_star": [
+    "Wow! It's a superstar!",
+    "哇！它是大明星！"
    ]
   }
  },
@@ -976,6 +1012,18 @@
    "r_hide": [
     "Wow! They can hide!",
     "哇！他們會躲起來！"
+   ],
+   "egg_fly": [
+    "Ha ha! Are they birds?",
+    "哈哈！他們是鳥嗎？"
+   ],
+   "egg_hide": [
+    "Hey! Where are you?",
+    "喂！你們在哪裡？"
+   ],
+   "egg_party": [
+    "It's a party! Let's dance!",
+    "開派對囉！一起跳舞！"
    ]
   }
  },
@@ -1172,6 +1220,18 @@
    "end": [
     "Thank you! Come again!",
     "謝謝！歡迎再來！"
+   ],
+   "egg_monster": [
+    "Help! It's a noodle monster!",
+    "救命！是麵條怪獸！"
+   ],
+   "egg_icefire": [
+    "Hot and cold? You are so brave!",
+    "又辣又冰？你好勇敢！"
+   ],
+   "egg_boss": [
+    "Let me try. Yuck! You are right!",
+    "我吃吃看。噁！你說得對！"
    ]
   }
  }

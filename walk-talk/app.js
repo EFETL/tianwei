@@ -85,6 +85,7 @@ function renderHome() {
     b.onclick = () => lv.open ? openLevel(lv) : toast('這一級還在準備中，先玩「國小二三年級」喔！');
     box.appendChild(b);
   });
+  if (typeof coinDraw === 'function') coinDraw();
   if (typeof gardenCard === 'function') gardenCard(box);      // 試玩：幫農夫救花（garden.js）
 }
 
@@ -94,7 +95,7 @@ function placeHero(x, y) {
   for (let i = 0; i < 60; i++) S.trail.push({ x, y: Math.min(WORLD.h - 10, y + i * 6) });
 }
 function openLevel(lv) {
-  if (isReal()) startPed();          // 一定要在點擊當下呼叫（iPhone 要求）
+  if (isReal()) { startPed(); safeAsk('go', () => {}, () => $('back').click()); }          // startPed 一定要在點擊當下呼叫（iPhone 要求）
   LV = lv;
   const sv = lvSave(lv.id);
   const p = sv.pos || START;
@@ -346,8 +347,10 @@ function loop(now) {
  * 防亂搖：兩步間隔至少 0.3 秒；停下超過 2 秒後的第一下先不算，要連續走第二步才一起算。
  * 只有 App 開著、螢幕亮著時才會計步（網頁在背景收不到感應器），所以會請求「螢幕不要自動關」。
  */
-const Ped = { on: false, got: false, base: 9.8, sm: 9.8, up: false, lastT: 0, pend: 0, checkT: 0, msg: null, run: 0 };
-const walking = () => isReal() && !!LV && $('map').classList.contains('on') && !$('dlg').classList.contains('on') && document.visibilityState === 'visible';
+const Ped = { on: false, got: false, base: 9.8, sm: 9.8, up: false, lastT: 0, pend: 0, checkT: 0, msg: null, run: 0, lastMove: -1e9, run2: 0 };
+const Tour = { on: false, phase: '', msg: null, plays: 0 };      // 邊走邊玩（walk.js）
+const tourWalk = () => Tour.on && Tour.phase === 'walk' && $('tour').classList.contains('on') && document.visibilityState === 'visible';
+const walking = () => !$('safe').classList.contains('on') && (tourWalk() || !Tour.on && isReal() && !!LV && $('map').classList.contains('on') && !$('dlg').classList.contains('on') && document.visibilityState === 'visible');
 async function askMotion() {      // iPhone／iPad 要先問權限；其他裝置直接可用
   if (typeof DeviceMotionEvent === 'undefined') return 'nosensor';
   if (typeof DeviceMotionEvent.requestPermission !== 'function') return null;
@@ -357,12 +360,12 @@ async function startPed() {
   wakeOn();
   if (Ped.on) return;
   const run = ++Ped.run, err = await askMotion();
-  if (run !== Ped.run || !isReal()) return;      // 等權限時已經離開或換模式
+  if (run !== Ped.run || !(isReal() || Tour.on)) return;      // 等權限時已經離開或換模式
   if (err) return realMsg(err);
   Object.assign(Ped, { on: true, got: false, msg: null, up: false, pend: 0, lastT: 0 });
   addEventListener('devicemotion', onMotion);
   Ped.checkT = setTimeout(() => { if (!Ped.got) realMsg('nosensor'); }, 3500);
-  if (LV) updReal();
+  if (LV || Tour.on) updReal();
 }
 function stopPed() {
   Ped.run++; clearTimeout(Ped.checkT); removeEventListener('devicemotion', onMotion);
@@ -375,6 +378,10 @@ function onMotion(e) {
   const m = Math.hypot(a.x, a.y, a.z);
   Ped.base += (m - Ped.base) * 0.02;     // 慢慢跟著重力
   Ped.sm += (m - Ped.sm) * 0.35;         // 平滑一下
+  if (Ped.sm - Ped.base > 1.3 && performance.now() - Ped.lastMove > 300) {      // 不管在哪個畫面，記下「還在走」
+    const n = performance.now(); Ped.run2 = n - Ped.lastMove < 1200 ? Ped.run2 + 1 : 1; Ped.lastMove = n;
+    if (Tour.on && Tour.phase === 'play' && Ped.run2 >= 8) tMoving();
+  }
   if (!walking() || Pocket.quiet()) { Ped.up = false; Ped.pend = 0; Ped.lastT = 0; return; }   // 對話中、首頁的晃動不留到下一段
   const d = Ped.sm - Ped.base, now = performance.now();
   if (!Ped.up && d > 1.3 && now - Ped.lastT > 300) {
@@ -391,8 +398,9 @@ function legOf(st) {
 }
 function realStep(n = 1) {
   if (!walking()) return;
+  if (Tour.on) return tStep(n);
   const nx = nextStation(), sv = lvSave(LV.id);
-  sv.steps += n;
+  sv.steps += n; coinStep(n);
   if (nx) {
     const need = needSteps(nx), had = sv.real[nx.id] || 0;
     const got = sv.real[nx.id] = Math.min(need, had + n);
@@ -407,6 +415,7 @@ function realStep(n = 1) {
   persist(); updHud(); updReal(); checkNear();
 }
 function updReal() {
+  if (Tour.on) { updPocket(); if (Tour.phase === 'walk') tDraw(); return; }
   const bar = $('realBar'); if (!bar) return;
   updPocket();
   if (!isReal() || !LV) { bar.hidden = true; return; }
@@ -425,6 +434,7 @@ function updReal() {
 }
 function realMsg(kind) {
   Ped.msg = kind; updPocket();
+  if (Tour.on) { Tour.msg = kind; if (Tour.phase === 'walk') tDraw(); return; }
   const bar = $('realBar'); if (!bar || !isReal()) return;
   bar.hidden = false;
   const why = kind === 'denied' ? '沒有拿到「動作與方向」權限，所以不能計步。按「再試一次」；如果沒有跳出詢問，請把這個網頁關掉再重開，然後按「允許」。' : '這台裝置偵測不到計步感應器（電腦沒有，請用手機或平板開）。';
@@ -454,6 +464,10 @@ function applyMode() {
  */
 const Pocket = { on: false, t0: 0, holdT: 0, holdId: null, remT: 0, note: '', quiet: () => Pocket.on && (performance.now() - Pocket.t0 < 3000 || !!Pocket.holdT) };   // 放進、拿出口袋的晃動不算步
 function updPocket() {
+  if (Tour.on) {
+    if (!Pocket.on) return; const left = tLeft(), z = hubInfo(tSid()).zh; $('pocket').classList.toggle('arrive', !left);
+    $('pkMsg').innerHTML = left ? `🌙 口袋模式<br>再走 ${left} 步 → ${z}${Pocket.note ? '<br>' + Pocket.note : ''}` : `到了！${z}<br>先停下來，再長按解開`; return;
+  }
   const nx = isReal() && LV ? nextStation() : null;
   $('toPocket').hidden = !(nx && Ped.on && Ped.got && !Ped.msg && stepsLeft(nx) > 0);
   if (!Pocket.on) return;
@@ -472,6 +486,7 @@ async function openPocket() {
 function closePocket() {
   endHold(); clearInterval(Pocket.remT); Pocket.remT = 0; Pocket.on = false;
   $('pocket').classList.remove('on', 'arrive'); $('map').inert = false; updReal();
+  if (Tour.on && Tour.phase === 'walk' && !tLeft()) tArrive();
 }
 function pocketArrive() {          // 沒拿出來就每 12 秒再提醒一次，最多 3 次
   let n = 0; const say = () => play('audio/sys_arrive_pocket.mp3');
@@ -503,7 +518,7 @@ document.addEventListener('visibilitychange', () => {
 });
 
 let wake = null, wakeReq = null;
-const needWake = () => isReal() && $('map').classList.contains('on');
+const needWake = () => Tour.on || isReal() && $('map').classList.contains('on');
 function wakeOn() {                    // 同時只申請一個；拿到時已離開走路模式就馬上放掉，螢幕才不會一直亮
   if (!navigator.wakeLock || wake) return Promise.resolve();
   return wakeReq = wakeReq || (async () => {
@@ -787,7 +802,7 @@ function finishTalk() {
 function closeTalk() { stopRec(); stopListen(); player.pause(); $('dlg').classList.remove('on'); D = null; if (isReal()) applyMode(); else { S.near = null; checkNear(); } }   // 真的走路：複習完回到原本走到的地方
 
 /* ---------- 按鈕 ---------- */
-$('talk').onclick = () => { if (S.near && canTalk(S.near)) startTalk(S.near); };
+$('talk').onclick = () => { const st = S.near; if (!st || !canTalk(st)) return; if (isReal()) safeAsk('stop', () => startTalk(st)); else startTalk(st); };
 $('goNext').onclick = () => { const nx = nextStation(); if (nx && nx.speak) startTalk(nx); else walkToNext(); };
 $('back').onclick = () => { cancelTalk(); persistPos(); stopPed(); player.pause(); $('map').classList.remove('on'); $('home').classList.add('on'); renderHome(); };
 $('modePill').onclick = () => { cancelTalk(); setMode(isReal() ? 'screen' : 'real'); toast(isReal() ? '👟 改成真的走路：拿著手機走就會前進' : '📱 改成螢幕上走：點地圖或按下一站'); };

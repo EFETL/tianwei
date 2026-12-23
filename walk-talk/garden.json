@@ -196,6 +196,18 @@
   "a_hide": [
    "Wow! It can hide!",
    "哇！它會躲起來！"
+  ],
+  "egg_wet": [
+   "Oh no! I'm not a flower!",
+   "喔不！我又不是花！"
+  ],
+  "egg_party": [
+   "It's a party! I can dance, too!",
+   "開派對囉！我也會跳舞！"
+  ],
+  "egg_full": [
+   "It's full! Good night! Me, too!",
+   "它吃飽了！晚安！我也想睡了！"
   ]
  },
  "me": {
