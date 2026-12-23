@@ -1,0 +1,1110 @@
+{
+ "s1": {
+  "voice": "en-US-JennyNeural",
+  "me": {
+   "map": [
+    "I need a map."
+   ],
+   "water": [
+    "I need water."
+   ],
+   "hat": [
+    "I need a hat."
+   ],
+   "camera": [
+    "I need a camera."
+   ],
+   "umbrella": [
+    "I need an umbrella."
+   ],
+   "sandwich": [
+    "I need a sandwich."
+   ],
+   "shoes": [
+    "I need my shoes."
+   ],
+   "bag": [
+    "I need a bag."
+   ],
+   "go": [
+    "Go!"
+   ],
+   "stop": [
+    "Stop!"
+   ],
+   "fast": [
+    "Go fast!"
+   ],
+   "slow": [
+    "Go slow!"
+   ],
+   "turn": [
+    "Turn around!"
+   ],
+   "back": [
+    "Go back!"
+   ],
+   "jump": [
+    "Jump!"
+   ],
+   "fly": [
+    "Fly!"
+   ],
+   "r_bike": [
+    "I want to go by bike."
+   ],
+   "r_car": [
+    "I want to go by car."
+   ],
+   "r_bus": [
+    "I want to go by bus."
+   ],
+   "r_train": [
+    "I want to go by train."
+   ],
+   "r_boat": [
+    "I want to go by boat."
+   ],
+   "r_plane": [
+    "I want to go by plane."
+   ],
+   "r_scooter": [
+    "I want to go by scooter."
+   ],
+   "r_balloon": [
+    "I want to go by hot-air balloon."
+   ]
+  },
+  "tip": {
+   "pack": "旅行要帶什麼？說三樣，可以一樣一樣說。",
+   "ride": "說一種交通工具，它就會開過來！",
+   "drive": "你來指揮！可以說 go、stop、fast…"
+  },
+  "hint": {
+   "pack": "可以說 map 或 water。",
+   "ride": "可以說 bike 或 bus。",
+   "drive": "可以說 go 或 stop。"
+  },
+  "num": [
+   null,
+   "one",
+   "two",
+   "three",
+   "four",
+   "five",
+   "six",
+   "seven",
+   "eight",
+   "nine",
+   "ten"
+  ],
+  "ben": {
+   "q_pack": [
+    "Hello! Let's go on a trip! What do you need?",
+    "哈囉！我們出去玩吧！你需要帶什麼？"
+   ],
+   "more_pack": [
+    "Good idea! What else do you need?",
+    "好主意！還需要什麼？"
+   ],
+   "again_pack": [
+    "You have that now. What else do you need?",
+    "這個你已經有了。還需要什麼？"
+   ],
+   "silly_pack": [
+    "Ha ha! OK, but not today! What else do you need?",
+    "哈哈！好啊，不過今天先不用！還需要什麼？"
+   ],
+   "q_ride": [
+    "You are ready! How do you want to go?",
+    "準備好了！你想怎麼去？"
+   ],
+   "silly_ride": [
+    "Ha ha! You can't ride that! How do you want to go?",
+    "哈哈！那個不能騎！你想怎麼去？"
+   ],
+   "walk": [
+    "Walking is good! But today, let's ride! How do you want to go?",
+    "走路很好！不過今天我們坐車吧！你想怎麼去？"
+   ],
+   "q_drive": [
+    "Let's go! Tell it what to do!",
+    "出發！告訴它要做什麼！"
+   ],
+   "more_drive": [
+    "What's next?",
+    "接下來呢？"
+   ],
+   "end": [
+    "What a great trip! See you again!",
+    "真是好玩的旅行！下次見！"
+   ],
+   "r_bike": [
+    "A bike! So cool!",
+    "腳踏車！好酷！"
+   ],
+   "r_car": [
+    "A red car! So cool!",
+    "紅色的車！好酷！"
+   ],
+   "r_bus": [
+    "A yellow bus! So cool!",
+    "黃色公車！好酷！"
+   ],
+   "r_train": [
+    "A train! So cool!",
+    "火車！好酷！"
+   ],
+   "r_boat": [
+    "A boat! So cool!",
+    "船！好酷！"
+   ],
+   "r_plane": [
+    "A plane! So cool!",
+    "飛機！好酷！"
+   ],
+   "r_scooter": [
+    "A scooter! So cool!",
+    "機車！好酷！"
+   ],
+   "r_balloon": [
+    "A hot-air balloon! So cool!",
+    "熱氣球！好酷！"
+   ],
+   "r_go": [
+    "Here we go!",
+    "出發囉！"
+   ],
+   "r_stop": [
+    "OK! We stop here.",
+    "好！我們停在這裡。"
+   ],
+   "r_fast": [
+    "Wow! So fast!",
+    "哇！好快！"
+   ],
+   "r_slow": [
+    "Nice and slow.",
+    "慢慢來。"
+   ],
+   "r_turn": [
+    "Turn around! Whee!",
+    "掉頭！咻！"
+   ],
+   "r_back": [
+    "Oh! We are going back!",
+    "喔！我們在倒退！"
+   ],
+   "r_jump": [
+    "Whoa! It can jump!",
+    "哇！它會跳！"
+   ],
+   "r_fly": [
+    "Wow! We are flying!",
+    "哇！我們在飛！"
+   ]
+  }
+ },
+ "s3": {
+  "voice": "en-US-ChristopherNeural",
+  "me": {
+   "sunny": [
+    "It's sunny."
+   ],
+   "rainy": [
+    "It's rainy."
+   ],
+   "cloudy": [
+    "It's cloudy."
+   ],
+   "windy": [
+    "It's windy."
+   ],
+   "snowy": [
+    "It's snowy."
+   ],
+   "hot": [
+    "It's hot."
+   ],
+   "cold": [
+    "It's cold."
+   ],
+   "rainbow": [
+    "I see a rainbow."
+   ],
+   "morning": [
+    "It's morning."
+   ],
+   "afternoon": [
+    "It's afternoon."
+   ],
+   "evening": [
+    "It's evening."
+   ],
+   "night": [
+    "It's night."
+   ],
+   "c_mix": [
+    "I want two colors."
+   ],
+   "c_red": [
+    "I want red lanterns."
+   ],
+   "c_orange": [
+    "I want orange lanterns."
+   ],
+   "c_yellow": [
+    "I want yellow lanterns."
+   ],
+   "c_blue": [
+    "I want blue lanterns."
+   ],
+   "c_purple": [
+    "I want purple lanterns."
+   ],
+   "c_pink": [
+    "I want pink lanterns."
+   ],
+   "c_white": [
+    "I want white lanterns."
+   ],
+   "c_rainbow": [
+    "I want rainbow lanterns."
+   ],
+   "n_1": [
+    "I want one lantern."
+   ],
+   "n_2": [
+    "I want two lanterns."
+   ],
+   "n_3": [
+    "I want three lanterns."
+   ],
+   "n_4": [
+    "I want four lanterns."
+   ],
+   "n_5": [
+    "I want five lanterns."
+   ],
+   "n_6": [
+    "I want six lanterns."
+   ],
+   "n_7": [
+    "I want seven lanterns."
+   ],
+   "n_8": [
+    "I want eight lanterns."
+   ],
+   "n_9": [
+    "I want nine lanterns."
+   ],
+   "n_10": [
+    "I want ten lanterns."
+   ]
+  },
+  "tip": {
+   "time": "說一個時間，天空就會變！",
+   "color": "說一個顏色，燈籠就有顏色！也可以說兩個。",
+   "many": "說 1 到 10 的數字，就會掛幾個。",
+   "weather": "你是天氣魔法師！說一種天氣。"
+  },
+  "hint": {
+   "time": "可以說 morning 或 night。",
+   "color": "可以說 red 或 yellow。",
+   "many": "可以說 three 或 ten。",
+   "weather": "可以說 sunny 或 rainy。"
+  },
+  "num": [
+   null,
+   "one",
+   "two",
+   "three",
+   "four",
+   "five",
+   "six",
+   "seven",
+   "eight",
+   "nine",
+   "ten"
+  ],
+  "ben": {
+   "q_time": [
+    "Hello, my friend! Is it morning or night? You choose!",
+    "哈囉，小朋友！現在是早上還是晚上？你來決定！"
+   ],
+   "silly_time": [
+    "Ha ha! That sounds good! But is it morning or night?",
+    "哈哈！聽起來不錯！不過現在是早上還是晚上？"
+   ],
+   "r_morning": [
+    "Good morning! The sky is pretty!",
+    "早安！天空好漂亮！"
+   ],
+   "r_afternoon": [
+    "Good afternoon! It's bright!",
+    "午安！好亮！"
+   ],
+   "r_evening": [
+    "Good evening! The sky is orange!",
+    "晚上好！天空變橘色了！"
+   ],
+   "r_night": [
+    "It's night! I can see the stars!",
+    "晚上了！我看到星星了！"
+   ],
+   "q_color": [
+    "Let's make lanterns! What color do you want?",
+    "我們來做燈籠！你想要什麼顏色？"
+   ],
+   "silly_color": [
+    "Ha ha! Yummy! But what color do you want?",
+    "哈哈！好吃！不過你想要什麼顏色？"
+   ],
+   "q_many": [
+    "How many lanterns do you want?",
+    "你想要幾個燈籠？"
+   ],
+   "many": [
+    "Wow! So many! Let's make ten!",
+    "哇！好多！我們來做十個！"
+   ],
+   "q_weather": [
+    "Now make some weather! How's the weather?",
+    "現在來變天氣！天氣怎麼樣？"
+   ],
+   "more_weather": [
+    "How's the weather now?",
+    "現在天氣怎麼樣？"
+   ],
+   "silly_weather": [
+    "Ha ha! It's not raining that! How's the weather?",
+    "哈哈！天上不會下那個！天氣怎麼樣？"
+   ],
+   "r_sunny": [
+    "It's sunny! I need my hat!",
+    "出太陽了！我要戴帽子！"
+   ],
+   "r_rainy": [
+    "It's rainy! I need my umbrella!",
+    "下雨了！我要撐傘！"
+   ],
+   "r_cloudy": [
+    "It's cloudy! Look at the clouds!",
+    "多雲！你看那些雲！"
+   ],
+   "r_windy": [
+    "It's windy! Hold my hat!",
+    "風好大！幫我抓住帽子！"
+   ],
+   "r_snowy": [
+    "Wow! Snow in Tianwei!",
+    "哇！田尾下雪了！"
+   ],
+   "r_hot": [
+    "It's so hot! I want ice cream!",
+    "好熱！我想吃冰淇淋！"
+   ],
+   "r_cold": [
+    "Brr! It's so cold! I need a hug!",
+    "好冷！我需要一個抱抱！"
+   ],
+   "r_rainbow": [
+    "Look! A rainbow! How beautiful!",
+    "你看！彩虹！好美！"
+   ],
+   "end": [
+    "Thank you! It's so beautiful!",
+    "謝謝你！真是太美了！"
+   ],
+   "c_red": [
+    "Red lanterns! So pretty!",
+    "紅色的燈籠！好漂亮！"
+   ],
+   "c_orange": [
+    "Orange lanterns! So pretty!",
+    "橘色的燈籠！好漂亮！"
+   ],
+   "c_yellow": [
+    "Yellow lanterns! So pretty!",
+    "黃色的燈籠！好漂亮！"
+   ],
+   "c_blue": [
+    "Blue lanterns! So pretty!",
+    "藍色的燈籠！好漂亮！"
+   ],
+   "c_purple": [
+    "Purple lanterns! So pretty!",
+    "紫色的燈籠！好漂亮！"
+   ],
+   "c_pink": [
+    "Pink lanterns! So pretty!",
+    "粉紅色的燈籠！好漂亮！"
+   ],
+   "c_white": [
+    "White lanterns! So pretty!",
+    "白色的燈籠！好漂亮！"
+   ],
+   "c_rainbow": [
+    "Rainbow lanterns! So pretty!",
+    "彩虹色燈籠！好漂亮！"
+   ],
+   "c_mix": [
+    "Two colors! So pretty!",
+    "兩種顏色！好漂亮！"
+   ],
+   "n_1": [
+    "One lantern! Beautiful!",
+    "一個燈籠！真美！"
+   ],
+   "n_2": [
+    "Two lanterns! Beautiful!",
+    "兩個燈籠！真美！"
+   ],
+   "n_3": [
+    "Three lanterns! Beautiful!",
+    "三個燈籠！真美！"
+   ],
+   "n_4": [
+    "Four lanterns! Beautiful!",
+    "四個燈籠！真美！"
+   ],
+   "n_5": [
+    "Five lanterns! Beautiful!",
+    "五個燈籠！真美！"
+   ],
+   "n_6": [
+    "Six lanterns! Beautiful!",
+    "六個燈籠！真美！"
+   ],
+   "n_7": [
+    "Seven lanterns! Beautiful!",
+    "七個燈籠！真美！"
+   ],
+   "n_8": [
+    "Eight lanterns! Beautiful!",
+    "八個燈籠！真美！"
+   ],
+   "n_9": [
+    "Nine lanterns! Beautiful!",
+    "九個燈籠！真美！"
+   ],
+   "n_10": [
+    "Ten lanterns! Beautiful!",
+    "十個燈籠！真美！"
+   ]
+  }
+ },
+ "s4": {
+  "voice": "en-US-AriaNeural",
+  "me": {
+   "big": [
+    "I want a big cactus."
+   ],
+   "small": [
+    "I want a small cactus."
+   ],
+   "tall": [
+    "I want a tall cactus."
+   ],
+   "short": [
+    "I want a short cactus."
+   ],
+   "c_red": [
+    "I want a red pot."
+   ],
+   "c_orange": [
+    "I want an orange pot."
+   ],
+   "c_yellow": [
+    "I want a yellow pot."
+   ],
+   "c_blue": [
+    "I want a blue pot."
+   ],
+   "c_purple": [
+    "I want a purple pot."
+   ],
+   "c_pink": [
+    "I want a pink pot."
+   ],
+   "c_white": [
+    "I want a white pot."
+   ],
+   "c_rainbow": [
+    "I want a rainbow pot."
+   ],
+   "hat": [
+    "It wants a hat."
+   ],
+   "crown": [
+    "It wants a crown."
+   ],
+   "bow": [
+    "It wants a bow."
+   ],
+   "glasses": [
+    "It wants glasses."
+   ],
+   "scarf": [
+    "It wants a scarf."
+   ],
+   "headphones": [
+    "It wants headphones."
+   ],
+   "happy": [
+    "It's happy."
+   ],
+   "sad": [
+    "It's sad."
+   ],
+   "angry": [
+    "It's angry."
+   ],
+   "sleepy": [
+    "It's sleepy."
+   ],
+   "surprised": [
+    "It's surprised."
+   ],
+   "silly": [
+    "It's silly."
+   ],
+   "scared": [
+    "It's scared."
+   ],
+   "shy": [
+    "It's shy."
+   ]
+  },
+  "tip": {
+   "size": "說大小，仙人掌就會變！",
+   "color": "說一個顏色，花盆就會變色！",
+   "wear": "幫它打扮！說一樣或兩樣。",
+   "feel": "說一種心情，它就做給你看！"
+  },
+  "hint": {
+   "size": "可以說 big 或 small。",
+   "color": "可以說 red 或 blue。",
+   "wear": "可以說 hat 或 glasses。",
+   "feel": "可以說 happy 或 sad。"
+  },
+  "num": [
+   null,
+   "one",
+   "two",
+   "three",
+   "four",
+   "five",
+   "six",
+   "seven",
+   "eight",
+   "nine",
+   "ten"
+  ],
+  "ben": {
+   "q_size": [
+    "Hello! This is my cactus. Do you want it big or small?",
+    "哈囉！這是我的仙人掌。你要它大大的還是小小的？"
+   ],
+   "silly_size": [
+    "Ha ha! It doesn't eat that! Big or small?",
+    "哈哈！它不吃那個！要大還是要小？"
+   ],
+   "r_big": [
+    "Wow! It's so big!",
+    "哇！它好大！"
+   ],
+   "r_small": [
+    "Aww! It's so small!",
+    "喔！它好小！"
+   ],
+   "r_tall": [
+    "Wow! It's so tall!",
+    "哇！它好高！"
+   ],
+   "r_short": [
+    "Ha ha! It's so short!",
+    "哈哈！它好矮！"
+   ],
+   "q_color": [
+    "It needs a pot! What color do you want?",
+    "它需要一個花盆！你想要什麼顏色？"
+   ],
+   "silly_color": [
+    "Ha ha! That's not a color! What color do you want?",
+    "哈哈！那不是顏色！你想要什麼顏色？"
+   ],
+   "q_wear": [
+    "What does it want to wear?",
+    "它想穿戴什麼？"
+   ],
+   "silly_wear": [
+    "Ha ha! It can't wear that! What does it want to wear?",
+    "哈哈！那個它不能穿！它想穿戴什麼？"
+   ],
+   "r_hat": [
+    "A hat! It looks great!",
+    "帽子！真好看！"
+   ],
+   "r_crown": [
+    "A crown! It's a king!",
+    "皇冠！它是國王！"
+   ],
+   "r_bow": [
+    "A bow! So cute!",
+    "蝴蝶結！好可愛！"
+   ],
+   "r_glasses": [
+    "Glasses! It looks smart!",
+    "眼鏡！看起來好聰明！"
+   ],
+   "r_scarf": [
+    "A scarf! It's warm now!",
+    "圍巾！它暖和了！"
+   ],
+   "r_headphones": [
+    "Headphones! It likes music!",
+    "耳機！它喜歡音樂！"
+   ],
+   "q_feel": [
+    "Look at its face! How does it feel?",
+    "看看它的臉！它的心情怎麼樣？"
+   ],
+   "more_feel": [
+    "How does it feel now?",
+    "它現在心情怎麼樣？"
+   ],
+   "silly_feel": [
+    "Ha ha! Is it hungry? How does it feel?",
+    "哈哈！它餓了嗎？它心情怎麼樣？"
+   ],
+   "r_happy": [
+    "It's happy! It loves you!",
+    "它好開心！它好愛你！"
+   ],
+   "r_sad": [
+    "Oh, it's sad. Don't cry!",
+    "喔，它難過了。別哭！"
+   ],
+   "r_angry": [
+    "Oh no! It's angry! Run!",
+    "糟糕！它生氣了！快跑！"
+   ],
+   "r_sleepy": [
+    "Shh! It's sleepy. Good night!",
+    "噓！它想睡了。晚安！"
+   ],
+   "r_surprised": [
+    "Wow! It's surprised!",
+    "哇！它嚇了一跳！"
+   ],
+   "r_silly": [
+    "Ha ha! What a silly face!",
+    "哈哈！好好笑的臉！"
+   ],
+   "r_scared": [
+    "It's scared! It's OK, little one!",
+    "它害怕了！沒事的，小寶貝！"
+   ],
+   "r_shy": [
+    "It's shy! Say hello to it!",
+    "它害羞了！跟它打個招呼！"
+   ],
+   "end": [
+    "Thank you! My cactus loves you!",
+    "謝謝你！我的仙人掌好愛你！"
+   ],
+   "c_red": [
+    "A red pot! I like it!",
+    "紅色的花盆！我喜歡！"
+   ],
+   "c_orange": [
+    "An orange pot! I like it!",
+    "橘色的花盆！我喜歡！"
+   ],
+   "c_yellow": [
+    "A yellow pot! I like it!",
+    "黃色的花盆！我喜歡！"
+   ],
+   "c_blue": [
+    "A blue pot! I like it!",
+    "藍色的花盆！我喜歡！"
+   ],
+   "c_purple": [
+    "A purple pot! I like it!",
+    "紫色的花盆！我喜歡！"
+   ],
+   "c_pink": [
+    "A pink pot! I like it!",
+    "粉紅色的花盆！我喜歡！"
+   ],
+   "c_white": [
+    "A white pot! I like it!",
+    "白色的花盆！我喜歡！"
+   ],
+   "c_rainbow": [
+    "A rainbow pot! I like it!",
+    "彩虹色花盆！我喜歡！"
+   ]
+  }
+ },
+ "s5": {
+  "voice": "en-GB-MaisieNeural",
+  "me": {
+   "cat": [
+    "Come here, cat!"
+   ],
+   "dog": [
+    "Come here, dog!"
+   ],
+   "bird": [
+    "Come here, bird!"
+   ],
+   "rabbit": [
+    "Come here, rabbit!"
+   ],
+   "frog": [
+    "Come here, frog!"
+   ],
+   "duck": [
+    "Come here, duck!"
+   ],
+   "squirrel": [
+    "Come here, squirrel!"
+   ],
+   "butterfly": [
+    "Come here, butterfly!"
+   ],
+   "a_jump": [
+    "They can jump."
+   ],
+   "a_dance": [
+    "They can dance."
+   ],
+   "a_run": [
+    "They can run."
+   ],
+   "a_fly": [
+    "They can fly."
+   ],
+   "a_swim": [
+    "They can swim."
+   ],
+   "a_sing": [
+    "They can sing."
+   ],
+   "a_sleep": [
+    "They can sleep."
+   ],
+   "a_eat": [
+    "They can eat."
+   ],
+   "a_spin": [
+    "They can spin."
+   ],
+   "a_hide": [
+    "They can hide."
+   ],
+   "cheese": [
+    "Cheese!"
+   ]
+  },
+  "tip": {
+   "find": "草叢裡躲著誰？說動物的名字，叫三隻出來！",
+   "act": "說一個動作，大家一起做！",
+   "photo": "大聲說 cheese！"
+  },
+  "hint": {
+   "find": "可以說 cat 或 dog。",
+   "act": "可以說 jump 或 dance。",
+   "photo": "說 cheese 就可以拍照。"
+  },
+  "num": [
+   null,
+   "one",
+   "two",
+   "three",
+   "four",
+   "five",
+   "six",
+   "seven",
+   "eight",
+   "nine",
+   "ten"
+  ],
+  "ben": {
+   "q_find": [
+    "Hi! My friends are hiding! Can you call them?",
+    "嗨！我的朋友躲起來了！你可以叫他們出來嗎？"
+   ],
+   "more_find": [
+    "You found it! Who else is hiding?",
+    "你找到了！還有誰躲著？"
+   ],
+   "again_find": [
+    "It's here now! Who else is hiding?",
+    "牠已經出來了！還有誰躲著？"
+   ],
+   "silly_find": [
+    "Ha ha! It's not here today! Who is hiding?",
+    "哈哈！牠今天不在這裡！是誰躲起來了？"
+   ],
+   "q_act": [
+    "They want to play! What can they do?",
+    "他們想玩！他們會做什麼？"
+   ],
+   "more_act": [
+    "What else can they do?",
+    "他們還會做什麼？"
+   ],
+   "silly_act": [
+    "Ha ha! They like that, too! What can they do?",
+    "哈哈！他們也喜歡那個！他們會做什麼？"
+   ],
+   "q_photo": [
+    "Let's take a picture! Say cheese!",
+    "我們來拍照！說 cheese！"
+   ],
+   "end": [
+    "What a nice picture! Thank you!",
+    "好棒的照片！謝謝你！"
+   ],
+   "r_jump": [
+    "Wow! They can jump!",
+    "哇！他們會跳！"
+   ],
+   "r_dance": [
+    "Wow! They can dance!",
+    "哇！他們會跳舞！"
+   ],
+   "r_run": [
+    "Wow! They can run!",
+    "哇！他們會跑步！"
+   ],
+   "r_fly": [
+    "Wow! They can fly!",
+    "哇！他們會飛！"
+   ],
+   "r_swim": [
+    "Wow! They can swim!",
+    "哇！他們會游泳！"
+   ],
+   "r_sing": [
+    "Wow! They can sing!",
+    "哇！他們會唱歌！"
+   ],
+   "r_sleep": [
+    "Wow! They can sleep!",
+    "哇！他們會睡覺！"
+   ],
+   "r_eat": [
+    "Wow! They can eat!",
+    "哇！他們會吃東西！"
+   ],
+   "r_spin": [
+    "Wow! They can spin!",
+    "哇！他們會轉圈！"
+   ],
+   "r_hide": [
+    "Wow! They can hide!",
+    "哇！他們會躲起來！"
+   ]
+  }
+ },
+ "s6": {
+  "voice": "en-US-EricNeural",
+  "me": {
+   "egg": [
+    "I want an egg."
+   ],
+   "beef": [
+    "I want some beef."
+   ],
+   "fish": [
+    "I want a fish."
+   ],
+   "corn": [
+    "I want some corn."
+   ],
+   "tomato": [
+    "I want a tomato."
+   ],
+   "mushroom": [
+    "I want a mushroom."
+   ],
+   "cheese": [
+    "I want some cheese."
+   ],
+   "candy": [
+    "I want some candy."
+   ],
+   "n_0": [
+    "No chilies, please."
+   ],
+   "n_1": [
+    "I want one chili."
+   ],
+   "n_2": [
+    "I want two chilies."
+   ],
+   "n_3": [
+    "I want three chilies."
+   ],
+   "n_4": [
+    "I want four chilies."
+   ],
+   "n_5": [
+    "I want five chilies."
+   ],
+   "n_6": [
+    "I want six chilies."
+   ],
+   "n_7": [
+    "I want seven chilies."
+   ],
+   "n_8": [
+    "I want eight chilies."
+   ],
+   "n_9": [
+    "I want nine chilies."
+   ],
+   "n_10": [
+    "I want ten chilies."
+   ],
+   "t_yummy": [
+    "It's yummy."
+   ],
+   "t_hot": [
+    "It's hot."
+   ],
+   "t_sour": [
+    "It's sour."
+   ],
+   "t_sweet": [
+    "It's sweet."
+   ],
+   "t_cold": [
+    "It's cold."
+   ],
+   "t_salty": [
+    "It's salty."
+   ],
+   "t_yucky": [
+    "It's yucky."
+   ]
+  },
+  "tip": {
+   "food": "加三種料，奇怪的也可以！",
+   "hot": "說 0 到 10 的數字。越多越辣喔！",
+   "taste": "說味道，看看他的表情！"
+  },
+  "hint": {
+   "food": "可以說 egg 或 fish。",
+   "hot": "可以說 two 或 ten。",
+   "taste": "可以說 yummy 或 hot。"
+  },
+  "num": [
+   null,
+   "one",
+   "two",
+   "three",
+   "four",
+   "five",
+   "six",
+   "seven",
+   "eight",
+   "nine",
+   "ten"
+  ],
+  "ben": {
+   "q_food": [
+    "Are you hungry? Let's make noodles! What do you want in them?",
+    "你餓了嗎？我們來煮麵！你想加什麼？"
+   ],
+   "more_food": [
+    "OK! What else do you want?",
+    "好！還要加什麼？"
+   ],
+   "again_food": [
+    "More? OK! What else do you want?",
+    "再來一份？好！還要加什麼？"
+   ],
+   "silly_food": [
+    "In the noodles? Ha ha! OK! What else?",
+    "加在麵裡？哈哈！好！還要什麼？"
+   ],
+   "q_hot": [
+    "How many chilies do you want?",
+    "你想加幾根辣椒？"
+   ],
+   "many": [
+    "Wow! So many! Let's try ten!",
+    "哇！好多！我們試試十根！"
+   ],
+   "silly_hot": [
+    "Ha ha! How many chilies do you want?",
+    "哈哈！你想加幾根辣椒？"
+   ],
+   "h_0": [
+    "No chilies! OK! Eat up!",
+    "不加辣椒！好！開動！"
+   ],
+   "h_1": [
+    "A little hot! Eat up!",
+    "小辣！開動！"
+   ],
+   "h_2": [
+    "It's very hot! Be careful!",
+    "很辣喔！小心！"
+   ],
+   "h_3": [
+    "Fire! Fire! Drink some water!",
+    "噴火了！快喝水！"
+   ],
+   "q_taste": [
+    "How is it?",
+    "味道怎麼樣？"
+   ],
+   "more_taste": [
+    "Have some more! How is it now?",
+    "再吃一口！現在味道怎麼樣？"
+   ],
+   "silly_taste": [
+    "Ha ha! You want that, too? How is it?",
+    "哈哈！你也想吃那個？味道怎麼樣？"
+   ],
+   "r_yummy": [
+    "Yummy! Thank you!",
+    "好吃！謝謝！"
+   ],
+   "r_hot": [
+    "It's hot! Here's some water!",
+    "好辣！來，喝水！"
+   ],
+   "r_sour": [
+    "So sour! Look at your face!",
+    "好酸！看看你的臉！"
+   ],
+   "r_sweet": [
+    "Sweet noodles! Wow!",
+    "甜甜的麵！哇！"
+   ],
+   "r_cold": [
+    "Cold noodles! Brr!",
+    "冷冷的麵！好冰！"
+   ],
+   "r_salty": [
+    "Too salty! Sorry!",
+    "太鹹了！對不起！"
+   ],
+   "r_yucky": [
+    "Oh no! I'm so sorry!",
+    "糟糕！真對不起！"
+   ],
+   "end": [
+    "Thank you! Come again!",
+    "謝謝！歡迎再來！"
+   ]
+  }
+ }
+}
