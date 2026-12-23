@@ -27,9 +27,9 @@ function coinStation(sid) {                               // 玩完一站的結�
 function coinDraw() { document.querySelectorAll('.coinbtn').forEach(b => { b.innerHTML = `${GC} ${cSave().n}`; b.setAttribute('aria-label', `我的金幣 ${cSave().n} 枚`); b.onclick = openCoin; }); }
 
 /* ---------- 我的金幣 ---------- */
-const Coin = { from: 'hub', pts: 1, hold: 0, t: 0 };
+const Coin = { from: 'home', pts: 1, hold: 0, t: 0 };
 function openCoin() {
-  Coin.from = ['tour', 'hub', 'home'].find(s => $(s).classList.contains('on')) || 'home';
+  Coin.from = ['tour', 'home'].find(s => $(s).classList.contains('on')) || 'home';
   $(Coin.from).classList.remove('on'); $('coin').classList.add('on'); coinHome();
 }
 function leaveCoin() {
@@ -46,7 +46,7 @@ function coinHome() {
     <div class="cbox"><p>👟 今天走路 ${c.walk}／${COIN.walkMax} 枚</p>${cBar(c.walk, COIN.walkMax)}<p>🎤 今天說英文 ${cStation()}／${sm} 枚</p>${cBar(cStation(), sm)}
       ${cFull() ? '<p class="cfull">🌟 今天的走路金幣存滿囉！休息一下。<br>Take a break. See you tomorrow!</p>' : ''}</div>
     ${cFull() ? '' : '<button class="ico" id="cMv">🪑 不方便走路？坐著動一動</button>'}
-    <details><summary>怎麼得到金幣？</summary><ul><li>👟 走 ${COIN.step} 步得 1 枚，每天最多 ${COIN.walkMax} 枚</li><li>🎤 玩完一站得 ${COIN.station} 枚，每站每天一次</li><li>🪑 坐著動一動也能得金幣，和走路算在一起</li><li>⭐ ${COIN.trade} 枚找老師換 1 點</li><li>📱 金幣只存在這支手機，換手機或清除資料就會不見</li></ul></details>
+    <details><summary>怎麼得到金幣？</summary><ul><li>👟 走 ${COIN.step} 步得 1 枚，每天最多 ${COIN.walkMax} 枚</li><li>🎤 每站玩完、聊完得 ${COIN.station} 枚，每站每天一次</li><li>🪑 坐著動一動也能得金幣，和走路算在一起</li><li>⭐ ${COIN.trade} 枚找老師換 1 點</li><li>📱 金幣只存在這支手機，換手機或清除資料就會不見</li></ul></details>
     ${c.log.length ? `<details><summary>換過的紀錄</summary><ul>${c.log.slice(-10).reverse().map(l => `<li>${l.t}　換了 ${l.p} 點（${l.p * COIN.trade} 枚）</li>`).join('')}</ul></details>` : ''}`;
   if (p) $('cTr').onclick = () => { Coin.pts = 1; coinTrade(); play('audio/sys_trade.mp3'); };
   if ($('cMv')) $('cMv').onclick = () => coinMove();

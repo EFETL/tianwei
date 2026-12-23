@@ -27,15 +27,6 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}
 .hero .pal{height:82px;align-self:flex-end;margin-left:-14px}
 h1{font-size:28px;margin:0;line-height:1.25}
 h1 small{display:block;font-size:16px;color:#4b6b58;font-weight:600}
-.lead{font-size:17px;line-height:1.6;margin:10px 0 22px}
-.levels{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
-.lv{background:var(--card);border-radius:18px;padding:18px;text-align:left;box-shadow:0 3px 10px rgba(0,0,0,.08);position:relative}
-.lv b{font-size:20px;display:block}
-.lv span{font-size:14px;color:#5d6f63}
-.lv .tag{position:absolute;top:12px;right:12px;font-size:13px;background:var(--main);color:#fff;border-radius:99px;padding:3px 10px}
-.lv.soon .tag{background:#b9b2a0}
-.lv .bar{height:8px;border-radius:9px;background:#e6dfcc;margin-top:12px;overflow:hidden}
-.lv .bar i{display:block;height:100%;background:var(--main2)}
 .mode{background:var(--card);border-radius:18px;padding:14px 16px;margin:0 0 18px;box-shadow:0 3px 10px rgba(0,0,0,.08)}
 .mode>b{font-size:17px}
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 8px}
@@ -44,14 +35,11 @@ h1 small{display:block;font-size:16px;color:#4b6b58;font-weight:600}
 .seg button.on{border-color:var(--main);background:#e8f4ed}
 #modeNote{font-size:14px;line-height:1.6;margin:0;color:#3d4f43}
 #modeNote b{color:#a3561a;font-weight:600}
-.realbar{position:absolute;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom) + 84px);background:rgba(255,250,240,.97);border-radius:16px;padding:10px 14px;font-size:17px;box-shadow:0 3px 10px rgba(0,0,0,.15);text-align:center;max-width:520px;margin:0 auto}
-.realbar[hidden]{display:none}
-.realbar .rb{height:10px;border-radius:9px;background:#e6dfcc;margin-top:7px;overflow:hidden}
-.realbar .rb i{display:block;height:100%;background:var(--main2);transition:width .3s}
 .offline{margin:18px 2px 0;font-size:15px}
 .offline:empty{display:none}
 .pic{font-size:34px;line-height:1.3;letter-spacing:4px;margin-top:4px}
 .panel.recording .ico:not(.rec),.panel.recording .p{opacity:.35;pointer-events:none}
+.how summary{font-weight:700;color:var(--main);cursor:pointer;font-size:17px}
 .how{margin-top:26px;background:#fffdf7;border-radius:18px;padding:16px 18px;font-size:15px;line-height:1.7}
 .how b{color:var(--main)}
 /* 地圖 */
@@ -126,13 +114,11 @@ h1 small{display:block;font-size:16px;color:#4b6b58;font-weight:600}
 .result{text-align:center;padding:8px 4px}
 .result .stars{font-size:46px;letter-spacing:6px;margin:8px 0}
 .result img{height:90px;margin:6px}
+.result .gc{height:28px;margin:0 6px 0 0;vertical-align:-6px}
 .result p{font-size:17px;line-height:1.6}
 .result .big{margin:6px}
 .wordcard{font-size:30px;font-weight:800}
 /* 說英文，變變變（公路花園的樣式，其他站在下面） */
-.gcard{background:linear-gradient(120deg,#fff6d8,#ffe3ea);border:3px solid var(--main2);min-height:120px;padding-right:110px}
-.gcard img{position:absolute;right:16px;bottom:14px;height:104px}
-.gcard .tag{background:#d9542b;position:static;display:inline-block;margin-bottom:6px;color:#fff}
 #garden{background:#f6f1df}
 #garden.on{display:flex;flex-direction:column;align-items:center}
 .gstage{position:relative;width:100%;max-width:720px;flex:1 1 0;min-height:min(230px,44vh);overflow:hidden;background:#d9d0ba}
@@ -195,8 +181,6 @@ h1 small{display:block;font-size:16px;color:#4b6b58;font-weight:600}
 #gEnd{text-align:center;font-size:17px}#gEnd>b{font-size:20px}#gEnd p{margin:8px 0}#gEnd .big{margin:4px}
 .gcol{display:grid;grid-template-columns:repeat(4,minmax(0,78px));justify-content:center;gap:4px 14px}.gcol img{width:100%}.gcol .q{filter:brightness(0);opacity:.16}
 /* 六站選單 */
-#hub{overflow-y:auto;background:linear-gradient(#ffe9c9,#f6f1df 60%)}
-.hubin{max-width:720px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 12px) 16px 40px}.hubin h2{margin:12px 0 2px;font-size:26px}.hubin p{margin:0 0 14px;font-size:16px}
 #hubList{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:12px}
 #hubList .cnt{white-space:nowrap}#hubList button{position:relative;height:232px;border-radius:20px;overflow:hidden;background-size:cover;background-position:50% 60%;box-shadow:0 3px 10px rgba(0,0,0,.14);text-align:left;padding:0}
 #hubList img{position:absolute;left:50%;top:8px;height:134px;transform:translateX(-50%)}
@@ -262,7 +246,6 @@ h1 small{display:block;font-size:16px;color:#4b6b58;font-weight:600}
 #sScene .eater{position:absolute;left:66%;bottom:39%;height:40%;width:max-content;transform:translateX(-50%);z-index:33}#sScene .face{height:100%;width:auto;max-width:none;display:block}#sScene .eater.bite{animation:bite .3s 3}@keyframes bite{50%{translate:0 9%}}
 #sScene .fire{position:absolute;right:58%;top:50%;font-size:70px;line-height:1;opacity:0;transform-origin:100% 50%;pointer-events:none}#sScene .fire.on{animation:fire 2.6s}@keyframes fire{0%{opacity:0;transform:rotate(-90deg) scale(0)}12%{opacity:1}20%,60%{transform:rotate(-90deg) scale(var(--f))}40%,80%{opacity:1;transform:rotate(-84deg) scale(calc(var(--f)*1.25))}100%{opacity:0;transform:rotate(-90deg) scale(0)}}
 /* 邊走邊玩、安全視窗（walk.js） */
-#hubWalk{display:block;width:100%;background:var(--main);color:#fff;border-radius:20px;padding:14px 18px;text-align:left;margin:0 0 14px;box-shadow:0 3px 10px rgba(0,0,0,.16)}#hubWalk b{font-size:22px;margin-right:8px}#hubWalk small{display:block;font-size:15px;margin-top:3px}
 #tour{background:#f6f1df;overflow-y:auto}#tourIn{height:34vh;background-size:cover;background-position:50% 70%}#tourBack{position:absolute;left:12px;top:calc(env(safe-area-inset-top) + 12px)}
 #tourBody{position:relative;max-width:560px;margin:-22vh auto 0;padding:0 18px 30px;text-align:center}#tourBody h2{font-size:32px;margin:12px 0 2px}#tourBody h2 b{font-size:58px;color:var(--main)}#tourBody p{font-size:18px;margin:4px 0 10px}
 #tourBody .tw{position:relative;height:22vh}#tourBody .tw img{position:absolute;right:6%;bottom:0;height:100%}#tourBody .tw .me{right:auto;height:62%;transition:left .4s}#tourBody .tw.win{display:flex;justify-content:center;align-items:flex-end}#tourBody .tw.win img{position:static;height:auto;width:18.5%;margin:0 -1%;animation:ndance .8s infinite}
@@ -275,11 +258,19 @@ h1 small{display:block;font-size:16px;color:#4b6b58;font-weight:600}
 #tourIn{position:fixed;left:0;top:0;bottom:0;width:45%;height:auto}#tourBody{margin:0 0 0 45%;max-width:none;padding:10px 16px 14px}#tourBody .tw{position:fixed;left:0;bottom:4%;width:45%;height:58%}#tourBody .tw.win img{height:auto}
 #tourBody h2{font-size:24px;margin:4px 0 0}#tourBody h2 b{font-size:40px;line-height:1.1}#tourBody p{font-size:16px;margin:2px 0 6px}#tourBody .rb{height:12px;margin-bottom:6px}#tourBody .big{margin:4px auto;padding-top:9px;padding-bottom:9px}#tourBody .tset{margin-top:8px}
 .sfc{padding:10px 18px}.sfc h2{font-size:23px}.sfc li{font-size:16px;padding-top:4px;padding-bottom:4px}.sfc ul{margin:4px 0 8px}.sfc .ico{margin-top:6px}#safe{padding:8px}}
+/* 選年級、開始玩、六站（journey.js） */
+#pick{overflow-y:auto;background:linear-gradient(#ffe9c9,#f6f1df 60%)}#pickList{display:grid;gap:12px;margin-top:14px}
+#pickList button{display:flex;align-items:center;gap:14px;background:var(--card);border-radius:20px;padding:8px 18px;box-shadow:0 3px 10px rgba(0,0,0,.1);text-align:left}#pickList img{height:76px;width:66px;object-fit:contain}#pickList b{display:block;font-size:24px}#pickList small{font-size:15px;color:#5d6f63}
+#go{display:block;position:relative;width:100%;min-height:150px;text-align:left;padding:20px 128px 18px 20px;margin:12px 0 18px;border-radius:24px;border:4px solid var(--main2);background:linear-gradient(120deg,#fff1c2,#ffd9e4);box-shadow:0 5px 14px rgba(0,0,0,.16)}#go img{position:absolute;right:14px;bottom:12px;height:122px;animation:gobob 1.6s ease-in-out infinite}#go b{display:block;font-size:30px;line-height:1.25;color:#b23a1d}#go span{display:block;font-size:18px;font-weight:600;margin:4px 0}#go small{font-size:16px;color:#4b5b50}
+@keyframes gobob{50%{transform:translateY(-8px) rotate(4deg)}}@media (prefers-reduced-motion:reduce){#go img{animation:none}}
+.hor{font-size:18px;font-weight:700;margin:4px 0 10px}
+#hubList em{position:absolute;left:8px;top:8px;min-width:32px;height:32px;line-height:32px;border-radius:99px;background:var(--main2);text-align:center;font-style:normal;font-weight:700;font-size:16px}#hubList .now{outline:4px solid var(--main2)}#hubList .lock{filter:grayscale(.75) opacity(.7)}
+.door .nodoor{display:none}.nbadge.full{top:20%}
 /* 更新提示 */
 .updbar{display:block;width:100%;background:#d6452b;color:#fff;border-radius:16px;padding:11px 14px;margin:0 0 12px;text-align:center;box-shadow:0 3px 10px rgba(0,0,0,.2)}.updbar[hidden]{display:none}.updbar b{display:block;font-size:19px}.updbar small{font-size:14px}
 /* 金幣（coin.js） */
 .gc{width:1.25em;height:1.25em;vertical-align:-.27em}
-.hubtop{display:flex;justify-content:space-between}.coinbtn{font-weight:700;background:#fff3c4}#tourCoin{position:absolute;right:12px;top:calc(env(safe-area-inset-top) + 12px)}.homecoin{text-align:center;margin:0 0 14px}.homecoin small{font-size:15px}
+.hubtop{display:flex;justify-content:space-between}.coinbtn{font-weight:700;background:#fff3c4}#tourCoin{position:absolute;right:12px;top:calc(env(safe-area-inset-top) + 12px)}
 .cend{background:#fff3c4;border-radius:14px;padding:6px 12px}.cend.new{font-weight:700}
 #coin{background:linear-gradient(#fff0c2,#f6f1df 55%);overflow-y:auto}#coinBack{position:absolute;left:12px;top:calc(env(safe-area-inset-top) + 12px)}
 #coinBody{max-width:480px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 62px) 18px 40px;text-align:center}#coinBody h2{font-size:26px;margin:4px 0}#coinBody h2 small{display:block;font-size:17px;font-weight:400;color:#5d6f63}#coinBody p{font-size:18px;margin:8px 0}#coinBody .big{font-size:20px;margin:8px 4px}#coinBody .big:disabled,#coinBody .ico:disabled{opacity:.45}#coinBody .ico{font-size:17px;padding:10px 14px;margin:4px}
@@ -319,37 +310,38 @@ h1 small{display:block;font-size:16px;color:#4b6b58;font-weight:600}
 </head>
 <body>
 
+<!-- 選年級（第一次、換年級、門口版每一位） -->
+<section id="pick" class="screen"><div class="wrap"><div class="hero"><img src="img/hero.webp" alt=""><img class="pal" src="img/buddy.webp" alt=""><h1>你是幾年級？<small>Choose your group</small></h1></div><div id="pickList"></div></div></section>
+
 <!-- 首頁 -->
-<section id="home" class="screen on">
+<section id="home" class="screen">
   <div class="wrap">
     <button class="updbar" hidden></button>
+    <div class="hubtop"><button class="pill" id="lvPill"></button><button class="pill coinbtn nodoor"></button></div>
     <div class="hero">
       <img src="img/hero.webp" alt=""><img class="pal" src="img/buddy.webp" alt="">
       <h1>田尾散步說英語<small>Walk &amp; Talk in Tianwei</small></h1>
     </div>
-    <p class="lead">在田尾鄉一邊散步、一邊和遇到的人用英文聊天。走到每一站就能練一段對話，完成會有花精靈加入你的隊伍！<br><small>Walk around Tianwei, meet people and talk in English. Finish a stop and a flower sprite joins your team!</small></p>
-    <p class="homecoin"><button class="pill coinbtn"></button> <small>走路、說英文，都能存金幣</small></p>
-    <div class="mode" id="modeBox">
+    <button id="go"><img src="img/g_sprite_rainbow.webp" alt=""><b id="goT"></b><span>說英文，畫面就會變！</span><small id="goS"></small></button>
+    <div class="mode nodoor" id="modeBox">
       <b>走路方式 How to walk</b>
       <div class="seg">
-        <button data-m="screen">📱 螢幕上走<small>點地圖就會走 Tap to walk</small></button>
+        <button data-m="screen">📱 螢幕上走<small>小旅人自己走 On screen</small></button>
         <button data-m="real">👟 真的走路<small>手機計步 Real steps</small></button>
       </div>
       <p id="modeNote"></p>
     </div>
-    <div class="levels" id="levels"></div>
+    <p class="hor">六站 Six stops</p>
+    <div id="hubList"></div>
     <p class="offline" id="offline" role="status"></p>
-    <div class="how">
-      <b>怎麼玩 How to play</b><br>
-      1. 按「邊走邊說」，每回答一題，小旅人就往前走一段；也可以自己點地圖走（電腦可用方向鍵）。<br>
-      2. 路上的 ⭐ 是單字，走過去就會念給你聽。<br>
-      3. 走到站答完四題，就有星星和花精靈。想再練，走回那一站按「說英文」。<br>
-      ※ 選「👟 真的走路」時，要拿著手機真的走，走夠步數才會到下一站，到了會用中文說「到了！請先停下來」（App 要開著才會計步）。<br>
-      ※ 按「🌙 放口袋」，畫面會變黑、碰到也不會誤按，手機放進口袋也會繼續計步；聽到「到了」再拿出來，長按 2 秒解開。請把音量打開，不要按側邊的電源鍵。<br>
-      ※ 按「🎤 邊走邊說」，聽完問題按 🎤 用英文回答，說一個單字也可以，答完小旅人就會往前走。說不出來按「💡 幫我」。聲音會送到網路上的語音辨識服務，我們不會保存錄音；沒有網路時改成點選項。<br>
-      4. 不用網路也能玩：看到「離線教材已準備好」之後，沒網路也能用。<br>
-      <small>Tap the map to walk. ⭐ = word. Reach a glowing stop and start talking. Works offline.</small>
-    </div>
+    <details class="how nodoor"><summary>怎麼玩 How to play</summary>
+      1. 到一站，先玩「變變變」：按 🎤 說英文，畫面就會變。說一個單字也可以，說整句會有 🌟。<br>
+      2. 再和站上的人聊四句，就能拿到花精靈和金幣。說不出來按「💡 幫我」，或看圖片選。<br>
+      3. 走到下一站，路上的 ⭐ 是單字，會念給你聽。<br>
+      ※ 選「👟 真的走路」時，要帶著手機真的走，走夠步數才會到下一站。按「🌙 放進口袋走」，畫面會變黑，手機放進口袋也會繼續計步；聽到「到了」先停下來，再拿出來，長按 2 秒解開。請把音量打開，不要按側邊的電源鍵。<br>
+      ※ 說英文時，聲音會送到網路上的語音辨識服務，我們不會保存錄音；沒有網路時改成點圖片。<br>
+      ※ 看到「離線教材已準備好」之後，沒網路也能玩。
+    </details>
   </div>
 </section>
 
@@ -357,19 +349,13 @@ h1 small{display:block;font-size:16px;color:#4b6b58;font-weight:600}
 <section id="map" class="screen">
   <canvas id="cv"></canvas>
   <div class="hud">
-    <button class="pill" id="back">‹ 關卡</button>
+    <button class="pill" id="back">‹ 首頁</button>
     <span class="sp"></span>
-    <button class="pill" id="modePill" aria-label="切換走路方式">📱</button>
     <span class="pill" id="steps">👣 0</span>
     <span class="pill" id="wordsN">⭐ 0</span>
     <span class="pill" id="starsN">🌟 0</span>
   </div>
-  <div class="realbar" id="realBar" hidden></div>
-  <div class="bottom">
-    <button class="big alt" id="toPocket" hidden>🌙 放口袋 Pocket</button>
-    <button class="big alt" id="goNext">➜ 下一站</button>
-    <button class="big" id="talk" hidden>💬 開始對話 Talk</button>
-  </div>
+  <div class="bottom"><button class="big alt" id="jSkip" hidden>⏭ 直接到</button></div>
 </section>
 
 <!-- 對話 -->
@@ -383,13 +369,10 @@ h1 small{display:block;font-size:16px;color:#4b6b58;font-weight:600}
 
 <div id="toast" role="status"></div>
 
-<!-- 說英文，變變變：六站選單 -->
+<!-- 真的走路、金幣、安全視窗 -->
 <section id="tour" class="screen"><div id="tourIn"></div><button class="pill" id="tourBack">‹ 返回</button><button class="pill coinbtn" id="tourCoin"></button><div id="tourBody"></div></section>
 <section id="coin" class="screen"><button class="pill" id="coinBack">‹ 返回</button><div id="coinBody"></div></section>
 <div id="safe"></div>
-<section id="hub" class="screen">
-  <div class="hubin"><button class="updbar" hidden></button><div class="hubtop"><button class="pill" id="hubBack">‹ 首頁</button><button class="pill coinbtn"></button></div><h2>說英文，變變變！</h2><p>Say it. See it! 選一站，說英文，畫面就會變！</p><button id="hubWalk"><b>👟 邊走邊玩</b><span>Walk and play</span><small id="hubWalkN"></small></button><p class="hor">🪑 或是坐著玩，直接選一站：</p><div id="hubList"></div></div>
-</section>
 
 <!-- 遊戲畫面（六站共用） -->
 <section id="garden" class="screen">
@@ -398,7 +381,7 @@ h1 small{display:block;font-size:16px;color:#4b6b58;font-weight:600}
     <img class="gsun" src="img/g_sun.webp" alt=""><img class="gcloud" src="img/g_cloud.webp" alt="">
     <div id="sScene"></div><div id="gBed"></div><img class="gben" id="gBen" src="img/g_ben_sad.webp" alt="Farmer Ben"><img class="gsprite" id="gSprite" alt="花精靈" hidden>
     <div id="gFx"></div>
-    <div class="gtop"><button class="pill" id="gBack">‹ 返回</button><span class="pill" id="gGoal"></span></div>
+    <div class="gtop"><button class="pill" id="gBack">‹ 返回</button><button class="pill" id="gSkip" hidden>⏭ 直接聊天</button><span class="pill" id="gGoal"></span></div>
   </div>
   <div class="gui" id="gUi">
     <div class="en" id="gEn"></div><div class="zh" id="gZh"></div>
@@ -417,5 +400,6 @@ h1 small{display:block;font-size:16px;color:#4b6b58;font-weight:600}
 <script src="fun.js"></script>
 <script src="walk.js"></script>
 <script src="coin.js"></script>
+<script src="journey.js"></script>
 </body>
 </html>

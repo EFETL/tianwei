@@ -12,11 +12,9 @@ const CHAR = {
 };
 const WORLD = { w: 1200, h: 2300 };
 const START = { x: 300, y: 2110 };
-const TALK_SPEED = 36;        // 邊走邊說：答完一題慢慢走一小段
-const SPEED = 230;            // 每秒幾像素
 const PX_PER_STEP = 28;       // 換算「步數」
-const SAVE_KEY = 'walktalk-v1';
-const REAL_STEPS = 40;        // 真的走路模式：每站預設要走幾步（levels.json 的 realSteps 可改）
+const DOOR = new URLSearchParams(location.search).has('door');      // 補習班門口版：網址加 ?door，見 journey.js
+const SAVE_KEY = DOOR ? 'walktalk-door' : 'walktalk-v1';
 
 const $ = id => document.getElementById(id);
 const cv = $('cv'), ctx = cv.getContext('2d');
@@ -31,7 +29,7 @@ function loadSave() {
   save.mode = save.mode || 'screen';      // 'screen' 螢幕上走｜'real' 真的走路（手機計步）
 }
 const isReal = () => save.mode === 'real';
-function lvSave(id) { const v = save.levels[id] = save.levels[id] || {}; v.done = v.done || {}; v.words = v.words || {}; v.real = v.real || {}; v.steps = v.steps || 0; v.pos = v.pos || null; return v; }
+function lvSave(id) { const v = save.levels[id] = save.levels[id] || {}; v.done = v.done || {}; v.words = v.words || {}; v.play = v.play || {}; v.steps = v.steps || 0; return v; }
 function persist() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch (e) { if (!persist.warned) { persist.warned = true; toast('⚠️ 這個瀏覽器不能存進度，關掉後星星會不見。請不要用無痕模式。'); } } }
 
 addEventListener('storage', e => { if (e.key === SAVE_KEY && e.newValue && document.hidden) loadSave(); });      // 別的分頁存了新進度，在背景的這頁跟著更新
@@ -69,43 +67,19 @@ function ding(ok) {
 function renderMode() {
   document.querySelectorAll('#modeBox [data-m]').forEach(b => b.classList.toggle('on', b.dataset.m === save.mode));
   $('modeNote').innerHTML = isReal()
-    ? '👟 帶著手機真的走路，小旅人才會前進（可以按「放口袋」把手機收起來）；每站要走一段路才到得了。<br><b>⚠️ 請和大人一起，在安全的地方走（校園、公園、人行道）；走路時看前面，聽到「到了」先停下來，再看手機。</b>'
-    : '📱 點地圖或按「下一站」，小旅人就會走過去。在家、在教室都能玩。';
+    ? '👟 帶著手機真的走路，走夠步數才到下一站（可以放進口袋走）。<br><b>⚠️ 請和大人一起，在安全的地方走（校園、公園、人行道）；走路時看前面，聽到「到了」先停下來，再看手機。</b>'
+    : '📱 小旅人自己會走到下一站。在家、在教室都能玩。';
 }
-function renderHome() {
-  renderMode();
-  const box = $('levels'); box.innerHTML = '';
-  DATA.levels.forEach(lv => {
-    const b = document.createElement('button');
-    b.className = 'lv' + (lv.open ? '' : ' soon');
-    const n = lv.stations.length, d = Object.keys(lvSave(lv.id).done).length;
-    b.innerHTML = `<span class="tag">${lv.open ? (d >= n && n ? '完成 ✓' : '開放') : '即將推出'}</span>
-      <b>${lv.name_zh}</b><span>${lv.name_en}${n ? `<br>${n} 站 stops` : ''}</span>
-      ${lv.open ? `<div class="bar"><i style="width:${n ? d / n * 100 : 0}%"></i></div>` : ''}`;
-    b.onclick = () => lv.open ? openLevel(lv) : toast('這一級還在準備中，先玩「國小二三年級」喔！');
-    box.appendChild(b);
-  });
-  if (typeof coinDraw === 'function') coinDraw();
-  if (typeof gardenCard === 'function') gardenCard(box);      // 試玩：幫農夫救花（garden.js）
-}
-
-/* ---------- 進入關卡 ---------- */
+/* ---------- 地圖 ---------- */
 function placeHero(x, y) {
   S.hero.x = x; S.hero.y = y; S.path = []; S.trail = [];
   for (let i = 0; i < 60; i++) S.trail.push({ x, y: Math.min(WORLD.h - 10, y + i * 6) });
 }
-function openLevel(lv) {
-  if (isReal()) { startPed(); safeAsk('go', () => {}, () => $('back').click()); }          // startPed 一定要在點擊當下呼叫（iPhone 要求）
+function openLevel(lv, p) {              // 把地圖準備好，小旅人站在 p
+  if (LV !== lv) bg = null;
   LV = lv;
   const sv = lvSave(lv.id);
-  const p = sv.pos || START;
-  S = {
-    hero: { x: p.x, y: p.y, face: 1, walk: 0 },
-    target: null, path: [],
-    trail: [], followers: [],
-    words: [], near: null, dist: 0
-  };
-  play(isReal() ? 'audio/sys_go_real.mp3' : 'audio/sys_go.mp3');   // 點擊當下先播一次，iPhone 之後才准自動播音
+  S = { hero: { x: p.x, y: p.y, face: 1, walk: 0 }, path: [], trail: [], words: [], dist: 0, auto: 0 };
   // 路上的單字：放在實際走的路線上（legOf），左右稍微錯開，走過去一定撿得到
   lv.stations.forEach(st => {
     const [A, B] = legOf(st), L = Math.hypot(B.x - A.x, B.y - A.y);
@@ -116,24 +90,16 @@ function openLevel(lv) {
     });
   });
   placeHero(p.x, p.y);
-  buildBg();
-  $('home').classList.remove('on'); $('map').classList.add('on');
-  resize(); applyMode(); updHud();
+  if (!bg) buildBg();
+  $('map').classList.add('on'); resize(); updHud();
   const vw = view.w / view.scale, vh = view.h / view.scale;
-  cam.x = Math.max(0, Math.min(WORLD.w - vw, S.hero.x - vw / 2)); cam.y = Math.max(0, Math.min(WORLD.h - vh, S.hero.y - vh * 0.55));
-  const nx = nextStation();
-  toast(nx ? `往 ${nx.emoji} ${nx.name_zh} 出發吧！` : '全部完成了！可以再回去任何一站練習。');
+  cam.x = Math.max(0, Math.min(WORLD.w - vw, p.x - vw / 2)); cam.y = Math.max(0, Math.min(WORLD.h - vh, p.y - vh * 0.55));
   if (!running) { running = true; requestAnimationFrame(loop); }
 }
-function nextStation() { return LV.stations.find(s => !lvSave(LV.id).done[s.id]); }
 function unlocked(st) {
   const i = LV.stations.indexOf(st);
   return i === 0 || !!lvSave(LV.id).done[LV.stations[i - 1].id];
 }
-const stepsLeft = st => Math.max(0, needSteps(st) - (lvSave(LV.id).real[st.id] || 0));
-// 能不能說話：上一站完成；真的走路模式還要走滿步數（已完成的站可隨時複習）
-const canTalk = st => unlocked(st) && (!isReal() || !!lvSave(LV.id).done[st.id] || stepsLeft(st) === 0);
-
 /* ---------- 背景地圖（畫一次） ---------- */
 function seeded(s) { return () => (s = (s * 16807) % 2147483647, (s - 1) / 2147483646); }
 function buildBg() {
@@ -187,56 +153,26 @@ function roundRect(g, x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcT
 
 /* ---------- 移動 ---------- */
 const clampX = x => Math.max(30, Math.min(WORLD.w - 30, x)), clampY = y => Math.max(60, Math.min(WORLD.h - 20, y));
-const keys = {};
-addEventListener('keydown', e => { keys[e.key.toLowerCase()] = 1; });
-addEventListener('keyup', e => { keys[e.key.toLowerCase()] = 0; });
-cv.addEventListener('pointerdown', e => {
-  if (S.auto) return;             // 邊走邊說時自動走，不受點擊影響
-  const r = cv.getBoundingClientRect();
-  const wx = clampX(cam.x + (e.clientX - r.left) / view.scale), wy = clampY(cam.y + (e.clientY - r.top) / view.scale);
-  // 點到站點就直接走到站點旁
-  const st = LV.stations.find(s => Math.hypot(s.x - wx, s.y - wy) < 60);
-  if (isReal()) {   // 真的走路模式：只能點「已完成」的站回去複習，新的站要用腳走
-    if (st && lvSave(LV.id).done[st.id]) S.path = [{ x: st.x, y: st.y + 70 }];
-    else toast('👟 真的走路模式：拿著手機走路，小旅人就會往前走！');
-    return;
-  }
-  S.path = [st ? { x: st.x, y: st.y + 70 } : { x: wx, y: wy }];
-});
-function walkToNext() {
-  const nx = nextStation();
-  if (!nx) return toast('全部完成！點任何一站都能再練一次。');
-  // 沿著路線走：先回到路上，再一站一站走
-  const i = LV.stations.indexOf(nx);
-  const prev = i ? LV.stations[i - 1] : START;
-  S.path = [{ x: prev.x, y: prev.y + (i ? 70 : 0) }, { x: nx.x, y: nx.y + 70 }];
+function legOf(st) {                    // 上一站 → 這一站
+  const i = LV.stations.indexOf(st), prev = i ? LV.stations[i - 1] : START;
+  return [{ x: prev.x, y: prev.y + (i ? 70 : 0) }, { x: st.x, y: st.y + 70 }];
 }
 function update(dt) {
-  const h = S.hero;
-  let vx = 0, vy = 0;
-  if (!isReal() && !S.auto) {
-    vx = (keys.arrowright || keys.d ? 1 : 0) - (keys.arrowleft || keys.a ? 1 : 0);
-    vy = (keys.arrowdown || keys.s ? 1 : 0) - (keys.arrowup || keys.w ? 1 : 0);
-  }
-  if (vx || vy) S.path = [];
-  else if (S.path.length) {
-    const t = S.path[0], dx = t.x - h.x, dy = t.y - h.y, d = Math.hypot(dx, dy);
-    if (d < 6) S.path.shift(); else { vx = dx / d; vy = dy / d; }
-  }
-  const m = Math.hypot(vx, vy);
-  if (m) {
-    const step = (S.auto || SPEED) * dt, ox = h.x, oy = h.y;
-    h.x = clampX(h.x + vx / m * step);
-    h.y = clampY(h.y + vy / m * step);
-    if (vx) h.face = vx > 0 ? 1 : -1;
-    h.walk += dt * 10;
-    if (!isReal()) S.dist += Math.hypot(h.x - ox, h.y - oy);   // 真的走路模式只算腳步
-    const sv = lvSave(LV.id);
-    if (!isReal() && S.dist >= PX_PER_STEP) { sv.steps += Math.floor(S.dist / PX_PER_STEP); S.dist %= PX_PER_STEP; updHud(); }
-    // 跟隨用的足跡
-    const lt = S.trail[0];
-    if (Math.hypot(lt.x - h.x, lt.y - h.y) > 6) { S.trail.unshift({ x: h.x, y: h.y }); S.trail.length = Math.min(S.trail.length, 400); }
-    pickWords(); checkNear();
+  const h = S.hero, t = S.path[0];
+  if (t) {
+    const dx = t.x - h.x, dy = t.y - h.y, d = Math.hypot(dx, dy), step = S.auto * dt;
+    if (d <= Math.max(6, step)) S.path.shift();
+    else {
+      h.x = clampX(h.x + dx / d * step); h.y = clampY(h.y + dy / d * step);
+      if (dx) h.face = dx > 0 ? 1 : -1;
+      h.walk += dt * 10; S.dist += step;
+      const sv = lvSave(LV.id);
+      if (S.dist >= PX_PER_STEP) { sv.steps += Math.floor(S.dist / PX_PER_STEP); S.dist %= PX_PER_STEP; updHud(); }
+      // 跟隨用的足跡
+      const lt = S.trail[0];
+      if (Math.hypot(lt.x - h.x, lt.y - h.y) > 6) { S.trail.unshift({ x: h.x, y: h.y }); S.trail.length = Math.min(S.trail.length, 400); }
+      pickWords();
+    }
   }
   // 鏡頭
   const vw = view.w / view.scale, vh = view.h / view.scale;
@@ -247,32 +183,10 @@ function pickWords() {
   for (const w of S.words) {
     if (w.got || Math.hypot(w.x - S.hero.x, w.y - S.hero.y) > 40) continue;
     w.got = true; lvSave(LV.id).words[w.en] = 1; persist(); updHud();
-    ding(true); if (!(Pocket.on && Pocket.remT)) play(`audio/w_${slug(w.en)}.mp3`);      // 口袋模式：不蓋掉「到了」
+    ding(true); play(`audio/w_${slug(w.en)}.mp3`);
     toast(`<span class="wordcard">⭐ ${w.en}</span><br>${w.zh}`, true);
   }
 }
-function checkNear() {
-  let best = null;
-  for (const st of LV.stations) if (Math.hypot(st.x - S.hero.x, st.y - S.hero.y) < 110) best = st;
-  const moved = best !== S.near, b = $('talk');
-  S.near = best;
-  b.hidden = !!S.auto || !best || !canTalk(best);
-  if (!b.hidden) b.textContent = best.speak ? '🎤 說英文 Speak' : '💬 說話 Talk';
-  updNext();
-  if (moved) updReal();
-  if (moved && best) {
-    if (!unlocked(best)) toast(`🔒 先完成上一站，才能來 ${best.name_zh} 喔！`);
-    else persistPos();
-  }
-}
-// 下一站是口說站：按鈕改成「邊走邊說」，回答一題往前走一段
-function updNext() {
-  const nx = nextStation(), g = $('goNext'), sp = !!(nx && nx.speak);
-  g.hidden = isReal() || !!S.auto || (sp && S.near === nx);
-  g.textContent = sp ? '🎤 邊走邊說 Talk & Walk' : '➜ 下一站';
-}
-function persistPos() { lvSave(LV.id).pos = { x: S.hero.x, y: S.hero.y }; persist(); }
-
 /* ---------- 繪圖 ---------- */
 function resize() {
   const dpr = Math.min(2, devicePixelRatio || 1);
@@ -292,7 +206,7 @@ function shadow(x, y, r) { ctx.fillStyle = 'rgba(0,0,0,.16)'; ctx.beginPath(); c
 function draw(t) {
   ctx.setTransform(view.dpr * view.scale, 0, 0, view.dpr * view.scale, -cam.x * view.dpr * view.scale, -cam.y * view.dpr * view.scale);
   ctx.drawImage(bg, 0, 0);
-  const sv = lvSave(LV.id), nx = nextStation();
+  const sv = lvSave(LV.id), nx = jSt(J.sid);
   // 單字星星
   ctx.textAlign = 'center';
   for (const w of S.words) {
@@ -320,10 +234,7 @@ function draw(t) {
     ctx.fillStyle = '#24352b'; ctx.fillText(label, st.x, st.y - 61);
     if (done) { ctx.font = '18px sans-serif'; ctx.fillText('🌟'.repeat(done), st.x, st.y + 66); }
     // NPC
-    const g = st.gp = st.gp || { x: st.x + 66, y: st.y + 38 }, guide = D && D.walk && D.st === st;   // 邊走邊說時，人物走過來陪你
-    const gx = guide ? S.hero.x + 66 : st.x + 66, gy = guide ? S.hero.y - 32 : st.y + 38;
-    g.x += (gx - g.x) * .06; g.y += (gy - g.y) * .06;
-    shadow(g.x, g.y, 17); drawImg(CHAR.npc(st), g.x, g.y, (st.who || st.id) === 's5' ? 66 : 78, true, S.auto && guide ? Math.abs(Math.sin(t / 160)) * 4 : 0);
+    shadow(st.x + 66, st.y + 38, 17); drawImg(CHAR.npc(st), st.x + 66, st.y + 38, (st.who || st.id) === 's5' ? 66 : 78, true);
   }
   // 隊伍：花精靈在後、小幫手緊跟、玩家最前
   const h = S.hero, n = Object.keys(sv.done).length;
@@ -333,12 +244,12 @@ function draw(t) {
   items.sort((a, b) => a.p.y - b.p.y);
   for (const it of items) { shadow(it.p.x, it.p.y, 16); drawImg(it.src, it.p.x, it.p.y, it.h, it.p.x > h.x, Math.abs(Math.sin(t / 160 + it.k)) * 4); }
   shadow(h.x, h.y, 20);
-  drawImg(CHAR.hero.img, h.x, h.y, CHAR.hero.h, h.face < 0, S.path.length || keys.arrowup ? Math.abs(Math.sin(h.walk)) * 5 : 0);
+  drawImg(CHAR.hero.img, h.x, h.y, CHAR.hero.h, h.face < 0, S.path.length ? Math.abs(Math.sin(h.walk)) * 5 : 0);
 }
 function loop(now) {
   const dt = Math.min(0.05, (now - last) / 1000 || 0); last = now;
   if ($('map').classList.contains('on') && !$('dlg').classList.contains('on')) update(dt);
-  if ($('map').classList.contains('on') && !Pocket.on) draw(now);      // 口袋模式不畫地圖，省電
+  if ($('map').classList.contains('on')) draw(now);
   requestAnimationFrame(loop);
 }
 
@@ -350,7 +261,7 @@ function loop(now) {
 const Ped = { on: false, got: false, base: 9.8, sm: 9.8, up: false, lastT: 0, pend: 0, checkT: 0, msg: null, run: 0, lastMove: -1e9, run2: 0 };
 const Tour = { on: false, phase: '', msg: null, plays: 0 };      // 邊走邊玩（walk.js）
 const tourWalk = () => Tour.on && Tour.phase === 'walk' && $('tour').classList.contains('on') && document.visibilityState === 'visible';
-const walking = () => !$('safe').classList.contains('on') && (tourWalk() || !Tour.on && isReal() && !!LV && $('map').classList.contains('on') && !$('dlg').classList.contains('on') && document.visibilityState === 'visible');
+const walking = () => !$('safe').classList.contains('on') && tourWalk();
 async function askMotion() {      // iPhone／iPad 要先問權限；其他裝置直接可用
   if (typeof DeviceMotionEvent === 'undefined') return 'nosensor';
   if (typeof DeviceMotionEvent.requestPermission !== 'function') return null;
@@ -360,12 +271,12 @@ async function startPed() {
   wakeOn();
   if (Ped.on) return;
   const run = ++Ped.run, err = await askMotion();
-  if (run !== Ped.run || !(isReal() || Tour.on)) return;      // 等權限時已經離開或換模式
+  if (run !== Ped.run || !Tour.on) return;      // 等權限時已經離開
   if (err) return realMsg(err);
   Object.assign(Ped, { on: true, got: false, msg: null, up: false, pend: 0, lastT: 0 });
   addEventListener('devicemotion', onMotion);
   Ped.checkT = setTimeout(() => { if (!Ped.got) realMsg('nosensor'); }, 3500);
-  if (LV || Tour.on) updReal();
+  updReal();
 }
 function stopPed() {
   Ped.run++; clearTimeout(Ped.checkT); removeEventListener('devicemotion', onMotion);
@@ -391,101 +302,33 @@ function onMotion(e) {
     Ped.lastT = now;
   } else if (Ped.up && d < 0.3) Ped.up = false;
 }
-function needSteps(st) { return st.realSteps || LV.realSteps || REAL_STEPS; }
-function legOf(st) {
-  const i = LV.stations.indexOf(st), prev = i ? LV.stations[i - 1] : START;
-  return [{ x: prev.x, y: prev.y + (i ? 70 : 0) }, { x: st.x, y: st.y + 70 }];
-}
-function realStep(n = 1) {
-  if (!walking()) return;
-  if (Tour.on) return tStep(n);
-  const nx = nextStation(), sv = lvSave(LV.id);
-  sv.steps += n; coinStep(n);
-  if (nx) {
-    const need = needSteps(nx), had = sv.real[nx.id] || 0;
-    const got = sv.real[nx.id] = Math.min(need, had + n);
-    const [A, B] = legOf(nx), f = got / need;
-    if (got > had) S.path = [{ x: A.x + (B.x - A.x) * f, y: A.y + (B.y - A.y) * f }];      // 已經到了就不再拉回來，可以走去複習
-    if (got >= need && had < need) {
-      if (Pocket.on) pocketArrive(); else play('audio/sys_arrive.mp3');
-      try { navigator.vibrate && navigator.vibrate([120, 80, 120]); } catch (e) {}
-      toast(`🎉 到了！${nx.emoji} ${nx.name_zh}<br>先停下來，再按「說話」`, true);
-    }
-  }
-  persist(); updHud(); updReal(); checkNear();
-}
-function updReal() {
-  if (Tour.on) { updPocket(); if (Tour.phase === 'walk') tDraw(); return; }
-  const bar = $('realBar'); if (!bar) return;
-  updPocket();
-  if (!isReal() || !LV) { bar.hidden = true; return; }
-  bar.hidden = false;
-  const nx = nextStation();
-  if (Ped.msg) return realMsg(Ped.msg);
-  if (!nx) { bar.innerHTML = '🎉 全部走完了！點地圖上已完成的站可以回去複習。'; return; }
-  const need = needSteps(nx), got = lvSave(LV.id).real[nx.id] || 0;
-  if (got >= need && S.near && S.near !== nx) {      // 走到了，但人回去別站複習
-    bar.innerHTML = `✅ ${nx.emoji} <b>${nx.name_zh}</b> 已經走到了 <button class="ico" id="toNx">➜ 過去</button>`;
-    $('toNx').onclick = applyMode; return;
-  }
-  bar.innerHTML = got >= need
-    ? `✅ 到了 ${nx.emoji} <b>${nx.name_zh}</b>，按「說話」開始練習`
-    : `👟 再走 <b>${need - got}</b> 步 → ${nx.emoji} <b>${nx.name_zh}</b><div class="rb"><i style="width:${got / need * 100}%"></i></div>`;
-}
-function realMsg(kind) {
-  Ped.msg = kind; updPocket();
-  if (Tour.on) { Tour.msg = kind; if (Tour.phase === 'walk') tDraw(); return; }
-  const bar = $('realBar'); if (!bar || !isReal()) return;
-  bar.hidden = false;
-  const why = kind === 'denied' ? '沒有拿到「動作與方向」權限，所以不能計步。按「再試一次」；如果沒有跳出詢問，請把這個網頁關掉再重開，然後按「允許」。' : '這台裝置偵測不到計步感應器（電腦沒有，請用手機或平板開）。';
-  bar.innerHTML = `⚠️ ${why}<br><button class="ico" id="toScreen">📱 改成螢幕上走</button> <button class="ico" id="retryPed">🔁 再試一次</button>`;
-  $('toScreen').onclick = () => { setMode('screen'); };
-  $('retryPed').onclick = () => { stopPed(); startPed(); updReal(); };
-}
+function realStep(n = 1) { if (walking()) tStep(n); }
+function updReal() { updPocket(); if (Tour.on && Tour.phase === 'walk') tDraw(); }
+function realMsg(kind) { Ped.msg = Tour.msg = kind; updReal(); }
 function setMode(m) {
-  const onMap = LV && $('map').classList.contains('on');
   save.mode = m; persist();
-  if (m !== 'real') stopPed(); else if (onMap) startPed(); else askMotion();   // 首頁先問權限，進地圖才開始計步
-  renderMode(); if (onMap) { applyMode(); persistPos(); }
-}
-function applyMode() {
-  $('modePill').textContent = isReal() ? '👟' : '📱';
-  $('modePill').title = isReal() ? '現在：真的走路（點一下改螢幕上走）' : '現在：螢幕上走（點一下改真的走路）';
-  S.path = []; S.dist = 0; S.near = null;
-  const nx = nextStation();
-  if (isReal() && nx) {        // 位置一律由已走的步數決定，重新整理或切換模式都不會跑掉
-    const [A, B] = legOf(nx), f = 1 - stepsLeft(nx) / needSteps(nx);
-    placeHero(A.x + (B.x - A.x) * f, A.y + (B.y - A.y) * f);
-  }
-  checkNear(); updReal();
+  if (m !== 'real') stopPed(); else askMotion();      // 首頁先問權限，出發才開始計步
+  renderMode();
 }
 /* ---------- 口袋模式 ----------
  * 不是真的鎖定（網頁鎖定後收不到感應器）：全黑畫面蓋住、螢幕保持開著，長按 2 秒才解開。
  */
 const Pocket = { on: false, t0: 0, holdT: 0, holdId: null, remT: 0, note: '', quiet: () => Pocket.on && (performance.now() - Pocket.t0 < 3000 || !!Pocket.holdT) };   // 放進、拿出口袋的晃動不算步
 function updPocket() {
-  if (Tour.on) {
-    if (!Pocket.on) return; const left = tLeft(), z = hubInfo(tSid()).zh; $('pocket').classList.toggle('arrive', !left);
-    $('pkMsg').innerHTML = left ? `🌙 口袋模式<br>再走 ${left} 步 → ${z}${Pocket.note ? '<br>' + Pocket.note : ''}` : `到了！${z}<br>先停下來，再長按解開`; return;
-  }
-  const nx = isReal() && LV ? nextStation() : null;
-  $('toPocket').hidden = !(nx && Ped.on && Ped.got && !Ped.msg && stepsLeft(nx) > 0);
-  if (!Pocket.on) return;
-  const left = nx ? stepsLeft(nx) : 0;
-  $('pocket').classList.toggle('arrive', !left);
-  $('pkMsg').innerHTML = left ? `🌙 口袋模式<br>再走 ${left} 步 → ${nx.name_zh}${Pocket.note ? '<br>' + Pocket.note : ''}` : `到了！${nx ? nx.name_zh : ''}<br>先停下來，再長按解開`;
+  if (!Pocket.on) return; const left = tLeft(), z = hubInfo(J.sid).zh; $('pocket').classList.toggle('arrive', !left);
+  $('pkMsg').innerHTML = left ? `🌙 口袋模式<br>再走 ${left} 步 → ${z}${Pocket.note ? '<br>' + Pocket.note : ''}` : `到了！${z}<br>先停下來，再長按解開`;
 }
 const NOTE_WAKE = '⚠️ 這支手機可能會自動關螢幕，關掉就不會計步。請關閉「低耗電模式」，或把「自動鎖定」時間調長。';
 async function openPocket() {
   Object.assign(Pocket, { on: true, t0: performance.now(), note: '' });
-  $('pocket').classList.add('on'); $('map').inert = true; updPocket();
+  $('pocket').classList.add('on'); $('tour').inert = true; updPocket();
   play('audio/sys_pocket.mp3');
   await wakeOn();
   if (Pocket.on && !wake) { Pocket.note = NOTE_WAKE; updPocket(); }
 }
 function closePocket() {
   endHold(); clearInterval(Pocket.remT); Pocket.remT = 0; Pocket.on = false;
-  $('pocket').classList.remove('on', 'arrive'); $('map').inert = false; updReal();
+  $('pocket').classList.remove('on', 'arrive'); $('tour').inert = false; updReal();
   if (Tour.on && Tour.phase === 'walk' && !tLeft()) tArrive();
 }
 function pocketArrive() {          // 沒拿出來就每 12 秒再提醒一次，最多 3 次
@@ -498,7 +341,6 @@ function startHold(id) {
   Pocket.holdT = setTimeout(closePocket, 2000);
 }
 function endHold() { clearTimeout(Pocket.holdT); Pocket.holdT = 0; Pocket.holdId = null; $('pkHold').classList.remove('hold'); }
-$('toPocket').onclick = openPocket;
 $('pkHold').addEventListener('pointerdown', e => { if (e.isPrimary) { e.preventDefault(); startHold(e.pointerId); } });
 $('pocket').addEventListener('pointerdown', e => { if (!e.isPrimary) endHold(); });      // 兩點以上＝誤觸
 $('pkHold').addEventListener('pointermove', e => {
@@ -518,7 +360,7 @@ document.addEventListener('visibilitychange', () => {
 });
 
 let wake = null, wakeReq = null;
-const needWake = () => Tour.on || isReal() && $('map').classList.contains('on');
+const needWake = () => Tour.on || DOOR;
 function wakeOn() {                    // 同時只申請一個；拿到時已離開走路模式就馬上放掉，螢幕才不會一直亮
   if (!navigator.wakeLock || wake) return Promise.resolve();
   return wakeReq = wakeReq || (async () => {
@@ -535,9 +377,7 @@ function wakeOn() {                    // 同時只申請一個；拿到時已�
 }
 function wakeOff() { try { wake && wake.release(); } catch (e) {} wake = null; }
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && needWake()) wakeOn();
-  if (document.visibilityState === 'hidden') { saveNow(); stopListen(); stopRec(); Object.assign(Ped, { up: false, pend: 0, lastT: 0 }); } });      // 切到別的 App：停止收音，腳步重新起算
-function saveNow() { if (LV && $('map').classList.contains('on')) persistPos(); }
-addEventListener('pagehide', saveNow);
+  if (document.visibilityState === 'hidden') { stopListen(); stopRec(); Object.assign(Ped, { up: false, pend: 0, lastT: 0 }); } });      // 切到別的 App：停止收音，腳步重新起算
 
 /* ---------- HUD ---------- */
 function updHud() {
@@ -554,11 +394,8 @@ function toast(msg, html) {
 /* ---------- 對話 ---------- */
 let D = null, recUrl = null;
 function startTalk(st) {
-  const h = S.hero, to = { x: st.x, y: st.y + 70 };
-  D = { st, i: 0, miss: 0, zh: false, tries: 0, from: { x: h.x, y: h.y }, to };
-  D.walk = !!st.speak && !isReal() && Math.hypot(h.x - to.x, h.y - to.y) > 60;
-  S.path = []; updNext(); $('talk').hidden = true;
-  $('dlg').classList.add('on'); persistPos(); renderTurn();
+  D = { st, i: 0, miss: 0, zh: false, tries: 0 };
+  $('dlg').classList.add('on'); renderTurn();
 }
 function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = (Math.random() * (i + 1)) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; }
 function renderTurn() {
@@ -586,8 +423,8 @@ function renderTurn() {
       <button class="ico rec" id="recB">🎤 跟著說</button>
       <button class="ico" id="playMe" hidden>▶️ 聽我自己</button>
     </div>
-    <button class="big next" id="nextB" hidden>${D.walk ? '往前走 Go ➜' : D.i < st.turns.length - 1 ? '下一句 Next ➜' : '完成 Finish 🎉'}</button>`;
-  $('dx').onclick = closeTalk;
+    <button class="big next" id="nextB" hidden>${D.i < st.turns.length - 1 ? '下一句 Next ➜' : '完成 Finish 🎉'}</button>`;
+  $('dx').onclick = jQuit;
   $('again').onclick = () => play(npcSrc);
   $('zhB').onclick = () => { D.zh = !D.zh; $('npcRow').classList.toggle('zhoff', !D.zh); document.querySelectorAll('.zhc').forEach(e => e.hidden = !D.zh); };
   document.querySelectorAll('.c').forEach(el => {
@@ -615,29 +452,11 @@ function choose(el, j, src) {
     $('tip').textContent = '💡 ' + t.hint;
   }
 }
-async function advance() {
-  const me = D; if (!me || me.moving) return;
-  me.moving = true; stopRec(); stopListen(); player.pause();
-  me.i++;
-  if (me.walk && !await walkLeg(me)) return;
-  me.moving = false;
-  if (me.i < me.st.turns.length) renderTurn(); else finishTalk();
+function advance() {
+  if (!D) return;
+  stopRec(); stopListen(); player.pause();
+  if (++D.i < D.st.turns.length) renderTurn(); else finishTalk();
 }
-/* 邊走邊說：答完一題，收起對話、往前走一段，撿到單字就念出來，再問下一題 */
-async function walkLeg(me) {
-  const f = me.i / me.st.turns.length, on = () => D === me && !!S.auto, wait = ms => new Promise(r => setTimeout(r, ms));
-  S.auto = Math.max(TALK_SPEED, Math.hypot(me.to.x - me.from.x, me.to.y - me.from.y) / me.st.turns.length / 4);   // 自動走的速度，每段最多約 4 秒
-  $('dlg').classList.remove('on');
-  S.path = [{ x: me.from.x + (me.to.x - me.from.x) * f, y: me.from.y + (me.to.y - me.from.y) * f }];
-  checkNear();
-  while (on() && S.path.length) await wait(80);
-  for (let k = 0; k < 30 && on() && !player.paused && !player.ended; k++) await wait(100);     // 等單字念完
-  if (!on()) return false;
-  S.auto = false; persistPos(); $('dlg').classList.add('on');
-  return true;
-}
-function cancelTalk() { stopRec(); stopListen(); D = null; if (S) { S.auto = false; S.path = []; } }
-
 /* ---------- 口說回答 ----------
  * 用瀏覽器內建語音辨識（要網路）。只看有沒有回答到：levels.json 的 ok＝聽到其中一個字就算對；any＝什麼答案都可以（例如名字）。
  * 沒聽清楚不說孩子錯：第 1 次給開頭提示，第 2 次改成點選項。不能辨識時整題直接用選的。
@@ -705,7 +524,7 @@ function listen() {
 function stopListen() { if (!sr) return; const me = sr; sr = null; clearTimeout(me.timer); try { me.r.abort(); } catch (e) {} $('panel').classList.remove('recording'); const b = $('mic'); if (b) { b.classList.remove('live'); b.textContent = '🎤 再說一次'; } }
 function judge(me) {
   const t = D.st.turns[D.i], st = D.st, i = D.i, talk = D;
-  const same = () => D === talk && D.i === i && !D.moving;
+  const same = () => D === talk && D.i === i;
   const hit = matched(t, me.heard), said = norm(hit || '').split(' ').filter(Boolean).length;
   if (hit && said < (LV.min || 1) && !D.short) {      // 答到了但太短：鼓勵多說一點，只問一次，再說就過關
     D.short = true; showStarter();
@@ -788,24 +607,16 @@ function finishTalk() {
   const first = !sv.done[st.id];
   sv.done[st.id] = Math.max(sv.done[st.id] || 0, stars); persist(); updHud();
   const n = Object.keys(sv.done).length, sprite = CHAR.sprites[(n - 1) % CHAR.sprites.length];
-  const nx = nextStation();
   $('panel').innerHTML = `<div class="result">
     <div style="font-size:20px;font-weight:700">${st.emoji} ${st.name_zh} 完成！</div>
     <div class="stars">${'🌟'.repeat(stars)}${'☆'.repeat(3 - stars)}</div>
     ${first ? `<img src="${sprite}" alt=""><p>一隻花精靈加入你的隊伍了！<br><small>A flower sprite joined your team!</small></p>` : `<p>再練一次，更熟了！</p>`}
-    <p>${nx ? `下一站：${nx.emoji} <b>${nx.name_zh}</b> ${nx.name_en}` : `🎉 ${LV.name_zh}全部完成！`}</p>
-    <button class="big" id="again2">🔁 再練一次</button><button class="big alt" id="go2">${nx ? (isReal() ? stepsLeft(nx) ? `👟 出發！再走 ${stepsLeft(nx)} 步` : `➜ 回到 ${nx.name_zh}` : nx.speak ? '🎤 邊走邊說，去下一站' : '➜ 走去下一站') : '回地圖'}</button></div>`;
-  ding(true);
-  $('again2').onclick = () => startTalk(st);
-  $('go2').onclick = () => { closeTalk(); if (nx && !isReal()) nx.speak ? startTalk(nx) : walkToNext(); };
+    ${jAfter(st)}</div>`;
+  ding(true); jAfterOn(st);
 }
-function closeTalk() { stopRec(); stopListen(); player.pause(); $('dlg').classList.remove('on'); D = null; if (isReal()) applyMode(); else { S.near = null; checkNear(); } }   // 真的走路：複習完回到原本走到的地方
+function closeTalk() { stopRec(); stopListen(); player.pause(); $('dlg').classList.remove('on'); D = null; }
 
 /* ---------- 按鈕 ---------- */
-$('talk').onclick = () => { const st = S.near; if (!st || !canTalk(st)) return; if (isReal()) safeAsk('stop', () => startTalk(st)); else startTalk(st); };
-$('goNext').onclick = () => { const nx = nextStation(); if (nx && nx.speak) startTalk(nx); else walkToNext(); };
-$('back').onclick = () => { cancelTalk(); persistPos(); stopPed(); player.pause(); $('map').classList.remove('on'); $('home').classList.add('on'); renderHome(); };
-$('modePill').onclick = () => { cancelTalk(); setMode(isReal() ? 'screen' : 'real'); toast(isReal() ? '👟 改成真的走路：拿著手機走就會前進' : '📱 改成螢幕上走：點地圖或按下一站'); };
 document.querySelectorAll('#modeBox [data-m]').forEach(b => b.onclick = () => setMode(b.dataset.m));
 
 /* ---------- 離線教材狀態 ---------- */
@@ -814,9 +625,9 @@ async function setupOffline() {
   if (!sw || location.protocol === 'file:') { el.textContent = '📶 這個瀏覽器不能存離線教材，請連著網路使用。'; return; }
   const fail = () => { el.innerHTML = '⚠️ 離線教材沒有下載成功，現在要連著網路才能用。 <button class="ico" id="offRetry">🔁 再試一次</button>'; $('offRetry').onclick = setupOffline; };
   const ready = () => { el.textContent = '✅ 離線教材已準備好，沒有網路也能用。'; };
-  // 更新提示放在首頁最上面；六站選單也看得到。按下當時才找最新的一版
+  // 更新提示放在首頁最上面。按下當時才找最新的一版
   const offerUpdate = w => {
-    ready();
+    ready(); J.upd = w; if (DOOR) return doorUpd();      // 門口版沒有人按：等到沒人玩時自己換新版
     document.querySelectorAll('.updbar').forEach(b => {
       b.hidden = false; b.disabled = false; b.innerHTML = '<b>🆕 有新版！按這裡更新</b><small>New version. Tap to update.　金幣和進度都會保留</small>';
       b.onclick = async () => {
@@ -844,7 +655,7 @@ async function setupOffline() {
     if (!setupOffline.chk) {                              // App 一直開著：切回來、重新連上網路時，檢查有沒有新版（最多 1 分鐘一次）
       setupOffline.chk = true; let last = Date.now();
       const check = () => { if (document.visibilityState !== 'visible' || !navigator.onLine || Date.now() - last < 60000) return; last = Date.now(); reg.update().catch(() => {}); };
-      document.addEventListener('visibilitychange', check); addEventListener('online', check); addEventListener('pageshow', check);
+      document.addEventListener('visibilitychange', check); addEventListener('online', check); addEventListener('pageshow', check); if (DOOR) setInterval(check, 1800000);
     }
   } catch (e) {
     if (await sw.getRegistration().catch(() => null)) ready(); else fail();
@@ -856,8 +667,8 @@ async function setupOffline() {
   loadSave();
   DATA = await (await fetch('levels.json')).json();
   await Promise.all([CHAR.hero.img, CHAR.buddy.img, ...CHAR.sprites, ...new Set(DATA.levels.flatMap(l => l.stations.map(st => CHAR.npc(st))))].map(loadImg));
-  renderHome();
+  if (DOOR) doorStart(); else jHome();
   setupOffline();
 })();
-// 除錯用：window.__wt.go('s3') 瞬移到某站
-window.__wt = { step(n = 1) { realStep(n); }, go(id) { const s = LV.stations.find(x => x.id === id); S.hero.x = s.x; S.hero.y = s.y + 70; S.trail.forEach(p => { p.x = S.hero.x; p.y = S.hero.y; }); checkNear(); }, state: () => S };
+// 除錯用：window.__wt.step(10) 當作走了 10 步
+window.__wt = { step(n = 1) { realStep(n); }, state: () => S };

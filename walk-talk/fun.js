@@ -81,5 +81,5 @@ function fEgg(k, step, before) {
 }
 function fEnd() {
   const n = eggN(G.sid), miss = Object.keys(EGG[G.sid]).filter(k => !eggSave(G.sid)[k]);
-  return `<p class="nend">🎁 驚喜 ${n}／3${G.eggNew.length ? '　這次找到新的！' : ''}${miss.length ? `<br><small>小提示：${EGG[G.sid][miss[0]].hint}</small>` : '　全部找到了！'}</p>${coinStation(G.sid)}`;
+  return `<p class="nend">🎁 驚喜 ${n}／3${G.eggNew.length ? '　這次找到新的！' : ''}${miss.length ? `<br><small>小提示：${EGG[G.sid][miss[0]].hint}</small>` : '　全部找到了！'}</p>`;
 }

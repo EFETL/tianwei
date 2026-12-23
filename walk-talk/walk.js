@@ -1,5 +1,5 @@
 'use strict';
-/* 邊走邊玩：走路（手機計步）→ 到站 → 安全視窗 → 玩那一站的「說英文，變變變」→ 走到下一站
+/* 邊走邊玩：走路（手機計步）→ 到站 → 安全視窗 → 那一站的變變變和聊天（journey.js）→ 走到下一站
  * 走路時只計步、不出題。計步和口袋模式用 app.js 的 Ped／Pocket；Tour 物件宣告在 app.js。
  * Safe 安全視窗：'go' 出發前、'stop' 到站開口前、'moving' 玩到一半發現還在走
  */
@@ -32,22 +32,23 @@ function safeClose() { clearInterval(Safe.t); Safe.on = false; $('safe').classLi
 /* ---------- 走路畫面 ---------- */
 const T_NEED = [40, 100, 200], today = () => new Date().toLocaleDateString('sv');
 function tSave() {
-  const t = save.tour = save.tour || { i: 0, got: 0, need: 40, laps: 0, lap: 0, total: 0 };
+  const t = save.tour = save.tour || { got: 0, need: 40, laps: 0, lap: 0, total: 0 };
   if (t.day !== today()) Object.assign(t, { day: today(), n: 0 }); return t;
 }
-const tSid = () => HUB[tSave().i], tLeft = () => Math.max(0, tSave().need - tSave().got);
-function openTour() {
+const tLeft = () => Math.max(0, tSave().need - tSave().got);
+function openTour() {                    // 走到 J.sid 那一站
+  const t = tSave(); if (t.sid !== J.sid) { t.sid = J.sid; t.got = 0; }
   safeAsk('go', () => {
-    Tour.on = true; Tour.phase = 'walk'; Tour.msg = null; $('hub').classList.remove('on'); $('home').classList.remove('on'); $('tour').classList.add('on');
+    Tour.on = true; Tour.phase = 'walk'; Tour.msg = null; $('home').classList.remove('on'); $('map').classList.remove('on'); $('tour').classList.add('on');
     play('audio/sys_go_real.mp3'); startPed(); tDraw(); if (!tLeft()) tArrive();       // startPed 一定要在點擊當下叫（iPhone 要求）
   });
 }
-function leaveTour() { Tour.on = false; if (Safe.on) safeClose(); if (Pocket.on) closePocket(); stopPed(); player.pause(); $('tour').classList.remove('on'); openHub(); }
+function leaveTour() { Tour.on = false; if (Safe.on) safeClose(); if (Pocket.on) closePocket(); stopPed(); player.pause(); $('tour').classList.remove('on'); jHome(); }
 function tDraw() {
-  const t = tSave(), i = hubInfo(tSid()), left = tLeft(), ok = Ped.on && !Tour.msg;
+  const t = tSave(), at = HUB.indexOf(J.sid), i = hubInfo(J.sid), left = tLeft(), ok = Ped.on && !Tour.msg;
   $('tourIn').style.backgroundImage = `url(${i.bg})`;
-  $('tourBody').innerHTML = `<p class="tn">${HUB.map((s, k) => `<i class="${k < t.i ? 'ok' : k === t.i ? 'on' : ''}">${k + 1}</i>`).join('')}</p>
-    <div class="tw"><img src="${nSrc(tSid(), 'stand')}" alt=""><img class="me ${left ? '' : 'in'}" src="img/buddy.webp" alt="" style="left:${4 + (1 - left / t.need) * 48}%"></div>
+  $('tourBody').innerHTML = `<p class="tn">${HUB.map((s, k) => `<i class="${k < at ? 'ok' : k === at ? 'on' : ''}">${k + 1}</i>`).join('')}</p>
+    <div class="tw"><img src="${nSrc(J.sid, 'stand')}" alt=""><img class="me ${left ? '' : 'in'}" src="img/buddy.webp" alt="" style="left:${4 + (1 - left / t.need) * 48}%"></div>
     <h2>${left ? `再走 <b>${left}</b> 步` : '到了！'}</h2><p>${left ? '→ ' : ''}${i.zh}・${i.title}</p>
     <div class="rb"><i style="width:${(1 - left / t.need) * 100}%"></i></div>
     <p class="td">👣 今天走了 <b>${t.n}</b> 步${t.laps ? `　🏅 走完 ${t.laps} 圈` : ''}${cFull() ? '<br>🌟 今天的走路金幣存滿囉！' : ''}</p>
@@ -56,7 +57,7 @@ function tDraw() {
     <button class="ico" id="tSkip">🪑 不走路，直接玩</button>
     <div class="tset">每站走幾步？ ${T_NEED.map(n => `<button class="ico ${n === t.need ? 'sel' : ''}" data-n="${n}">${n}</button>`).join('')}</div>`;
   const on = (id, f) => { if ($(id)) $(id).onclick = f; };
-  on('tPk', openPocket); on('tGo', tArrive); on('tRe', () => { Tour.msg = null; stopPed(); startPed(); tDraw(); }); on('tSkip', leaveTour);
+  on('tPk', openPocket); on('tGo', tArrive); on('tRe', () => { Tour.msg = null; stopPed(); startPed(); tDraw(); }); on('tSkip', () => { const sid = J.sid; leaveTour(); jPlay(sid); });
   $('tourBody').querySelectorAll('[data-n]').forEach(b => b.onclick = () => { const t = tSave(); t.need = +b.dataset.n; t.got = Math.min(t.got, t.need - 1); persist(); tDraw(); });
 }
 function tStep(n) {
@@ -67,23 +68,20 @@ function tStep(n) {
   try { navigator.vibrate && navigator.vibrate([120, 80, 120]); } catch (e) {}
   tDraw(); if (Pocket.on) { updPocket(); pocketArrive(); } else tArrive();
 }
-function tArrive() { if (Safe.on || !Tour.on) return; Tour.phase = 'arrive'; safeAsk('stop', () => { Tour.phase = 'play'; Ped.run2 = 0; Tour.plays = tPlays(); $('tour').classList.remove('on'); openGarden(tSid()); }, tDraw); }
-const tPlays = () => tSid() === 's2' ? gSave().plays : sSave(tSid()).plays;
-// 玩完（或中途按返回）回到走路畫面
-function tBack() {
-  $('garden').classList.remove('on'); $('tour').classList.add('on'); const t = tSave();
-  if (tPlays() > Tour.plays) {
-    t.i++; t.got = 0;
-    if (t.i >= HUB.length) { const n = t.lap; Object.assign(t, { i: 0, lap: 0, laps: t.laps + 1 }); persist(); Tour.phase = 'done'; return tDone(n); }
-    persist(); return safeAsk('go', tWalk, () => { Tour.phase = 'rest'; tDraw(); tRest(); });
-  }
-  Tour.phase = 'arrive'; tDraw();
+function tArrive() { if (Safe.on || !Tour.on) return; Tour.phase = 'arrive'; safeAsk('stop', () => { Tour.phase = 'play'; Ped.run2 = 0; $('tour').classList.remove('on'); jPlay(J.sid); }, tDraw); }
+// 玩到一半按返回：回到走路畫面，還停在這一站
+function tBack() { $('tour').classList.add('on'); Tour.phase = 'arrive'; tDraw(); }
+// 這一站玩完、聊完了：走去 J.sid；lap＝剛走完一圈
+function tNext(lap) {
+  $('map').classList.remove('on'); $('tour').classList.add('on'); const t = tSave(); t.sid = J.sid; t.got = 0;
+  if (lap) { const n = t.lap; t.lap = 0; t.laps++; persist(); Tour.phase = 'done'; return tDone(n); }
+  persist(); safeAsk('go', tWalk, () => { Tour.phase = 'rest'; tDraw(); tRest(); });
 }
 function tWalk() { Tour.phase = 'walk'; startPed(); play('audio/sys_go_real.mp3'); tDraw(); }
 function tRest() { const b = $('tPk') || document.createElement('button'); b.className = 'big'; b.textContent = '👟 繼續走'; b.onclick = () => safeAsk('go', tWalk, () => { tDraw(); tRest(); }); if (!b.isConnected) $('tourBody').querySelector('.rb').after(b); }
 function tDone(n) {
   $('tourBody').innerHTML = `<div class="tw win">${HUB.map(s => `<img src="${nSrc(s, { s2: 'dance', s3: 'wow' }[s] || 'cheer')}" alt="">`).join('')}</div><h2>🎉 走完一圈了！</h2><p>You did it! 這一圈走了 <b>${n}</b> 步</p><p class="td">👣 今天走了 <b>${tSave().n}</b> 步</p><p class="tip">💧 休息一下，喝口水</p>
-    <button class="big" id="tAgain">👟 再走一圈</button> <button class="ico" id="tHome">回六站選單</button>`;
+    <button class="big" id="tAgain">👟 再走一圈</button> <button class="ico" id="tHome">回首頁</button>`;
   play('audio/sys_great.mp3'); $('tAgain').onclick = () => safeAsk('go', tWalk); $('tHome').onclick = leaveTour;
 }
 // 玩的時候還一直在走（連續 8 步）→ 請他先停下來

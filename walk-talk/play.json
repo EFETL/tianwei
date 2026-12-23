@@ -1,0 +1,3146 @@
+{
+ "e2": {
+  "s1": {
+   "ben": {
+    "q_pack": [
+     "Hi! We're going on a trip. What do you need?",
+     "嗨！我們要去旅行。你需要帶什麼？"
+    ],
+    "more_pack": [
+     "Good idea! What else do you need for the trip?",
+     "好主意！這趟旅行還需要什麼？"
+    ],
+    "q_ride": [
+     "You are ready! How would you like to go there?",
+     "準備好了！你想怎麼去那裡？"
+    ],
+    "q_drive": [
+     "Here we go! What should we do first?",
+     "出發了！我們先做什麼？"
+    ],
+    "more_drive": [
+     "What should we do next?",
+     "接下來我們要做什麼？"
+    ]
+   },
+   "me": {
+    "map": [
+     "I need a map to find the way."
+    ],
+    "water": [
+     "I need some water to drink."
+    ],
+    "hat": [
+     "I need a hat for the sun."
+    ],
+    "camera": [
+     "I need a camera to take pictures."
+    ],
+    "umbrella": [
+     "I need an umbrella for the rain."
+    ],
+    "sandwich": [
+     "I need a sandwich for lunch."
+    ],
+    "shoes": [
+     "I need good shoes for walking."
+    ],
+    "bag": [
+     "I need a bag for my things."
+    ],
+    "r_bike": [
+     "I'd like to ride a bike."
+    ],
+    "r_car": [
+     "I'd like to go by car."
+    ],
+    "r_bus": [
+     "I'd like to take the bus."
+    ],
+    "r_train": [
+     "I'd like to take the train."
+    ],
+    "r_boat": [
+     "I'd like to take a boat."
+    ],
+    "r_plane": [
+     "I'd like to take a plane."
+    ],
+    "r_scooter": [
+     "I'd like to ride a scooter with my dad."
+    ],
+    "r_balloon": [
+     "I'd like to ride in a hot-air balloon."
+    ],
+    "go": [
+     "Let's go to the flower garden."
+    ],
+    "stop": [
+     "Please stop at the flower shop."
+    ],
+    "fast": [
+     "Let's go a little faster, but stay safe!"
+    ],
+    "slow": [
+     "Please slow down a little."
+    ],
+    "turn": [
+     "Let's turn around here."
+    ],
+    "back": [
+     "Please go back a little."
+    ],
+    "jump": [
+     "It's a magic car! Let's jump over the water!"
+    ],
+    "fly": [
+     "Let's fly in the sky!"
+    ]
+   },
+   "frame": {
+    "pack": "I need … for …",
+    "ride": "I'd like to go by …",
+    "drive": "Let's … ／ Please …"
+   }
+  },
+  "s2": {
+   "ben": {
+    "q1": [
+     "Oh no! My flowers don't look good. What do they need?",
+     "糟糕！我的花看起來不太好。它們需要什麼？"
+    ],
+    "q2": [
+     "They look much better! What color would you like?",
+     "它們看起來好多了！你想要什麼顏色？"
+    ],
+    "q3": [
+     "How many flowers would you like?",
+     "你想要幾朵花？"
+    ],
+    "q4": [
+     "Look! A flower sprite! What do you want it to do?",
+     "你看！是花精靈！你想要它做什麼？"
+    ],
+    "q5": [
+     "What do you want it to do next?",
+     "接下來你想要它做什麼？"
+    ]
+   },
+   "me": {
+    "water": [
+     "They need some water to drink."
+    ],
+    "sun": [
+     "They need some sun every day."
+    ],
+    "love": [
+     "They need a lot of love."
+    ],
+    "c_red": [
+     "I'd like some red flowers."
+    ],
+    "c_orange": [
+     "I'd like some orange flowers."
+    ],
+    "c_yellow": [
+     "I'd like some yellow flowers."
+    ],
+    "c_blue": [
+     "I'd like some blue flowers."
+    ],
+    "c_purple": [
+     "I'd like some purple flowers."
+    ],
+    "c_pink": [
+     "I'd like some pink flowers."
+    ],
+    "c_white": [
+     "I'd like some white flowers."
+    ],
+    "c_rainbow": [
+     "I'd like some rainbow flowers."
+    ],
+    "c_red_orange": [
+     "I'd like some red and orange flowers."
+    ],
+    "c_red_yellow": [
+     "I'd like some red and yellow flowers."
+    ],
+    "c_red_blue": [
+     "I'd like some red and blue flowers."
+    ],
+    "c_red_purple": [
+     "I'd like some red and purple flowers."
+    ],
+    "c_red_pink": [
+     "I'd like some red and pink flowers."
+    ],
+    "c_red_white": [
+     "I'd like some red and white flowers."
+    ],
+    "c_orange_yellow": [
+     "I'd like some orange and yellow flowers."
+    ],
+    "c_orange_blue": [
+     "I'd like some orange and blue flowers."
+    ],
+    "c_orange_purple": [
+     "I'd like some orange and purple flowers."
+    ],
+    "c_orange_pink": [
+     "I'd like some orange and pink flowers."
+    ],
+    "c_orange_white": [
+     "I'd like some orange and white flowers."
+    ],
+    "c_yellow_blue": [
+     "I'd like some yellow and blue flowers."
+    ],
+    "c_yellow_purple": [
+     "I'd like some yellow and purple flowers."
+    ],
+    "c_yellow_pink": [
+     "I'd like some yellow and pink flowers."
+    ],
+    "c_yellow_white": [
+     "I'd like some yellow and white flowers."
+    ],
+    "c_blue_purple": [
+     "I'd like some blue and purple flowers."
+    ],
+    "c_blue_pink": [
+     "I'd like some blue and pink flowers."
+    ],
+    "c_blue_white": [
+     "I'd like some blue and white flowers."
+    ],
+    "c_purple_pink": [
+     "I'd like some purple and pink flowers."
+    ],
+    "c_purple_white": [
+     "I'd like some purple and white flowers."
+    ],
+    "c_pink_white": [
+     "I'd like some pink and white flowers."
+    ],
+    "n_1": [
+     "I'd like one flower, please."
+    ],
+    "n_2": [
+     "I'd like two flowers, please."
+    ],
+    "n_3": [
+     "I'd like three flowers, please."
+    ],
+    "n_4": [
+     "I'd like four flowers, please."
+    ],
+    "n_5": [
+     "I'd like five flowers, please."
+    ],
+    "n_6": [
+     "I'd like six flowers, please."
+    ],
+    "n_7": [
+     "I'd like seven flowers, please."
+    ],
+    "n_8": [
+     "I'd like eight flowers, please."
+    ],
+    "n_9": [
+     "I'd like nine flowers, please."
+    ],
+    "n_10": [
+     "I'd like ten flowers, please."
+    ],
+    "a_jump": [
+     "I want it to jump high."
+    ],
+    "a_dance": [
+     "I want it to dance with me."
+    ],
+    "a_run": [
+     "I want it to run fast."
+    ],
+    "a_fly": [
+     "I want it to fly in the sky."
+    ],
+    "a_swim": [
+     "I want it to swim in the water."
+    ],
+    "a_sing": [
+     "I want it to sing a song."
+    ],
+    "a_sleep": [
+     "I want it to go to sleep."
+    ],
+    "a_eat": [
+     "I want it to eat an apple."
+    ],
+    "a_spin": [
+     "I want it to spin around."
+    ],
+    "a_hide": [
+     "I want it to hide behind a tree."
+    ]
+   },
+   "frame": {
+    "need": "They need some …",
+    "color": "I'd like some … flowers.",
+    "many": "I'd like … flowers, please.",
+    "act": "I want it to …"
+   }
+  },
+  "s3": {
+   "ben": {
+    "q_time": [
+     "Hello! What time of day do you like best, morning, afternoon, evening, or night?",
+     "哈囉！早上、下午、傍晚、晚上，你最喜歡哪一個？"
+    ],
+    "q_color": [
+     "We need some lanterns. What color would you like?",
+     "我們需要一些燈籠。你想要什麼顏色？"
+    ],
+    "q_many": [
+     "How many lanterns should we make?",
+     "我們要做幾個燈籠？"
+    ],
+    "q_weather": [
+     "Now you can change the weather! What kind of weather do you like?",
+     "現在換你改變天氣！你喜歡什麼樣的天氣？"
+    ],
+    "more_weather": [
+     "What other weather do you like?",
+     "你還喜歡什麼天氣？"
+    ]
+   },
+   "me": {
+    "morning": [
+     "I like the morning best."
+    ],
+    "afternoon": [
+     "I like the afternoon best."
+    ],
+    "evening": [
+     "I like the evening best."
+    ],
+    "night": [
+     "I like the night best."
+    ],
+    "c_red": [
+     "I'd like some red lanterns."
+    ],
+    "c_orange": [
+     "I'd like some orange lanterns."
+    ],
+    "c_yellow": [
+     "I'd like some yellow lanterns."
+    ],
+    "c_blue": [
+     "I'd like some blue lanterns."
+    ],
+    "c_purple": [
+     "I'd like some purple lanterns."
+    ],
+    "c_pink": [
+     "I'd like some pink lanterns."
+    ],
+    "c_white": [
+     "I'd like some white lanterns."
+    ],
+    "c_rainbow": [
+     "I'd like some rainbow lanterns."
+    ],
+    "c_red_orange": [
+     "I'd like some red and orange lanterns."
+    ],
+    "c_red_yellow": [
+     "I'd like some red and yellow lanterns."
+    ],
+    "c_red_blue": [
+     "I'd like some red and blue lanterns."
+    ],
+    "c_red_purple": [
+     "I'd like some red and purple lanterns."
+    ],
+    "c_red_pink": [
+     "I'd like some red and pink lanterns."
+    ],
+    "c_red_white": [
+     "I'd like some red and white lanterns."
+    ],
+    "c_orange_yellow": [
+     "I'd like some orange and yellow lanterns."
+    ],
+    "c_orange_blue": [
+     "I'd like some orange and blue lanterns."
+    ],
+    "c_orange_purple": [
+     "I'd like some orange and purple lanterns."
+    ],
+    "c_orange_pink": [
+     "I'd like some orange and pink lanterns."
+    ],
+    "c_orange_white": [
+     "I'd like some orange and white lanterns."
+    ],
+    "c_yellow_blue": [
+     "I'd like some yellow and blue lanterns."
+    ],
+    "c_yellow_purple": [
+     "I'd like some yellow and purple lanterns."
+    ],
+    "c_yellow_pink": [
+     "I'd like some yellow and pink lanterns."
+    ],
+    "c_yellow_white": [
+     "I'd like some yellow and white lanterns."
+    ],
+    "c_blue_purple": [
+     "I'd like some blue and purple lanterns."
+    ],
+    "c_blue_pink": [
+     "I'd like some blue and pink lanterns."
+    ],
+    "c_blue_white": [
+     "I'd like some blue and white lanterns."
+    ],
+    "c_purple_pink": [
+     "I'd like some purple and pink lanterns."
+    ],
+    "c_purple_white": [
+     "I'd like some purple and white lanterns."
+    ],
+    "c_pink_white": [
+     "I'd like some pink and white lanterns."
+    ],
+    "n_1": [
+     "Let's make one lantern."
+    ],
+    "n_2": [
+     "Let's make two lanterns."
+    ],
+    "n_3": [
+     "Let's make three lanterns."
+    ],
+    "n_4": [
+     "Let's make four lanterns."
+    ],
+    "n_5": [
+     "Let's make five lanterns."
+    ],
+    "n_6": [
+     "Let's make six lanterns."
+    ],
+    "n_7": [
+     "Let's make seven lanterns."
+    ],
+    "n_8": [
+     "Let's make eight lanterns."
+    ],
+    "n_9": [
+     "Let's make nine lanterns."
+    ],
+    "n_10": [
+     "Let's make ten lanterns."
+    ],
+    "sunny": [
+     "I like sunny days. I can play outside."
+    ],
+    "rainy": [
+     "I like rainy days. I can read at home."
+    ],
+    "cloudy": [
+     "I like cloudy days. I can walk to school."
+    ],
+    "windy": [
+     "I like windy days. I can fly a kite."
+    ],
+    "snowy": [
+     "I like snowy days. I can make a snowman."
+    ],
+    "hot": [
+     "I like hot days. I can go swimming."
+    ],
+    "cold": [
+     "I like cold days. I can wear my new coat."
+    ],
+    "rainbow": [
+     "I like rainbows. They are beautiful."
+    ]
+   },
+   "frame": {
+    "time": "I like the … best.",
+    "color": "I'd like some … lanterns.",
+    "many": "Let's make … lanterns.",
+    "weather": "I like … days. I can …"
+   }
+  },
+  "s4": {
+   "ben": {
+    "q_size": [
+     "Hello! Which cactus would you like, a big one, a small one, a tall one, or a short one?",
+     "哈囉！你想要哪一種仙人掌？大的、小的、高的，還是矮的？"
+    ],
+    "q_color": [
+     "It needs a new pot. What color would you like?",
+     "它需要一個新花盆。你想要什麼顏色？"
+    ],
+    "q_wear": [
+     "Let's dress it up! What should it wear?",
+     "我們來幫它打扮！它應該穿戴什麼？"
+    ],
+    "q_feel": [
+     "Look at its face! How does it look?",
+     "看看它的臉！它看起來怎麼樣？"
+    ],
+    "more_feel": [
+     "How does it look now?",
+     "它現在看起來怎麼樣？"
+    ]
+   },
+   "me": {
+    "big": [
+     "I'd like a big cactus for my room."
+    ],
+    "small": [
+     "I'd like a small cactus for my mom."
+    ],
+    "tall": [
+     "I'd like a tall cactus by the door."
+    ],
+    "short": [
+     "I'd like a short cactus for my desk."
+    ],
+    "c_red": [
+     "I'd like a red pot, please."
+    ],
+    "c_orange": [
+     "I'd like an orange pot, please."
+    ],
+    "c_yellow": [
+     "I'd like a yellow pot, please."
+    ],
+    "c_blue": [
+     "I'd like a blue pot, please."
+    ],
+    "c_purple": [
+     "I'd like a purple pot, please."
+    ],
+    "c_pink": [
+     "I'd like a pink pot, please."
+    ],
+    "c_white": [
+     "I'd like a white pot, please."
+    ],
+    "c_rainbow": [
+     "I'd like a rainbow pot, please."
+    ],
+    "hat": [
+     "It should wear a hat in the sun."
+    ],
+    "crown": [
+     "It should wear a crown like a king."
+    ],
+    "bow": [
+     "It should wear a cute bow."
+    ],
+    "glasses": [
+     "It should wear cool glasses."
+    ],
+    "scarf": [
+     "It should wear a warm scarf."
+    ],
+    "headphones": [
+     "It should wear big headphones."
+    ],
+    "happy": [
+     "It looks happy today."
+    ],
+    "sad": [
+     "It looks sad. Let's help it."
+    ],
+    "angry": [
+     "It looks angry. Let's run!"
+    ],
+    "sleepy": [
+     "It looks sleepy. Let's be quiet."
+    ],
+    "surprised": [
+     "It looks surprised! What happened?"
+    ],
+    "silly": [
+     "It looks silly. I like it!"
+    ],
+    "scared": [
+     "It looks scared. Don't worry!"
+    ],
+    "shy": [
+     "It looks shy. Let's say hello."
+    ]
+   },
+   "frame": {
+    "size": "I'd like a … cactus for …",
+    "color": "I'd like a／an … pot, please.",
+    "wear": "It should wear …",
+    "feel": "It looks …"
+   }
+  },
+  "s5": {
+   "ben": {
+    "q_find": [
+     "Hi! My animal friends are hiding. Who can you see?",
+     "嗨！我的動物朋友躲起來了。你看得到誰？"
+    ],
+    "more_find": [
+     "Good eyes! Who else can you see?",
+     "好眼力！你還看得到誰？"
+    ],
+    "q_act": [
+     "They want to play with you! What should we do?",
+     "牠們想和你玩！我們要做什麼？"
+    ],
+    "more_act": [
+     "That was fun! What should we do next?",
+     "真好玩！接下來要做什麼？"
+    ]
+   },
+   "me": {
+    "cat": [
+     "I can see a cat behind the tree."
+    ],
+    "dog": [
+     "I can see a dog under the tree."
+    ],
+    "bird": [
+     "I can see a bird in the tree."
+    ],
+    "rabbit": [
+     "I can see a rabbit in the grass."
+    ],
+    "frog": [
+     "I can see a frog by the water."
+    ],
+    "duck": [
+     "I can see a duck by the water."
+    ],
+    "squirrel": [
+     "I can see a squirrel in the tree."
+    ],
+    "butterfly": [
+     "I can see a butterfly on a flower."
+    ],
+    "a_jump": [
+     "Let's all jump together!"
+    ],
+    "a_dance": [
+     "Let's dance to the music!"
+    ],
+    "a_run": [
+     "Let's run in the park!"
+    ],
+    "a_fly": [
+     "Let's fly like birds!"
+    ],
+    "a_swim": [
+     "Let's swim like ducks!"
+    ],
+    "a_sing": [
+     "Let's sing a song!"
+    ],
+    "a_sleep": [
+     "Let's sleep under the tree!"
+    ],
+    "a_eat": [
+     "Let's eat some fruit!"
+    ],
+    "a_spin": [
+     "Let's spin around and around!"
+    ],
+    "a_hide": [
+     "Let's play hide and seek!"
+    ]
+   },
+   "frame": {
+    "find": "I can see a … in the …",
+    "act": "Let's …"
+   }
+  },
+  "s6": {
+   "ben": {
+    "q_food": [
+     "Are you hungry? Let's make some noodles. What would you like in them?",
+     "你餓了嗎？我們來煮麵。你想加什麼？"
+    ],
+    "more_food": [
+     "OK! What else would you like?",
+     "好！你還想加什麼？"
+    ],
+    "q_hot": [
+     "Do you like hot food? How many chilies would you like?",
+     "你喜歡吃辣嗎？你想加幾根辣椒？"
+    ],
+    "q_taste": [
+     "Try it! How does it taste?",
+     "吃吃看！味道怎麼樣？"
+    ],
+    "more_taste": [
+     "Take another bite! How does it taste now?",
+     "再吃一口！現在味道怎麼樣？"
+    ]
+   },
+   "me": {
+    "egg": [
+     "I'd like an egg, please."
+    ],
+    "beef": [
+     "I'd like some beef, please."
+    ],
+    "fish": [
+     "I'd like some fish, please."
+    ],
+    "corn": [
+     "I'd like some corn, please."
+    ],
+    "tomato": [
+     "I'd like some tomatoes, please."
+    ],
+    "mushroom": [
+     "I'd like some mushrooms, please."
+    ],
+    "cheese": [
+     "I'd like some cheese, please."
+    ],
+    "candy": [
+     "I'd like some candy in my noodles."
+    ],
+    "n_0": [
+     "No chilies, thank you."
+    ],
+    "n_1": [
+     "I'd like one chili, please."
+    ],
+    "n_2": [
+     "I'd like two chilies, please."
+    ],
+    "n_3": [
+     "I'd like three chilies, please."
+    ],
+    "n_4": [
+     "I'd like four chilies, please."
+    ],
+    "n_5": [
+     "I'd like five chilies, please."
+    ],
+    "n_6": [
+     "I'd like six chilies, please."
+    ],
+    "n_7": [
+     "I'd like seven chilies, please."
+    ],
+    "n_8": [
+     "I'd like eight chilies, please."
+    ],
+    "n_9": [
+     "I'd like nine chilies, please."
+    ],
+    "n_10": [
+     "I'd like ten chilies, please."
+    ],
+    "t_yummy": [
+     "It tastes great! I want some more."
+    ],
+    "t_hot": [
+     "It's too hot! I need some water."
+    ],
+    "t_sour": [
+     "It tastes sour, like a lemon."
+    ],
+    "t_sweet": [
+     "It tastes sweet, like candy."
+    ],
+    "t_cold": [
+     "It's cold, like ice cream."
+    ],
+    "t_salty": [
+     "It's too salty for me."
+    ],
+    "t_yucky": [
+     "It tastes yucky. I can't eat it."
+    ]
+   },
+   "frame": {
+    "food": "I'd like some …, please.",
+    "hot": "I'd like … chilies, please.",
+    "taste": "It tastes …"
+   }
+  }
+ },
+ "j1": {
+  "s1": {
+   "ben": {
+    "q_pack": [
+     "We're going on a day trip around Tianwei. What should we bring, and why?",
+     "我們要在田尾玩一天。應該帶什麼？為什麼？"
+    ],
+    "more_pack": [
+     "Good thinking! What else should we bring, and why?",
+     "想得真周到！還應該帶什麼？為什麼？"
+    ],
+    "q_ride": [
+     "How should we get there, and why?",
+     "我們應該怎麼去？為什麼？"
+    ],
+    "q_drive": [
+     "We're on the road! What should we do first, and why?",
+     "我們上路了！先做什麼？為什麼？"
+    ],
+    "more_drive": [
+     "What should we do next, and why?",
+     "接下來要做什麼？為什麼？"
+    ]
+   },
+   "me": {
+    "map": [
+     "We should bring a map because we might get lost."
+    ],
+    "water": [
+     "We should bring water because it's hot today."
+    ],
+    "hat": [
+     "We should bring hats because the sun is strong."
+    ],
+    "camera": [
+     "We should bring a camera because the flowers are beautiful."
+    ],
+    "umbrella": [
+     "We should bring an umbrella because it might rain."
+    ],
+    "sandwich": [
+     "We should bring sandwiches because we'll get hungry."
+    ],
+    "shoes": [
+     "We should wear comfortable shoes because we'll walk a lot."
+    ],
+    "bag": [
+     "We should bring a bag because we have many things."
+    ],
+    "r_bike": [
+     "Let's ride bikes because it's good for our health."
+    ],
+    "r_car": [
+     "Let's go by car because it's faster than walking."
+    ],
+    "r_bus": [
+     "Let's take the bus because it's cheap."
+    ],
+    "r_train": [
+     "Let's take the train because we can enjoy the view."
+    ],
+    "r_boat": [
+     "Let's take a boat because it sounds fun."
+    ],
+    "r_plane": [
+     "Let's take a plane because I've never tried it."
+    ],
+    "r_scooter": [
+     "My dad can give me a ride on his scooter because it's easy to park."
+    ],
+    "r_balloon": [
+     "Let's take a hot-air balloon because the view is amazing."
+    ],
+    "go": [
+     "Let's go to the flower market before it closes."
+    ],
+    "stop": [
+     "Let's stop here so that we can take pictures."
+    ],
+    "fast": [
+     "The road is clear, so we can go a little faster."
+    ],
+    "slow": [
+     "Let's slow down because there are children here."
+    ],
+    "turn": [
+     "This is the wrong way, so let's turn around."
+    ],
+    "back": [
+     "I forgot my bag, so we have to go back."
+    ],
+    "jump": [
+     "This is a magic car, so let's jump over the river!"
+    ],
+    "fly": [
+     "Let's fly because we want to see the whole town."
+    ]
+   },
+   "frame": {
+    "pack": "We should bring … because …",
+    "ride": "Let's go by … because …",
+    "drive": "Let's … because …"
+   }
+  },
+  "s2": {
+   "ben": {
+    "q1": [
+     "My flowers are dying! What do they need, and why?",
+     "我的花快死了！它們需要什麼？為什麼？"
+    ],
+    "water1": [
+     "That helped a lot! What else do they need, and why?",
+     "這樣好多了！它們還需要什麼？為什麼？"
+    ],
+    "sun1": [
+     "They look much better! What else do they need, and why?",
+     "它們看起來好多了！還需要什麼？為什麼？"
+    ],
+    "love": [
+     "You're right. We should take care of them. What else do they need?",
+     "你說得對，我們應該照顧它們。它們還需要什麼？"
+    ],
+    "q2": [
+     "They're alive again! Which color do you like best, and why?",
+     "它們又活過來了！你最喜歡哪個顏色？為什麼？"
+    ],
+    "q3": [
+     "How many flowers should we plant?",
+     "我們應該種幾朵花？"
+    ],
+    "q4": [
+     "Look! A flower sprite! What do you think it can do?",
+     "你看！是花精靈！你覺得它會做什麼？"
+    ],
+    "q5": [
+     "Amazing! What else do you think it can do?",
+     "太厲害了！你覺得它還會做什麼？"
+    ]
+   },
+   "me": {
+    "water": [
+     "They need water because the soil is too dry."
+    ],
+    "sun": [
+     "They need sunlight because it helps them grow."
+    ],
+    "love": [
+     "They need love because they are living things."
+    ],
+    "c_red": [
+     "I like red best because it looks exciting."
+    ],
+    "c_orange": [
+     "I like orange best because it looks warm."
+    ],
+    "c_yellow": [
+     "I like yellow best because it makes me happy."
+    ],
+    "c_blue": [
+     "I like blue best because it looks like the sky."
+    ],
+    "c_purple": [
+     "I like purple best because it looks special."
+    ],
+    "c_pink": [
+     "I like pink best because it looks cute."
+    ],
+    "c_white": [
+     "I like white best because it looks clean."
+    ],
+    "c_rainbow": [
+     "I like rainbow flowers best because they have every color."
+    ],
+    "c_red_orange": [
+     "I like red and orange because they look great together."
+    ],
+    "c_red_yellow": [
+     "I like red and yellow because they look great together."
+    ],
+    "c_red_blue": [
+     "I like red and blue because they look great together."
+    ],
+    "c_red_purple": [
+     "I like red and purple because they look great together."
+    ],
+    "c_red_pink": [
+     "I like red and pink because they look great together."
+    ],
+    "c_red_white": [
+     "I like red and white because they look great together."
+    ],
+    "c_orange_yellow": [
+     "I like orange and yellow because they look great together."
+    ],
+    "c_orange_blue": [
+     "I like orange and blue because they look great together."
+    ],
+    "c_orange_purple": [
+     "I like orange and purple because they look great together."
+    ],
+    "c_orange_pink": [
+     "I like orange and pink because they look great together."
+    ],
+    "c_orange_white": [
+     "I like orange and white because they look great together."
+    ],
+    "c_yellow_blue": [
+     "I like yellow and blue because they look great together."
+    ],
+    "c_yellow_purple": [
+     "I like yellow and purple because they look great together."
+    ],
+    "c_yellow_pink": [
+     "I like yellow and pink because they look great together."
+    ],
+    "c_yellow_white": [
+     "I like yellow and white because they look great together."
+    ],
+    "c_blue_purple": [
+     "I like blue and purple because they look great together."
+    ],
+    "c_blue_pink": [
+     "I like blue and pink because they look great together."
+    ],
+    "c_blue_white": [
+     "I like blue and white because they look great together."
+    ],
+    "c_purple_pink": [
+     "I like purple and pink because they look great together."
+    ],
+    "c_purple_white": [
+     "I like purple and white because they look great together."
+    ],
+    "c_pink_white": [
+     "I like pink and white because they look great together."
+    ],
+    "n_1": [
+     "I think we should plant one flower."
+    ],
+    "n_2": [
+     "I think we should plant two flowers."
+    ],
+    "n_3": [
+     "I think we should plant three flowers."
+    ],
+    "n_4": [
+     "I think we should plant four flowers."
+    ],
+    "n_5": [
+     "I think we should plant five flowers."
+    ],
+    "n_6": [
+     "I think we should plant six flowers."
+    ],
+    "n_7": [
+     "I think we should plant seven flowers."
+    ],
+    "n_8": [
+     "I think we should plant eight flowers."
+    ],
+    "n_9": [
+     "I think we should plant nine flowers."
+    ],
+    "n_10": [
+     "I think we should plant ten flowers."
+    ],
+    "a_jump": [
+     "I think it can jump higher than me."
+    ],
+    "a_dance": [
+     "I think it can dance better than me."
+    ],
+    "a_run": [
+     "I think it can run faster than a dog."
+    ],
+    "a_fly": [
+     "I think it can fly over the house."
+    ],
+    "a_swim": [
+     "I think it can swim across the pond."
+    ],
+    "a_sing": [
+     "I think it can sing beautiful songs."
+    ],
+    "a_sleep": [
+     "I think it can sleep all day long."
+    ],
+    "a_eat": [
+     "I think it can eat ten apples a day."
+    ],
+    "a_spin": [
+     "I think it can spin around very fast."
+    ],
+    "a_hide": [
+     "I think it can hide behind the leaves."
+    ]
+   },
+   "frame": {
+    "need": "They need … because …",
+    "color": "I like … best because …",
+    "many": "I think we should plant … flowers.",
+    "act": "I think it can …"
+   }
+  },
+  "s3": {
+   "ben": {
+    "q_time": [
+     "Which do you like best, morning, afternoon, evening, or night? Tell me why.",
+     "早上、下午、傍晚、晚上，你最喜歡哪一個？說說為什麼。"
+    ],
+    "q_color": [
+     "Let's decorate the temple. Which color of lanterns should we choose, and why?",
+     "我們來布置廟宇。燈籠該選哪個顏色？為什麼？"
+    ],
+    "q_many": [
+     "How many lanterns do you think we need?",
+     "你覺得我們需要幾個燈籠？"
+    ],
+    "q_weather": [
+     "You can control the weather now! What kind of weather would you choose, and why?",
+     "現在你可以控制天氣！你會選什麼天氣？為什麼？"
+    ],
+    "more_weather": [
+     "What kind of weather would you choose next, and why?",
+     "接下來你會選什麼天氣？為什麼？"
+    ]
+   },
+   "me": {
+    "morning": [
+     "I like the morning best because the air is fresh."
+    ],
+    "afternoon": [
+     "I like the afternoon best because I can meet my friends."
+    ],
+    "evening": [
+     "I like the evening best because the sky is beautiful."
+    ],
+    "night": [
+     "I like the night best because it's quiet and peaceful."
+    ],
+    "c_red": [
+     "We should choose red because it means good luck."
+    ],
+    "c_orange": [
+     "We should choose orange because it looks warm at night."
+    ],
+    "c_yellow": [
+     "We should choose yellow because it's bright like gold."
+    ],
+    "c_blue": [
+     "We should choose blue because it looks calm."
+    ],
+    "c_purple": [
+     "We should choose purple because it looks special."
+    ],
+    "c_pink": [
+     "We should choose pink because it looks sweet."
+    ],
+    "c_white": [
+     "We should choose white because it looks simple and clean."
+    ],
+    "c_rainbow": [
+     "We should choose rainbow lanterns because everyone will love them."
+    ],
+    "c_red_orange": [
+     "We should choose red and orange because they look great together."
+    ],
+    "c_red_yellow": [
+     "We should choose red and yellow because they look great together."
+    ],
+    "c_red_blue": [
+     "We should choose red and blue because they look great together."
+    ],
+    "c_red_purple": [
+     "We should choose red and purple because they look great together."
+    ],
+    "c_red_pink": [
+     "We should choose red and pink because they look great together."
+    ],
+    "c_red_white": [
+     "We should choose red and white because they look great together."
+    ],
+    "c_orange_yellow": [
+     "We should choose orange and yellow because they look great together."
+    ],
+    "c_orange_blue": [
+     "We should choose orange and blue because they look great together."
+    ],
+    "c_orange_purple": [
+     "We should choose orange and purple because they look great together."
+    ],
+    "c_orange_pink": [
+     "We should choose orange and pink because they look great together."
+    ],
+    "c_orange_white": [
+     "We should choose orange and white because they look great together."
+    ],
+    "c_yellow_blue": [
+     "We should choose yellow and blue because they look great together."
+    ],
+    "c_yellow_purple": [
+     "We should choose yellow and purple because they look great together."
+    ],
+    "c_yellow_pink": [
+     "We should choose yellow and pink because they look great together."
+    ],
+    "c_yellow_white": [
+     "We should choose yellow and white because they look great together."
+    ],
+    "c_blue_purple": [
+     "We should choose blue and purple because they look great together."
+    ],
+    "c_blue_pink": [
+     "We should choose blue and pink because they look great together."
+    ],
+    "c_blue_white": [
+     "We should choose blue and white because they look great together."
+    ],
+    "c_purple_pink": [
+     "We should choose purple and pink because they look great together."
+    ],
+    "c_purple_white": [
+     "We should choose purple and white because they look great together."
+    ],
+    "c_pink_white": [
+     "We should choose pink and white because they look great together."
+    ],
+    "n_1": [
+     "I think we need one lantern."
+    ],
+    "n_2": [
+     "I think we need two lanterns."
+    ],
+    "n_3": [
+     "I think we need three lanterns."
+    ],
+    "n_4": [
+     "I think we need four lanterns."
+    ],
+    "n_5": [
+     "I think we need five lanterns."
+    ],
+    "n_6": [
+     "I think we need six lanterns."
+    ],
+    "n_7": [
+     "I think we need seven lanterns."
+    ],
+    "n_8": [
+     "I think we need eight lanterns."
+    ],
+    "n_9": [
+     "I think we need nine lanterns."
+    ],
+    "n_10": [
+     "I think we need ten lanterns."
+    ],
+    "sunny": [
+     "I'd choose sunny weather because we can go out."
+    ],
+    "rainy": [
+     "I'd choose rainy weather because the plants need water."
+    ],
+    "cloudy": [
+     "I'd choose cloudy weather because it feels comfortable."
+    ],
+    "windy": [
+     "I'd choose windy weather because I can fly a kite."
+    ],
+    "snowy": [
+     "I'd choose snowy weather because it's like a fairy tale."
+    ],
+    "hot": [
+     "I'd choose hot weather because I love swimming."
+    ],
+    "cold": [
+     "I'd choose cold weather because I love wearing sweaters."
+    ],
+    "rainbow": [
+     "I'd choose a rainbow because it makes people smile."
+    ]
+   },
+   "frame": {
+    "time": "I like the … best because …",
+    "color": "We should choose … because …",
+    "many": "I think we need … lanterns.",
+    "weather": "I'd choose … weather because …"
+   }
+  },
+  "s4": {
+   "ben": {
+    "q_size": [
+     "What size of cactus would you like, and why?",
+     "你想要多大的仙人掌？為什麼？"
+    ],
+    "q_color": [
+     "It needs a new pot. Which color would you choose, and why?",
+     "它需要一個新花盆。你會選哪個顏色？為什麼？"
+    ],
+    "q_wear": [
+     "Let's dress it up! What should it wear, and why?",
+     "我們來幫它打扮！它應該穿戴什麼？為什麼？"
+    ],
+    "q_feel": [
+     "Look at its face! How do you think it feels, and why?",
+     "看看它的臉！你覺得它心情怎麼樣？為什麼？"
+    ],
+    "more_feel": [
+     "How do you think it feels now, and why?",
+     "你覺得它現在心情怎麼樣？為什麼？"
+    ]
+   },
+   "me": {
+    "big": [
+     "I'd like a big one because my room looks empty."
+    ],
+    "small": [
+     "I'd like a small one because my desk is full."
+    ],
+    "tall": [
+     "I'd like a tall one because it looks cool."
+    ],
+    "short": [
+     "I'd like a short one because it's easy to carry."
+    ],
+    "c_red": [
+     "I'd choose a red pot because red means good luck."
+    ],
+    "c_orange": [
+     "I'd choose an orange pot because it looks cheerful."
+    ],
+    "c_yellow": [
+     "I'd choose a yellow pot because it looks bright."
+    ],
+    "c_blue": [
+     "I'd choose a blue pot because it's my favorite color."
+    ],
+    "c_purple": [
+     "I'd choose a purple pot because it looks special."
+    ],
+    "c_pink": [
+     "I'd choose a pink pot because it matches the flowers."
+    ],
+    "c_white": [
+     "I'd choose a white pot because it goes with everything."
+    ],
+    "c_rainbow": [
+     "I'd choose a rainbow pot because it's fun."
+    ],
+    "hat": [
+     "It should wear a hat because the sun is strong."
+    ],
+    "crown": [
+     "It should wear a crown because it's the king of plants."
+    ],
+    "bow": [
+     "It should wear a bow because it's going to a party."
+    ],
+    "glasses": [
+     "It should wear glasses because it reads a lot."
+    ],
+    "scarf": [
+     "It should wear a scarf because it feels cold."
+    ],
+    "headphones": [
+     "It should wear headphones because it loves music."
+    ],
+    "happy": [
+     "I think it's happy because it has new clothes."
+    ],
+    "sad": [
+     "I think it's sad because its friend left."
+    ],
+    "angry": [
+     "I think it's angry because nobody watered it."
+    ],
+    "sleepy": [
+     "I think it's sleepy because it stayed up late."
+    ],
+    "surprised": [
+     "I think it's surprised because it saw a ghost."
+    ],
+    "silly": [
+     "I think it's silly because it likes to make jokes."
+    ],
+    "scared": [
+     "I think it's scared because it heard a loud noise."
+    ],
+    "shy": [
+     "I think it's shy because it just met us."
+    ]
+   },
+   "frame": {
+    "size": "I'd like a … one because …",
+    "color": "I'd choose a／an … pot because …",
+    "wear": "It should wear … because …",
+    "feel": "I think it's … because …"
+   }
+  },
+  "s5": {
+   "ben": {
+    "q_find": [
+     "My animal friends are playing hide and seek. Who do you think is hiding, and where?",
+     "我的動物朋友在玩躲貓貓。你覺得是誰躲著？在哪裡？"
+    ],
+    "more_find": [
+     "You're good at this! Who else is hiding, and where?",
+     "你好厲害！還有誰躲著？在哪裡？"
+    ],
+    "q_act": [
+     "They're getting bored. What should they do for fun?",
+     "牠們有點無聊了。牠們可以玩什麼？"
+    ],
+    "more_act": [
+     "That was fun! What should they do next?",
+     "真好玩！接下來牠們要做什麼？"
+    ]
+   },
+   "me": {
+    "cat": [
+     "I think there's a cat sleeping under the bench."
+    ],
+    "dog": [
+     "I think there's a dog hiding behind the tree."
+    ],
+    "bird": [
+     "I think there's a bird singing in the tree."
+    ],
+    "rabbit": [
+     "I think there's a rabbit eating grass over there."
+    ],
+    "frog": [
+     "I think there's a frog sitting by the pond."
+    ],
+    "duck": [
+     "I think there's a duck swimming in the water."
+    ],
+    "squirrel": [
+     "I think there's a squirrel climbing the tree."
+    ],
+    "butterfly": [
+     "I think there's a butterfly resting on a flower."
+    ],
+    "a_jump": [
+     "Why don't they jump over the rocks?"
+    ],
+    "a_dance": [
+     "Why don't they dance to some music?"
+    ],
+    "a_run": [
+     "Why don't they run around the park?"
+    ],
+    "a_fly": [
+     "Why don't they try to fly like a bird?"
+    ],
+    "a_swim": [
+     "Why don't they swim in the pond?"
+    ],
+    "a_sing": [
+     "Why don't they sing a song for us?"
+    ],
+    "a_sleep": [
+     "Why don't they pretend to sleep?"
+    ],
+    "a_eat": [
+     "Why don't they eat some snacks?"
+    ],
+    "a_spin": [
+     "Why don't they spin around together?"
+    ],
+    "a_hide": [
+     "Why don't they hide behind the trees again?"
+    ]
+   },
+   "frame": {
+    "find": "I think there's a … …ing …",
+    "act": "Why don't they …?"
+   }
+  },
+  "s6": {
+   "ben": {
+    "q_food": [
+     "I'm making special noodles today. What should I add, and why?",
+     "我今天要煮特別的麵。我應該加什麼？為什麼？"
+    ],
+    "more_food": [
+     "Interesting! What else should I add, and why?",
+     "有意思！還應該加什麼？為什麼？"
+    ],
+    "q_hot": [
+     "How many chilies should I add?",
+     "我應該加幾根辣椒？"
+    ],
+    "q_taste": [
+     "How does it taste? Tell me the truth!",
+     "味道怎麼樣？跟我說實話！"
+    ],
+    "more_taste": [
+     "Really? Try it again. How does it taste now?",
+     "真的嗎？再吃一口。現在味道怎麼樣？"
+    ]
+   },
+   "me": {
+    "egg": [
+     "You should add an egg because it's healthy."
+    ],
+    "beef": [
+     "You should add beef because it makes the soup tasty."
+    ],
+    "fish": [
+     "You should add fish because it's fresh."
+    ],
+    "corn": [
+     "You should add corn because it's sweet."
+    ],
+    "tomato": [
+     "You should add tomatoes because they're good for us."
+    ],
+    "mushroom": [
+     "You should add mushrooms because they smell great."
+    ],
+    "cheese": [
+     "You should add cheese because I love it on everything."
+    ],
+    "candy": [
+     "You should add candy because I want to try something new."
+    ],
+    "n_0": [
+     "No chilies, please. I can't eat spicy food."
+    ],
+    "n_1": [
+     "Please add one chili."
+    ],
+    "n_2": [
+     "Please add two chilies."
+    ],
+    "n_3": [
+     "Please add three chilies."
+    ],
+    "n_4": [
+     "Please add four chilies."
+    ],
+    "n_5": [
+     "Please add five chilies."
+    ],
+    "n_6": [
+     "Please add six chilies."
+    ],
+    "n_7": [
+     "Please add seven chilies."
+    ],
+    "n_8": [
+     "Please add eight chilies."
+    ],
+    "n_9": [
+     "Please add nine chilies."
+    ],
+    "n_10": [
+     "Please add ten chilies."
+    ],
+    "t_yummy": [
+     "It's so delicious that I want another bowl."
+    ],
+    "t_hot": [
+     "It's so spicy that I need some water."
+    ],
+    "t_sour": [
+     "It's so sour that I can't open my eyes."
+    ],
+    "t_sweet": [
+     "It's so sweet that it tastes like cake."
+    ],
+    "t_cold": [
+     "It's cold now, so the flavor is gone."
+    ],
+    "t_salty": [
+     "It's so salty that I need some tea."
+    ],
+    "t_yucky": [
+     "It tastes strange. What did you put in it?"
+    ]
+   },
+   "frame": {
+    "food": "You should add … because …",
+    "hot": "Please add … chilies.",
+    "taste": "It's so … that …"
+   }
+  }
+ },
+ "hs": {
+  "s1": {
+   "ben": {
+    "q_pack": [
+     "We're spending the whole day outdoors. What would you pack, and why?",
+     "我們要在戶外待一整天。你會帶什麼？為什麼？"
+    ],
+    "more_pack": [
+     "That makes sense. What else would you pack, and why?",
+     "有道理。你還會帶什麼？為什麼？"
+    ],
+    "q_ride": [
+     "What's the best way to explore a small town like this, and why?",
+     "要逛這樣的小鎮，哪種方式最好？為什麼？"
+    ],
+    "q_drive": [
+     "You're our guide today. Tell the driver what to do, and explain why.",
+     "今天你是導遊。告訴司機要做什麼，並說明原因。"
+    ],
+    "more_drive": [
+     "Good call. What should the driver do next, and why?",
+     "這個主意不錯。接下來司機該做什麼？為什麼？"
+    ]
+   },
+   "me": {
+    "map": [
+     "I'd pack a paper map in case we lose the signal."
+    ],
+    "water": [
+     "I'd pack plenty of water because it's easy to get thirsty outdoors."
+    ],
+    "hat": [
+     "I'd bring a hat to protect my skin from the sun."
+    ],
+    "camera": [
+     "I'd take a camera so that we can record our memories."
+    ],
+    "umbrella": [
+     "I'd pack an umbrella in case the weather changes suddenly."
+    ],
+    "sandwich": [
+     "I'd make sandwiches so that we can have a picnic."
+    ],
+    "shoes": [
+     "I'd pack an extra pair of shoes in case mine get wet."
+    ],
+    "bag": [
+     "I'd carry a light bag so that my shoulders won't hurt."
+    ],
+    "r_bike": [
+     "A bike would be the best choice because it doesn't cause pollution."
+    ],
+    "r_car": [
+     "A car would be the best choice because we can rest whenever we want."
+    ],
+    "r_bus": [
+     "The bus would be the best choice because it reduces traffic."
+    ],
+    "r_train": [
+     "A train would be the best choice because we can relax and enjoy the view."
+    ],
+    "r_boat": [
+     "A boat would be the best choice because we could enjoy the scenery from the water."
+    ],
+    "r_plane": [
+     "I'd choose a plane because I want to see the fields from above."
+    ],
+    "r_scooter": [
+     "An electric scooter would be convenient if an adult could give me a ride."
+    ],
+    "r_balloon": [
+     "A hot-air balloon would be the best choice because the view would be unforgettable."
+    ],
+    "go": [
+     "We'd better go now, or we'll miss the flower show."
+    ],
+    "stop": [
+     "Could you stop here so that we can support the local shops?"
+    ],
+    "fast": [
+     "Could you go a bit faster, since the market closes soon?"
+    ],
+    "slow": [
+     "Could you slow down, since there are people walking along the road?"
+    ],
+    "turn": [
+     "I think this is the wrong road, so we should turn around."
+    ],
+    "back": [
+     "Could we go back, since I'd like another look at that garden?"
+    ],
+    "jump": [
+     "Could you jump over the traffic so that we won't be late?"
+    ],
+    "fly": [
+     "Could you fly over the town so that we can see the fields from above?"
+    ]
+   },
+   "frame": {
+    "pack": "I'd pack … so that ／ in case …",
+    "ride": "… would be the best choice because …",
+    "drive": "Could you …, since …?"
+   }
+  },
+  "s2": {
+   "ben": {
+    "q1": [
+     "These flowers are in bad shape. What would you do to save them?",
+     "這些花的狀況很糟。你會怎麼救它們？"
+    ],
+    "water1": [
+     "They're already looking better. What else would you do for them?",
+     "它們已經好多了。你還會為它們做什麼？"
+    ],
+    "sun1": [
+     "The light really helps. What else would you do for them?",
+     "光線真的有幫助。你還會為它們做什麼？"
+    ],
+    "love": [
+     "I agree. Patience matters. What else would you do for them?",
+     "我同意，耐心很重要。你還會為它們做什麼？"
+    ],
+    "q2": [
+     "What color would attract the most visitors, and why?",
+     "什麼顏色最能吸引遊客？為什麼？"
+    ],
+    "q3": [
+     "How many flowers do you suggest planting first?",
+     "你建議先種幾朵花？"
+    ],
+    "q4": [
+     "A flower sprite has appeared! What do you suppose it can do?",
+     "花精靈出現了！你猜它會做什麼？"
+    ],
+    "q5": [
+     "Fascinating! What else do you suppose it can do?",
+     "太有趣了！你猜它還會做什麼？"
+    ]
+   },
+   "me": {
+    "water": [
+     "I would water them early in the morning, before it gets hot."
+    ],
+    "sun": [
+     "I would move them into the sunlight so that they can grow."
+    ],
+    "love": [
+     "I would give them more care, since every plant is different."
+    ],
+    "c_red": [
+     "I think red would attract people because it stands out."
+    ],
+    "c_orange": [
+     "I think orange would attract people because it feels warm and welcoming."
+    ],
+    "c_yellow": [
+     "I think yellow would attract people because it looks bright and cheerful."
+    ],
+    "c_blue": [
+     "I think blue would attract people because blue flowers are rare."
+    ],
+    "c_purple": [
+     "I think purple would attract people because it looks elegant."
+    ],
+    "c_pink": [
+     "I think pink would attract people because it looks lovely in photos."
+    ],
+    "c_white": [
+     "I think white would attract people because it gives a sense of peace."
+    ],
+    "c_rainbow": [
+     "I think rainbow flowers would attract people because they're unique."
+    ],
+    "c_red_orange": [
+     "I think red and orange would attract people because they look great together."
+    ],
+    "c_red_yellow": [
+     "I think red and yellow would attract people because they look great together."
+    ],
+    "c_red_blue": [
+     "I think red and blue would attract people because they look great together."
+    ],
+    "c_red_purple": [
+     "I think red and purple would attract people because they look great together."
+    ],
+    "c_red_pink": [
+     "I think red and pink would attract people because they look great together."
+    ],
+    "c_red_white": [
+     "I think red and white would attract people because they look great together."
+    ],
+    "c_orange_yellow": [
+     "I think orange and yellow would attract people because they look great together."
+    ],
+    "c_orange_blue": [
+     "I think orange and blue would attract people because they look great together."
+    ],
+    "c_orange_purple": [
+     "I think orange and purple would attract people because they look great together."
+    ],
+    "c_orange_pink": [
+     "I think orange and pink would attract people because they look great together."
+    ],
+    "c_orange_white": [
+     "I think orange and white would attract people because they look great together."
+    ],
+    "c_yellow_blue": [
+     "I think yellow and blue would attract people because they look great together."
+    ],
+    "c_yellow_purple": [
+     "I think yellow and purple would attract people because they look great together."
+    ],
+    "c_yellow_pink": [
+     "I think yellow and pink would attract people because they look great together."
+    ],
+    "c_yellow_white": [
+     "I think yellow and white would attract people because they look great together."
+    ],
+    "c_blue_purple": [
+     "I think blue and purple would attract people because they look great together."
+    ],
+    "c_blue_pink": [
+     "I think blue and pink would attract people because they look great together."
+    ],
+    "c_blue_white": [
+     "I think blue and white would attract people because they look great together."
+    ],
+    "c_purple_pink": [
+     "I think purple and pink would attract people because they look great together."
+    ],
+    "c_purple_white": [
+     "I think purple and white would attract people because they look great together."
+    ],
+    "c_pink_white": [
+     "I think pink and white would attract people because they look great together."
+    ],
+    "n_1": [
+     "I suggest planting one flower first."
+    ],
+    "n_2": [
+     "I suggest planting two flowers first."
+    ],
+    "n_3": [
+     "I suggest planting three flowers first."
+    ],
+    "n_4": [
+     "I suggest planting four flowers first."
+    ],
+    "n_5": [
+     "I suggest planting five flowers first."
+    ],
+    "n_6": [
+     "I suggest planting six flowers first."
+    ],
+    "n_7": [
+     "I suggest planting seven flowers first."
+    ],
+    "n_8": [
+     "I suggest planting eight flowers first."
+    ],
+    "n_9": [
+     "I suggest planting nine flowers first."
+    ],
+    "n_10": [
+     "I suggest planting ten flowers first."
+    ],
+    "a_jump": [
+     "It might jump from one flower to another."
+    ],
+    "a_dance": [
+     "It might dance whenever it hears music."
+    ],
+    "a_run": [
+     "It might run away if we get too close."
+    ],
+    "a_fly": [
+     "It can probably fly, although its wings are tiny."
+    ],
+    "a_swim": [
+     "It might swim in the pond when it gets hot."
+    ],
+    "a_sing": [
+     "It might sing to help the flowers grow."
+    ],
+    "a_sleep": [
+     "It might sleep inside a flower when it gets dark."
+    ],
+    "a_eat": [
+     "It might eat nothing but honey."
+    ],
+    "a_spin": [
+     "It might spin around whenever it gets excited."
+    ],
+    "a_hide": [
+     "It might hide when strangers come by."
+    ]
+   },
+   "frame": {
+    "need": "I would … so that ／ before …",
+    "color": "I think … would attract people because …",
+    "many": "I suggest planting … flowers first.",
+    "act": "It might … when ／ if …"
+   }
+  },
+  "s3": {
+   "ben": {
+    "q_time": [
+     "At what time of day do you work best, and why?",
+     "一天當中，你什麼時候做事最有效率？為什麼？"
+    ],
+    "q_color": [
+     "We're decorating for a festival. What color would you suggest, and what does it represent?",
+     "我們正在為節慶布置場地。你建議用什麼顏色？它代表什麼？"
+    ],
+    "q_many": [
+     "Each lantern takes time to make. How many would be enough?",
+     "每個燈籠都要花時間做。幾個才夠？"
+    ],
+    "q_weather": [
+     "If you could control the weather for a day, what would you choose, and why?",
+     "如果你能控制一天的天氣，你會選什麼？為什麼？"
+    ],
+    "more_weather": [
+     "Interesting! What would you choose next, and why?",
+     "有意思！接下來你會選什麼？為什麼？"
+    ]
+   },
+   "me": {
+    "morning": [
+     "I work best in the morning because my mind is fresh."
+    ],
+    "afternoon": [
+     "I work best in the afternoon because I'm fully awake."
+    ],
+    "evening": [
+     "I work best in the evening because I feel relaxed after dinner."
+    ],
+    "night": [
+     "I work best at night because there are fewer distractions."
+    ],
+    "c_red": [
+     "I'd suggest red because it represents good luck in our culture."
+    ],
+    "c_orange": [
+     "I'd suggest orange because it represents energy and warmth."
+    ],
+    "c_yellow": [
+     "I'd suggest yellow because it represents hope."
+    ],
+    "c_blue": [
+     "I'd suggest blue because it represents peace."
+    ],
+    "c_purple": [
+     "I'd suggest purple because it represents wisdom."
+    ],
+    "c_pink": [
+     "I'd suggest pink because it represents kindness."
+    ],
+    "c_white": [
+     "I'd suggest white because it represents a fresh start."
+    ],
+    "c_rainbow": [
+     "I'd suggest rainbow colors because they represent diversity."
+    ],
+    "c_red_orange": [
+     "I'd suggest red and orange because together they represent harmony."
+    ],
+    "c_red_yellow": [
+     "I'd suggest red and yellow because together they represent harmony."
+    ],
+    "c_red_blue": [
+     "I'd suggest red and blue because together they represent harmony."
+    ],
+    "c_red_purple": [
+     "I'd suggest red and purple because together they represent harmony."
+    ],
+    "c_red_pink": [
+     "I'd suggest red and pink because together they represent harmony."
+    ],
+    "c_red_white": [
+     "I'd suggest red and white because together they represent harmony."
+    ],
+    "c_orange_yellow": [
+     "I'd suggest orange and yellow because together they represent harmony."
+    ],
+    "c_orange_blue": [
+     "I'd suggest orange and blue because together they represent harmony."
+    ],
+    "c_orange_purple": [
+     "I'd suggest orange and purple because together they represent harmony."
+    ],
+    "c_orange_pink": [
+     "I'd suggest orange and pink because together they represent harmony."
+    ],
+    "c_orange_white": [
+     "I'd suggest orange and white because together they represent harmony."
+    ],
+    "c_yellow_blue": [
+     "I'd suggest yellow and blue because together they represent harmony."
+    ],
+    "c_yellow_purple": [
+     "I'd suggest yellow and purple because together they represent harmony."
+    ],
+    "c_yellow_pink": [
+     "I'd suggest yellow and pink because together they represent harmony."
+    ],
+    "c_yellow_white": [
+     "I'd suggest yellow and white because together they represent harmony."
+    ],
+    "c_blue_purple": [
+     "I'd suggest blue and purple because together they represent harmony."
+    ],
+    "c_blue_pink": [
+     "I'd suggest blue and pink because together they represent harmony."
+    ],
+    "c_blue_white": [
+     "I'd suggest blue and white because together they represent harmony."
+    ],
+    "c_purple_pink": [
+     "I'd suggest purple and pink because together they represent harmony."
+    ],
+    "c_purple_white": [
+     "I'd suggest purple and white because together they represent harmony."
+    ],
+    "c_pink_white": [
+     "I'd suggest pink and white because together they represent harmony."
+    ],
+    "n_1": [
+     "I think one lantern would be enough."
+    ],
+    "n_2": [
+     "I think two lanterns would be enough."
+    ],
+    "n_3": [
+     "I think three lanterns would be enough."
+    ],
+    "n_4": [
+     "I think four lanterns would be enough."
+    ],
+    "n_5": [
+     "I think five lanterns would be enough."
+    ],
+    "n_6": [
+     "I think six lanterns would be enough."
+    ],
+    "n_7": [
+     "I think seven lanterns would be enough."
+    ],
+    "n_8": [
+     "I think eight lanterns would be enough."
+    ],
+    "n_9": [
+     "I think nine lanterns would be enough."
+    ],
+    "n_10": [
+     "I think ten lanterns would be enough."
+    ],
+    "sunny": [
+     "I'd make it sunny so that farmers could dry their crops."
+    ],
+    "rainy": [
+     "I'd make it rain because the farms are too dry."
+    ],
+    "cloudy": [
+     "I'd make it cloudy so that people could work outside comfortably."
+    ],
+    "windy": [
+     "I'd make it windy so that we could produce clean energy."
+    ],
+    "snowy": [
+     "I'd make it snow because many people here have never seen it."
+    ],
+    "hot": [
+     "I'd make it hot so that everyone could enjoy the beach."
+    ],
+    "cold": [
+     "I'd make it cold because we all need a break from the heat."
+    ],
+    "rainbow": [
+     "I'd create a rainbow because it gives people hope."
+    ]
+   },
+   "frame": {
+    "time": "I work best … because …",
+    "color": "I'd suggest … because it represents …",
+    "many": "I think … lanterns would be enough.",
+    "weather": "I'd make it … so that ／ because …"
+   }
+  },
+  "s4": {
+   "ben": {
+    "q_size": [
+     "Let's design a cactus that would sell well. What size would you choose, and why?",
+     "我們來設計一盆會熱賣的仙人掌。你會選什麼尺寸？為什麼？"
+    ],
+    "q_color": [
+     "What color of pot would suit it, and why?",
+     "什麼顏色的花盆適合它？為什麼？"
+    ],
+    "q_wear": [
+     "Now let's give it some personality! What should it wear, and how would that change it?",
+     "現在給它一點個性！它該穿戴什麼？會有什麼不同？"
+    ],
+    "q_feel": [
+     "Judging from its face, how do you think it feels, and why?",
+     "從它的表情看，你覺得它心情如何？為什麼？"
+    ],
+    "more_feel": [
+     "How does it seem to feel now? What might have happened?",
+     "它現在看起來心情如何？可能發生了什麼事？"
+    ]
+   },
+   "me": {
+    "big": [
+     "I'd choose a big one because it would catch people's attention."
+    ],
+    "small": [
+     "I'd choose a small one because it would fit in any apartment."
+    ],
+    "tall": [
+     "I'd choose a tall one because it would look impressive by a window."
+    ],
+    "short": [
+     "I'd choose a short one because it would be easier to deliver."
+    ],
+    "c_red": [
+     "A red pot would create a strong contrast with the green."
+    ],
+    "c_orange": [
+     "An orange pot would add warmth to any room."
+    ],
+    "c_yellow": [
+     "A yellow pot would brighten up a dark corner."
+    ],
+    "c_blue": [
+     "A blue pot would give people a sense of calm."
+    ],
+    "c_purple": [
+     "A purple pot would make it look more elegant."
+    ],
+    "c_pink": [
+     "A pink pot would appeal to younger customers."
+    ],
+    "c_white": [
+     "A white pot would match any style of furniture."
+    ],
+    "c_rainbow": [
+     "A rainbow pot would make it one of a kind."
+    ],
+    "hat": [
+     "A hat would make it look like a gentleman."
+    ],
+    "crown": [
+     "A crown would make it look proud and powerful."
+    ],
+    "bow": [
+     "A bow would make it look sweet and friendly."
+    ],
+    "glasses": [
+     "Glasses would make it look like a professor."
+    ],
+    "scarf": [
+     "A scarf would make it look like an artist."
+    ],
+    "headphones": [
+     "Headphones would make it look like a cool teenager."
+    ],
+    "happy": [
+     "It seems happy because someone finally noticed it."
+    ],
+    "sad": [
+     "It seems sad because it has been alone for too long."
+    ],
+    "angry": [
+     "It seems angry because people keep touching it."
+    ],
+    "sleepy": [
+     "It seems sleepy because it was studying all night."
+    ],
+    "surprised": [
+     "It seems surprised because it didn't expect any visitors."
+    ],
+    "silly": [
+     "It seems silly because it wants to make us laugh."
+    ],
+    "scared": [
+     "It seems scared because it doesn't know what will happen."
+    ],
+    "shy": [
+     "It seems shy because it isn't used to strangers."
+    ]
+   },
+   "frame": {
+    "size": "I'd choose a … one because it would …",
+    "color": "A／An … pot would …",
+    "wear": "… would make it look …",
+    "feel": "It seems … because …"
+   }
+  },
+  "s5": {
+   "ben": {
+    "q_find": [
+     "Some animals are hiding in the park. Which one might we find, and where?",
+     "有些動物躲在公園裡。我們可能會找到哪一種？在哪裡？"
+    ],
+    "more_find": [
+     "Well spotted! What other animal might be around here?",
+     "眼力真好！附近還可能有什麼動物？"
+    ],
+    "q_act": [
+     "The animals have some free time. What activity would you recommend, and why?",
+     "這些動物現在有空。你會推薦什麼活動？為什麼？"
+    ],
+    "more_act": [
+     "Good idea! What would you recommend next, and why?",
+     "好主意！接下來你會推薦什麼？為什麼？"
+    ]
+   },
+   "me": {
+    "cat": [
+     "There might be a cat resting in the shade."
+    ],
+    "dog": [
+     "There might be a dog waiting behind that bench."
+    ],
+    "bird": [
+     "There might be a bird building a nest up in that tree."
+    ],
+    "rabbit": [
+     "There might be a rabbit hiding in the tall grass."
+    ],
+    "frog": [
+     "There might be a frog sitting quietly beside the pond."
+    ],
+    "duck": [
+     "There might be a duck looking for food near the water."
+    ],
+    "squirrel": [
+     "There might be a squirrel storing nuts in that tree."
+    ],
+    "butterfly": [
+     "There might be a butterfly resting among the flowers."
+    ],
+    "a_jump": [
+     "I'd recommend jumping because it builds strong legs."
+    ],
+    "a_dance": [
+     "I'd recommend dancing because it puts everyone in a good mood."
+    ],
+    "a_run": [
+     "I'd recommend running because it's good for the heart."
+    ],
+    "a_fly": [
+     "I'd recommend flying because it would be a new challenge."
+    ],
+    "a_swim": [
+     "I'd recommend swimming because it exercises the whole body."
+    ],
+    "a_sing": [
+     "I'd recommend singing because it helps them relax."
+    ],
+    "a_sleep": [
+     "I'd recommend sleeping because rest is just as important."
+    ],
+    "a_eat": [
+     "I'd recommend eating first because they need energy."
+    ],
+    "a_spin": [
+     "I'd recommend spinning because it improves their balance."
+    ],
+    "a_hide": [
+     "I'd recommend hiding because it teaches them to be patient."
+    ]
+   },
+   "frame": {
+    "find": "There might be a … …ing …",
+    "act": "I'd recommend …ing because …"
+   }
+  },
+  "s6": {
+   "ben": {
+    "q_food": [
+     "I want to create a new noodle dish for tourists. What would you add, and why?",
+     "我想為遊客設計一道新的麵食。你會加什麼？為什麼？"
+    ],
+    "more_food": [
+     "That's creative! What else would you add, and why?",
+     "真有創意！你還會加什麼？為什麼？"
+    ],
+    "q_hot": [
+     "Tourists have different tastes. How many chilies would you suggest?",
+     "遊客的口味都不同。你建議加幾根辣椒？"
+    ],
+    "q_taste": [
+     "Be honest. How would you describe the taste?",
+     "請老實說，你會怎麼形容這個味道？"
+    ],
+    "more_taste": [
+     "Thanks for your honesty. How would you describe it now?",
+     "謝謝你這麼誠實。現在你會怎麼形容？"
+    ]
+   },
+   "me": {
+    "egg": [
+     "I'd add an egg because it's a cheap source of protein."
+    ],
+    "beef": [
+     "I'd add beef because beef noodles are famous in Taiwan."
+    ],
+    "fish": [
+     "I'd add fish because it's light and healthy."
+    ],
+    "corn": [
+     "I'd add corn because it makes the soup naturally sweet."
+    ],
+    "tomato": [
+     "I'd add tomatoes because they make the soup more refreshing."
+    ],
+    "mushroom": [
+     "I'd add mushrooms because they give the soup a rich flavor."
+    ],
+    "cheese": [
+     "I'd add cheese to combine Eastern and Western flavors."
+    ],
+    "candy": [
+     "I'd add candy because strange food gets attention online."
+    ],
+    "n_0": [
+     "I'd suggest no chilies because some people can't eat spicy food."
+    ],
+    "n_1": [
+     "I think one chili would be about right."
+    ],
+    "n_2": [
+     "I think two chilies would be about right."
+    ],
+    "n_3": [
+     "I think three chilies would be about right."
+    ],
+    "n_4": [
+     "I think four chilies would be about right."
+    ],
+    "n_5": [
+     "I think five chilies would be about right."
+    ],
+    "n_6": [
+     "I think six chilies would be about right."
+    ],
+    "n_7": [
+     "I think seven chilies would be about right."
+    ],
+    "n_8": [
+     "I think eight chilies would be about right."
+    ],
+    "n_9": [
+     "I think nine chilies would be about right."
+    ],
+    "n_10": [
+     "I think ten chilies would be about right."
+    ],
+    "t_yummy": [
+     "It's absolutely delicious, so I'd recommend it to my friends."
+    ],
+    "t_hot": [
+     "It's so spicy that I can hardly taste anything else."
+    ],
+    "t_sour": [
+     "It's rather sour, but it makes me want to eat more."
+    ],
+    "t_sweet": [
+     "It's surprisingly sweet for a bowl of noodles."
+    ],
+    "t_cold": [
+     "It has gone cold, so the flavor isn't very strong."
+    ],
+    "t_salty": [
+     "It's a bit too salty, so you could use less soy sauce."
+    ],
+    "t_yucky": [
+     "To be honest, it tastes strange. Maybe we could change the recipe."
+    ]
+   },
+   "frame": {
+    "food": "I'd add … because …",
+    "hot": "I'd suggest … chilies because …",
+    "taste": "It's …, so ／ but …"
+   }
+  }
+ },
+ "ad": {
+  "s1": {
+   "ben": {
+    "q_pack": [
+     "Good morning! What do you need before you head out?",
+     "早安！出發前，您需要什麼？"
+    ],
+    "more_pack": [
+     "No problem. Is there anything else you need?",
+     "沒問題。還需要什麼嗎？"
+    ],
+    "q_ride": [
+     "How would you like to get around today?",
+     "您今天想怎麼到處逛？"
+    ],
+    "q_drive": [
+     "We're on our way. What would you like the driver to do?",
+     "我們上路了。您想請司機做什麼？"
+    ],
+    "more_drive": [
+     "Sure. What would you like next?",
+     "好的。接下來呢？"
+    ]
+   },
+   "me": {
+    "map": [
+     "Could I have a map of the area, please?"
+    ],
+    "water": [
+     "Where can I buy a bottle of water?"
+    ],
+    "hat": [
+     "I forgot my hat. Is there a shop nearby?"
+    ],
+    "camera": [
+     "Where can I buy a battery for my camera?"
+    ],
+    "umbrella": [
+     "Could I borrow an umbrella in case it rains?"
+    ],
+    "sandwich": [
+     "I'd like to pick up a sandwich for lunch."
+    ],
+    "shoes": [
+     "I need more comfortable shoes for walking."
+    ],
+    "bag": [
+     "Is there somewhere I can leave my bag?"
+    ],
+    "r_bike": [
+     "I'd like to rent a bike for half a day."
+    ],
+    "r_car": [
+     "We'd like to go by car. Where can we park?"
+    ],
+    "r_bus": [
+     "Which bus goes to the Highway Garden?"
+    ],
+    "r_train": [
+     "I'd like to take the train this afternoon."
+    ],
+    "r_boat": [
+     "Is there a boat tour around here?"
+    ],
+    "r_plane": [
+     "I'd love to take a plane, just for fun!"
+    ],
+    "r_scooter": [
+     "I'd like to rent a scooter for the day."
+    ],
+    "r_balloon": [
+     "Can we book a hot-air balloon ride?"
+    ],
+    "go": [
+     "We're all set. Let's go."
+    ],
+    "stop": [
+     "Could you stop here for a minute, please?"
+    ],
+    "fast": [
+     "We're late. Could you go a little faster?"
+    ],
+    "slow": [
+     "Could you slow down, please? I feel a bit sick."
+    ],
+    "turn": [
+     "I think we missed it. Could you turn around?"
+    ],
+    "back": [
+     "Sorry, I left my phone. Could we go back?"
+    ],
+    "jump": [
+     "I wish we could jump over this traffic!"
+    ],
+    "fly": [
+     "I wish we could fly over this traffic!"
+    ]
+   },
+   "frame": {
+    "pack": "Could I …? ／ I'd like …",
+    "ride": "I'd like to …",
+    "drive": "Could you …, please?"
+   }
+  },
+  "s2": {
+   "ben": {
+    "q1": [
+     "My plants aren't doing well. What do you think they need?",
+     "我的植物長得不好。您覺得它們需要什麼？"
+    ],
+    "water1": [
+     "Good idea. What else do you think they need?",
+     "好主意。您覺得它們還需要什麼？"
+    ],
+    "sun1": [
+     "That makes sense. What else do you think they need?",
+     "有道理。您覺得它們還需要什麼？"
+    ],
+    "love": [
+     "That's true. What else do you think they need?",
+     "說得對。您覺得它們還需要什麼？"
+    ],
+    "q2": [
+     "They look healthy again! What color are you looking for?",
+     "它們又健康了！您在找什麼顏色？"
+    ],
+    "q3": [
+     "Of course. How many would you like?",
+     "沒問題。您要幾朵？"
+    ],
+    "q4": [
+     "Oh, look! A little flower sprite! What would you like to see it do?",
+     "哦，您看！是小花精靈！您想看它做什麼？"
+    ],
+    "q5": [
+     "How lovely! What else would you like to see it do?",
+     "真可愛！您還想看它做什麼？"
+    ]
+   },
+   "me": {
+    "water": [
+     "Maybe they need more water. The soil feels dry."
+    ],
+    "sun": [
+     "Maybe they need more sunlight. It's dark in here."
+    ],
+    "love": [
+     "Maybe they just need a little love and care."
+    ],
+    "c_red": [
+     "I'm looking for something in red."
+    ],
+    "c_orange": [
+     "I'm looking for something in orange."
+    ],
+    "c_yellow": [
+     "I'm looking for something in yellow."
+    ],
+    "c_blue": [
+     "I'm looking for something in blue."
+    ],
+    "c_purple": [
+     "I'm looking for something in purple."
+    ],
+    "c_pink": [
+     "I'm looking for something in pink."
+    ],
+    "c_white": [
+     "I'm looking for something in white."
+    ],
+    "c_rainbow": [
+     "I'm looking for something in rainbow colors."
+    ],
+    "c_red_orange": [
+     "I'm looking for something in red and orange."
+    ],
+    "c_red_yellow": [
+     "I'm looking for something in red and yellow."
+    ],
+    "c_red_blue": [
+     "I'm looking for something in red and blue."
+    ],
+    "c_red_purple": [
+     "I'm looking for something in red and purple."
+    ],
+    "c_red_pink": [
+     "I'm looking for something in red and pink."
+    ],
+    "c_red_white": [
+     "I'm looking for something in red and white."
+    ],
+    "c_orange_yellow": [
+     "I'm looking for something in orange and yellow."
+    ],
+    "c_orange_blue": [
+     "I'm looking for something in orange and blue."
+    ],
+    "c_orange_purple": [
+     "I'm looking for something in orange and purple."
+    ],
+    "c_orange_pink": [
+     "I'm looking for something in orange and pink."
+    ],
+    "c_orange_white": [
+     "I'm looking for something in orange and white."
+    ],
+    "c_yellow_blue": [
+     "I'm looking for something in yellow and blue."
+    ],
+    "c_yellow_purple": [
+     "I'm looking for something in yellow and purple."
+    ],
+    "c_yellow_pink": [
+     "I'm looking for something in yellow and pink."
+    ],
+    "c_yellow_white": [
+     "I'm looking for something in yellow and white."
+    ],
+    "c_blue_purple": [
+     "I'm looking for something in blue and purple."
+    ],
+    "c_blue_pink": [
+     "I'm looking for something in blue and pink."
+    ],
+    "c_blue_white": [
+     "I'm looking for something in blue and white."
+    ],
+    "c_purple_pink": [
+     "I'm looking for something in purple and pink."
+    ],
+    "c_purple_white": [
+     "I'm looking for something in purple and white."
+    ],
+    "c_pink_white": [
+     "I'm looking for something in pink and white."
+    ],
+    "n_1": [
+     "I'll take one, please."
+    ],
+    "n_2": [
+     "I'll take two, please."
+    ],
+    "n_3": [
+     "I'll take three, please."
+    ],
+    "n_4": [
+     "I'll take four, please."
+    ],
+    "n_5": [
+     "I'll take five, please."
+    ],
+    "n_6": [
+     "I'll take six, please."
+    ],
+    "n_7": [
+     "I'll take seven, please."
+    ],
+    "n_8": [
+     "I'll take eight, please."
+    ],
+    "n_9": [
+     "I'll take nine, please."
+    ],
+    "n_10": [
+     "I'll take ten, please."
+    ],
+    "a_jump": [
+     "I'd love to see it jump up and down."
+    ],
+    "a_dance": [
+     "I'd love to see it dance to some music."
+    ],
+    "a_run": [
+     "I'd love to see it run around the garden."
+    ],
+    "a_fly": [
+     "I'd love to see it fly over the flowers."
+    ],
+    "a_swim": [
+     "I'd love to see it swim in the pond."
+    ],
+    "a_sing": [
+     "I'd love to see it sing a little song."
+    ],
+    "a_sleep": [
+     "I'd love to see it sleep on a leaf."
+    ],
+    "a_eat": [
+     "I'd love to see it eat some fruit."
+    ],
+    "a_spin": [
+     "I'd love to see it spin around."
+    ],
+    "a_hide": [
+     "I'd love to see it hide behind a leaf."
+    ]
+   },
+   "frame": {
+    "need": "Maybe they need …",
+    "color": "I'm looking for something in …",
+    "many": "I'll take …, please.",
+    "act": "I'd love to see it …"
+   }
+  },
+  "s3": {
+   "ben": {
+    "q_time": [
+     "When do you usually have time for yourself?",
+     "您通常什麼時候有自己的時間？"
+    ],
+    "q_color": [
+     "We're hanging up lanterns for the festival. What color would you like?",
+     "我們正在掛節慶燈籠。您想要什麼顏色？"
+    ],
+    "q_many": [
+     "How many would you like to hang up?",
+     "您想掛幾個？"
+    ],
+    "q_weather": [
+     "What's the weather like where you live?",
+     "您住的地方天氣怎麼樣？"
+    ],
+    "more_weather": [
+     "And what's it like at other times of the year?",
+     "那一年中的其他時候呢？"
+    ]
+   },
+   "me": {
+    "morning": [
+     "I usually go for a walk in the morning."
+    ],
+    "afternoon": [
+     "I usually have some coffee in the afternoon."
+    ],
+    "evening": [
+     "I usually relax at home in the evening."
+    ],
+    "night": [
+     "I usually read a little at night."
+    ],
+    "c_red": [
+     "I like the red ones. Could I have those?"
+    ],
+    "c_orange": [
+     "I like the orange ones. Could I have those?"
+    ],
+    "c_yellow": [
+     "I like the yellow ones. Could I have those?"
+    ],
+    "c_blue": [
+     "I like the blue ones. Could I have those?"
+    ],
+    "c_purple": [
+     "I like the purple ones. Could I have those?"
+    ],
+    "c_pink": [
+     "I like the pink ones. Could I have those?"
+    ],
+    "c_white": [
+     "I like the white ones. Could I have those?"
+    ],
+    "c_rainbow": [
+     "I like the rainbow ones. Could I have those?"
+    ],
+    "c_red_orange": [
+     "Could I have some red ones and some orange ones?"
+    ],
+    "c_red_yellow": [
+     "Could I have some red ones and some yellow ones?"
+    ],
+    "c_red_blue": [
+     "Could I have some red ones and some blue ones?"
+    ],
+    "c_red_purple": [
+     "Could I have some red ones and some purple ones?"
+    ],
+    "c_red_pink": [
+     "Could I have some red ones and some pink ones?"
+    ],
+    "c_red_white": [
+     "Could I have some red ones and some white ones?"
+    ],
+    "c_orange_yellow": [
+     "Could I have some orange ones and some yellow ones?"
+    ],
+    "c_orange_blue": [
+     "Could I have some orange ones and some blue ones?"
+    ],
+    "c_orange_purple": [
+     "Could I have some orange ones and some purple ones?"
+    ],
+    "c_orange_pink": [
+     "Could I have some orange ones and some pink ones?"
+    ],
+    "c_orange_white": [
+     "Could I have some orange ones and some white ones?"
+    ],
+    "c_yellow_blue": [
+     "Could I have some yellow ones and some blue ones?"
+    ],
+    "c_yellow_purple": [
+     "Could I have some yellow ones and some purple ones?"
+    ],
+    "c_yellow_pink": [
+     "Could I have some yellow ones and some pink ones?"
+    ],
+    "c_yellow_white": [
+     "Could I have some yellow ones and some white ones?"
+    ],
+    "c_blue_purple": [
+     "Could I have some blue ones and some purple ones?"
+    ],
+    "c_blue_pink": [
+     "Could I have some blue ones and some pink ones?"
+    ],
+    "c_blue_white": [
+     "Could I have some blue ones and some white ones?"
+    ],
+    "c_purple_pink": [
+     "Could I have some purple ones and some pink ones?"
+    ],
+    "c_purple_white": [
+     "Could I have some purple ones and some white ones?"
+    ],
+    "c_pink_white": [
+     "Could I have some pink ones and some white ones?"
+    ],
+    "n_1": [
+     "One would be fine, thank you."
+    ],
+    "n_2": [
+     "Two would be fine, thank you."
+    ],
+    "n_3": [
+     "Three would be fine, thank you."
+    ],
+    "n_4": [
+     "Four would be fine, thank you."
+    ],
+    "n_5": [
+     "Five would be fine, thank you."
+    ],
+    "n_6": [
+     "Six would be fine, thank you."
+    ],
+    "n_7": [
+     "Seven would be fine, thank you."
+    ],
+    "n_8": [
+     "Eight would be fine, thank you."
+    ],
+    "n_9": [
+     "Nine would be fine, thank you."
+    ],
+    "n_10": [
+     "Ten would be fine, thank you."
+    ],
+    "sunny": [
+     "It's usually sunny, so I dry my clothes outside."
+    ],
+    "rainy": [
+     "It's quite rainy, so I always carry an umbrella."
+    ],
+    "cloudy": [
+     "It's often cloudy at this time of year."
+    ],
+    "windy": [
+     "It's very windy, especially near the coast."
+    ],
+    "snowy": [
+     "It's sometimes snowy up in the mountains."
+    ],
+    "hot": [
+     "It's really hot, so I use the fan a lot."
+    ],
+    "cold": [
+     "It's getting cold, so I need a jacket."
+    ],
+    "rainbow": [
+     "We often see a rainbow around here."
+    ]
+   },
+   "frame": {
+    "time": "I usually … in the … ／ at night.",
+    "color": "I like the … ones.",
+    "many": "… would be fine, thank you.",
+    "weather": "It's usually …, so I …"
+   }
+  },
+  "s4": {
+   "ben": {
+    "q_size": [
+     "Hi! Are you looking for a cactus? What size would you like?",
+     "嗨！在找仙人掌嗎？您想要多大的？"
+    ],
+    "q_color": [
+     "And what color of pot would you like?",
+     "那您想要什麼顏色的花盆？"
+    ],
+    "q_wear": [
+     "We can decorate it as a gift. What would you like to add?",
+     "我們可以幫您裝飾，方便送禮。您想加什麼？"
+    ],
+    "q_feel": [
+     "It can make different faces, too. What kind of face would you like?",
+     "它還會做不同的表情。您想要哪一種？"
+    ],
+    "more_feel": [
+     "Would you like to try a different face?",
+     "您想換個表情看看嗎？"
+    ]
+   },
+   "me": {
+    "big": [
+     "Do you have a big one for the living room?"
+    ],
+    "small": [
+     "I'd like a small one for my office."
+    ],
+    "tall": [
+     "Do you have a tall one to put by the door?"
+    ],
+    "short": [
+     "A short one would fit on my shelf."
+    ],
+    "c_red": [
+     "Could I have it in a red pot?"
+    ],
+    "c_orange": [
+     "Could I have it in an orange pot?"
+    ],
+    "c_yellow": [
+     "Could I have it in a yellow pot?"
+    ],
+    "c_blue": [
+     "Could I have it in a blue pot?"
+    ],
+    "c_purple": [
+     "Could I have it in a purple pot?"
+    ],
+    "c_pink": [
+     "Could I have it in a pink pot?"
+    ],
+    "c_white": [
+     "Could I have it in a white pot?"
+    ],
+    "c_rainbow": [
+     "Could I have it in a rainbow pot?"
+    ],
+    "hat": [
+     "Could you add a little hat, please?"
+    ],
+    "crown": [
+     "Could you add a crown? It's for a birthday."
+    ],
+    "bow": [
+     "Could you put a bow on it, please?"
+    ],
+    "glasses": [
+     "Could you add some glasses? They look fun."
+    ],
+    "scarf": [
+     "Could you add a scarf, please?"
+    ],
+    "headphones": [
+     "My son loves music, so let's add headphones."
+    ],
+    "happy": [
+     "A happy face, please. It's for my mother."
+    ],
+    "sad": [
+     "A sad face, please. My friend is moving away."
+    ],
+    "angry": [
+     "An angry face would make my husband laugh."
+    ],
+    "sleepy": [
+     "A sleepy face, please. My son is always late."
+    ],
+    "surprised": [
+     "A surprised face would be fun for the party."
+    ],
+    "silly": [
+     "A silly face would make my coworkers laugh."
+    ],
+    "scared": [
+     "A scared face would be perfect for Halloween."
+    ],
+    "shy": [
+     "A shy face, please. It's for my daughter."
+    ]
+   },
+   "frame": {
+    "size": "Do you have a … one for …?",
+    "color": "Could I have it in a／an … pot?",
+    "wear": "Could you add …, please?",
+    "feel": "A／An … face, please."
+   }
+  },
+  "s5": {
+   "ben": {
+    "q_find": [
+     "Excuse me! My animal friends ran away. Have you seen any of them?",
+     "不好意思！我的動物朋友跑走了。您有看到牠們嗎？"
+    ],
+    "more_find": [
+     "Thank you so much! Have you seen any others?",
+     "太感謝了！還有看到別的嗎？"
+    ],
+    "q_act": [
+     "They look happy to see you! What should we do with them?",
+     "牠們看到您好開心！我們和牠們做什麼好呢？"
+    ],
+    "more_act": [
+     "Great! What should we do next?",
+     "太好了！接下來做什麼？"
+    ]
+   },
+   "me": {
+    "cat": [
+     "I saw a cat near the entrance."
+    ],
+    "dog": [
+     "I saw a dog by the parking lot."
+    ],
+    "bird": [
+     "I saw a bird over by the fountain."
+    ],
+    "rabbit": [
+     "I saw a rabbit near the gate."
+    ],
+    "frog": [
+     "I saw a frog by the pond."
+    ],
+    "duck": [
+     "I saw a duck crossing the road."
+    ],
+    "squirrel": [
+     "I saw a squirrel up in that tree."
+    ],
+    "butterfly": [
+     "I saw a butterfly near the flowers."
+    ],
+    "a_jump": [
+     "How about jumping around a little?"
+    ],
+    "a_dance": [
+     "How about dancing to some music?"
+    ],
+    "a_run": [
+     "How about running around the park?"
+    ],
+    "a_fly": [
+     "How about pretending to fly like birds?"
+    ],
+    "a_swim": [
+     "How about pretending to swim like ducks?"
+    ],
+    "a_sing": [
+     "How about singing them a song?"
+    ],
+    "a_sleep": [
+     "How about letting them sleep for a while?"
+    ],
+    "a_eat": [
+     "How about giving them something to eat?"
+    ],
+    "a_spin": [
+     "How about spinning around together?"
+    ],
+    "a_hide": [
+     "How about playing hide and seek?"
+    ]
+   },
+   "frame": {
+    "find": "I saw a … near the …",
+    "act": "How about …?"
+   }
+  },
+  "s6": {
+   "ben": {
+    "q_food": [
+     "Good evening! What would you like in your noodles?",
+     "晚上好！您想在麵裡加什麼？"
+    ],
+    "more_food": [
+     "Sure. What else would you like in them?",
+     "好的。還想加什麼？"
+    ],
+    "q_hot": [
+     "How spicy would you like it? How many chilies should I add?",
+     "您要多辣？要加幾根辣椒？"
+    ],
+    "q_taste": [
+     "How is everything?",
+     "味道還可以嗎？"
+    ],
+    "more_taste": [
+     "Thank you for telling me. How is it now?",
+     "謝謝您告訴我。現在怎麼樣？"
+    ]
+   },
+   "me": {
+    "egg": [
+     "Could I have an egg in my noodles, please?"
+    ],
+    "beef": [
+     "I'll have some beef, please."
+    ],
+    "fish": [
+     "Is the fish fresh? I'll have some."
+    ],
+    "corn": [
+     "Could you add some corn, please?"
+    ],
+    "tomato": [
+     "I'd like some extra tomatoes, please."
+    ],
+    "mushroom": [
+     "Could I have some mushrooms as well?"
+    ],
+    "cheese": [
+     "Could you put some cheese on top?"
+    ],
+    "candy": [
+     "Could I try some candy in them, just for fun?"
+    ],
+    "n_0": [
+     "No chilies, please. I can't eat spicy food."
+    ],
+    "n_1": [
+     "One chili, please."
+    ],
+    "n_2": [
+     "Two chilies, please."
+    ],
+    "n_3": [
+     "Three chilies, please."
+    ],
+    "n_4": [
+     "Four chilies, please."
+    ],
+    "n_5": [
+     "Five chilies, please."
+    ],
+    "n_6": [
+     "Six chilies, please."
+    ],
+    "n_7": [
+     "Seven chilies, please."
+    ],
+    "n_8": [
+     "Eight chilies, please."
+    ],
+    "n_9": [
+     "Nine chilies, please."
+    ],
+    "n_10": [
+     "Ten chilies, please."
+    ],
+    "t_yummy": [
+     "It's delicious. Could I have the recipe?"
+    ],
+    "t_hot": [
+     "It's a bit too spicy. Could I have some water?"
+    ],
+    "t_sour": [
+     "It's a little sour. Is there vinegar in it?"
+    ],
+    "t_sweet": [
+     "It's a little too sweet for me."
+    ],
+    "t_cold": [
+     "Sorry, my noodles are cold. Could you heat them up?"
+    ],
+    "t_salty": [
+     "It's a little salty. Could you add some unsalted broth?"
+    ],
+    "t_yucky": [
+     "I'm afraid it tastes strange. Could you check it?"
+    ]
+   },
+   "frame": {
+    "food": "Could I have some …, please?",
+    "hot": "… chilies, please.",
+    "taste": "It's a little …. Could you …?"
+   }
+  }
+ }
+}

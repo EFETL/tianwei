@@ -180,7 +180,7 @@ function sParse(step, text) {
 async function sDo(keys) {
   const run = G.run, live = () => gLive(run), step = G.step, st = G.game.steps[step]; G.busy = true; ding(true);
   const heard = $('gHeard').textContent; gUi(); $('gHeard').textContent = heard;
-  const me = async id => { const t = G.T.me[id]; if (t) { $('gTip').textContent = '💬 ' + t[0]; await gPlay(`audio/${G.pre}me_${id}.mp3`); } return live(); };
+  const me = async id => { const x = gTx('me', id); if (x) { $('gTip').textContent = '💬 ' + x[0][0]; await gPlay(x[1]); } return live(); };
   if (keys[0] === 'fin') return sNext();
   if (keys[0].startsWith('silly:')) {
     const w = keys[0].slice(6), odd = (st.odd || {})[w], e = odd ? odd[1] : (st.silly || {})[w] || G_SILLY[w];
@@ -230,26 +230,11 @@ async function sFinish() {
     <p>${f.length ? `新的${gm.what}：<b>${f.map(zhOf).join('、')}</b>！` : '又玩了一次，好棒！'}　找到 ${n}／${gm.coll.length} ${gm.unit}</p>
     <div class="gcol">${gm.coll.map(k => `<span class="${g.got[k] ? '' : 'q'}">${gm.cimg(k)}</span>`).join('')}</div>
     ${fEnd()}<p>${n < gm.coll.length ? '再玩一次，說說看別的！' : '全部找到了，好厲害！'}</p>
-    <button class="big" id="gAgain">🔁 再玩一次</button> <button class="big alt" id="gHome">玩別站</button>`;
-  $('gAgain').onclick = startGarden; $('gHome').onclick = closeGarden;
+    ${jEnd()}`;
+  jEndOn();
   await gLine('end'); if (gLive(run)) G.busy = false;
 }
 
-/* ---------- 首頁卡片、六站選單 ---------- */
-const HUB = ['s1', 's2', 's3', 's4', 's5', 's6'];
+/* ---------- 六站的名稱和收集數 ---------- */
 const hubInfo = sid => sid === 's2' ? { zh: '公路花園', title: '幫農夫救花', en: 'Save the Garden', n: Object.keys(gSave().sprites).length, bg: 'img/g_lush.webp' }
   : { ...STN[sid], n: STN[sid].coll.filter(k => sSave(sid).got[k]).length, bg: X(sid + '_bg') };
-function gardenCard(box) {
-  const n = HUB.reduce((a, s) => a + hubInfo(s).n, 0), b = document.createElement('button');
-  b.className = 'lv gcard';
-  b.innerHTML = `<span class="tag">試玩</span><img src="img/g_sprite_rainbow.webp" alt=""><b>說英文，變變變！</b><span>Say it. See it!<br>六站小遊戲，說英文，畫面就會變！${n ? `<br>⭐ 收集 ${n}／48` : ''}</span>`;
-  b.onclick = openHub; box.prepend(b);
-}
-function openHub() {
-  coinDraw();
-  $('home').classList.remove('on'); $('hub').classList.add('on');
-  $('hubWalk').onclick = openTour; { const t = tSave(); $('hubWalkN').textContent = t.total ? `今天 ${t.n} 步・下一站 ${hubInfo(tSid()).zh}` : '走 40 步到一站，停下來說英文'; }
-  $('hubList').innerHTML = HUB.map(s => { const i = hubInfo(s); return `<button data-s="${s}" style="background-image:url(${i.bg})"><img src="img/npc_${s}.webp" alt=""><span><b>${i.title}</b><small>${i.en}</small><small>${i.zh}</small><small class="cnt">⭐ ${i.n}/8　🎁 ${eggN(s)}/3</small></span></button>`; }).join('');
-  $('hubList').querySelectorAll('button').forEach(b => b.onclick = () => openGarden(b.dataset.s));
-}
-$('hubBack').onclick = () => { $('hub').classList.remove('on'); $('home').classList.add('on'); renderHome(); };

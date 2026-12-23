@@ -1,6 +1,7 @@
 'use strict';
 /* 試玩：幫農夫救花 Save the Garden
  * 核心：孩子說英文，花園就跟著變。沒有錯誤、沒有計時；說不出來可以點圖片，效果一樣。
+ * 其他年級的提問和示範句在 play.json（tools/build_play.py），沒有寫到的共用這裡的。
  * 台詞在 garden.json（tools/make_audio.py 會產生 audio/g_*.mp3）。用 app.js 的 play、sr、norm、joinParts、noSpeech。
  */
 const G = { on: false, run: 0, T: null };
@@ -32,25 +33,33 @@ function gPick(re, h) {
   const g = Object.keys(re).map(k => { const m = re[k].exec(h); return m && { k, i: m.index, weak: G_WEAK.has(m[0]) && m[0] !== k }; }).filter(Boolean).sort((a, b) => a.i - b.i);
   return (g.some(x => !x.weak) ? g.filter(x => !x.weak) : g).map(x => x.k);
 }
+// 台詞：先找這個年級的，沒有就用共用的。傳回 [[英文, 中文], 音檔]
+function gTx(grp, id) {
+  const own = G.L && G.L[grp][id], m = grp === 'me' ? 'me_' : '', t = own || G.T[grp][id];
+  return t && [t, own ? `audio/y_${G.lv}_${G.sid}_${m}${id}.mp3` : `audio/${G.pre}${m}${id}.mp3`];
+}
+const gTipOf = step => { const f = G.L && G.L.frame[step]; return f ? `說一個單字也可以。挑戰整句：${f}` : G.T.tip[step]; };
+// 說出整句：多一個獎勵（沒說整句也一樣過關）
+const G_FULL = { e1: 3, e2: 4, j1: 6, hs: 8, ad: 5 };
+function gStar(text) {
+  if (norm(text).split(' ').length < G_FULL[G.lv]) return;
+  G.sent++; gBurst('🌟', 10); const d = document.createElement('b'); d.className = 'nbadge full'; d.textContent = '🌟 說了整句！'; $('gFx').append(d); setTimeout(() => d.remove(), 2400);
+}
 const gWait = ms => new Promise(r => setTimeout(r, ms));
 const gSave = () => (save.garden = save.garden || { sprites: {}, plays: 0 });
 
 /* ---------- 開始、離開 ---------- */
-async function openGarden(sid) {
+async function openGarden(sid, lv) {
   play('audio/sys_go.mp3');                                   // 點擊當下先播一次，iPhone 之後才准自動播音
-  $('home').classList.remove('on'); $('garden').classList.add('on'); $('gUi').hidden = true; $('gEnd').hidden = true;
+  $('home').classList.remove('on'); $('map').classList.remove('on'); $('garden').classList.add('on'); $('gUi').hidden = true; $('gEnd').hidden = true;
   G.on = true; const run = ++G.run; G.sid = sid; G.game = sid === 's2' ? null : STN[sid]; G.pre = G.game ? `x_${sid}_` : 'g_';
-  $('hub').classList.remove('on');
-  try { G.TT = G.TT || { s2: await (await fetch('garden.json')).json(), ...await (await fetch('stations.json')).json() }; } catch (e) { if (!gLive(run)) return; toast('📶 花園沒有載入成功，請再試一次。'); return closeGarden(); }
+  try { G.TT = G.TT || { s2: await (await fetch('garden.json')).json(), ...await (await fetch('stations.json')).json() }; G.PL = G.PL || await (await fetch('play.json')).json(); } catch (e) { if (!gLive(run)) return; toast('📶 花園沒有載入成功，請再試一次。'); return closeGarden(); }
   if (!gLive(run)) return;                                    // 等資料時已經換到別站
-  G.T = G.TT[sid]; startGarden();
+  G.T = G.TT[sid]; G.lv = lv; G.L = G.PL[lv] && G.PL[lv][sid]; startGarden();
 }
-function closeGarden() {
-  G.on = false; G.run++; gStop(); player.pause();
-  if (Tour.on) return tBack();
-  $('garden').classList.remove('on'); openHub();
-}
+function closeGarden() { G.on = false; G.run++; gStop(); player.pause(); $('garden').classList.remove('on'); }
 function startGarden() {
+  G.sent = 0; $('gSkip').hidden = !jCanSkip(G.sid);
   $('gStage').classList.toggle('st', !!G.game); $('sScene').innerHTML = '';
   if (G.game) return sStart();
   const run = ++G.run; gStop();
@@ -63,7 +72,7 @@ function startGarden() {
 const gLive = run => G.on && G.run === run;
 
 /* ---------- 農夫說話、作答區 ---------- */
-function gLine(id) { if (!G.T.ben[id]) { console.error('沒有這句台詞', G.sid, id); return Promise.resolve(); } const run = G.run, [en, zh] = G.T.ben[id]; $('gEn').textContent = en; $('gZh').textContent = zh; fPose(fPoseOf(id) || fRest()); if (id === 'end' && Tour.on) $('gHome').textContent = '👟 走到下一站'; G.last = `audio/${G.pre}${id}.mp3`; return gPlay(G.last).then(() => { if (gLive(run) && /^(?:silly|again)/.test(id)) fPose(fRest()); }); }
+function gLine(id) { const x = gTx('ben', id); if (!x) { console.error('沒有這句台詞', G.sid, id); return Promise.resolve(); } const run = G.run, [en, zh] = x[0]; $('gEn').textContent = en; $('gZh').textContent = zh; fPose(fPoseOf(id) || fRest()); G.last = x[1]; return gPlay(G.last).then(() => { if (gLive(run) && /^(?:silly|again)/.test(id)) fPose(fRest()); }); }
 async function gAsk(id) {
   const run = G.run; G.busy = false; G.tries = 0; gUi();
   await gLine(id); if (!gLive(run)) return;
@@ -71,7 +80,7 @@ async function gAsk(id) {
 function gUi() {
   const off = noSpeech(), pics = G.pics || !!off;
   $('gMic').hidden = !!off; $('gMic').disabled = G.busy; $('gHeard').textContent = '';
-  $('gTip').textContent = off || G.T.tip[G.step];
+  $('gTip').textContent = off || gTipOf(G.step);
   $('gPic').hidden = !!off; $('gPic').textContent = pics ? '🎤 只用說的' : '🖼️ 看圖片選';
   const list = { need: ['water', 'sun', 'pizza'], color: Object.keys(G_COLOR), many: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], act: Object.keys(G_ACT) }[G.step] || [];
   $('gCh').hidden = !pics;
@@ -130,7 +139,7 @@ function gNum(h, noun = 'flowers?') {                       // 以最後說的�
 // 說兩種顏色時的示範句：I want red and yellow flowers.
 const gMix = ks => ks.length < 2 ? 'c_' + ks[0] : 'c_' + Object.keys(G_COLOR).filter(c => ks.includes(c)).join('_');
 function gJudge(me) {
-  for (const t of me.heard) { const a = gParse(G.step, t); if (a) { $('gHeard').textContent = '👂 我聽到：' + t; return gDo(a); } }
+  for (const t of me.heard) { const a = gParse(G.step, t); if (a) { $('gHeard').textContent = '👂 我聽到：' + t; if (!/^(?:silly|fin)/.test(a[0])) gStar(t); return gDo(a); } }
   if (/not-allowed|language-not-supported/.test(me.err)) srOff = '🎤 不能使用麥克風，點圖片也可以玩。';
   const got = me.heard[0], net = me.err === 'network';
   if (++G.tries >= 2 || srOff || net || /^(audio-capture|start)$/.test(me.err)) G.pics = true;
@@ -147,7 +156,7 @@ async function gDo(keys) {
   if (G.game) return sDo(keys);
   const run = G.run, live = () => gLive(run), step = G.step; G.busy = true; ding(true);
   const heard = $('gHeard').textContent; gUi(); $('gHeard').textContent = heard;
-  const me = async id => { const t = G.T.me[id]; if (t) { $('gTip').textContent = '💬 ' + t[0]; await gPlay(`audio/${G.pre}me_${id}.mp3`); } return live(); };
+  const me = async id => { const x = gTx('me', id); if (x) { $('gTip').textContent = '💬 ' + x[0][0]; await gPlay(x[1]); } return live(); };
   if (step === 'need') {
     if (keys[0].startsWith('silly:')) {
       fHead(G_SILLY[keys[0].slice(6)]); gShake(); await gLine('silly'); if (live()) { G.busy = false; gUi(); } return;
@@ -227,11 +236,12 @@ async function gFinish() {
     <p>${G.isNew ? `新朋友：<b>${G.T.num && G_ZH[G.sprite]}花精靈</b>！` : `${G_ZH[G.sprite]}花精靈又來找你玩了！`}　找到 ${n}／8 隻</p>
     <div class="gcol">${Object.keys(G_COLOR).map(c => `<img src="img/g_sprite_${c}.webp" alt="${c}" class="${g.sprites[c] ? '' : 'q'}">`).join('')}</div>
     ${fEnd()}<p>${n < 8 ? '說別的顏色，會有不同的花精靈喔！' : '全部找到了，好厲害！'}</p>
-    <button class="big" id="gAgain">🔁 再救一次花園</button> <button class="big alt" id="gHome">玩別站</button>`;
-  $('gAgain').onclick = startGarden; $('gHome').onclick = closeGarden;
+    ${jEnd()}`;
+  jEndOn();
   await gLine('end'); if (gLive(run)) G.busy = false;
 }
-$('gBack').onclick = closeGarden;
+$('gBack').onclick = () => jQuit();
+$('gSkip').onclick = () => jTalk(G.sid);
 $('gMic').onclick = gListen;
 $('gPic').onclick = () => { if (G.busy) return; G.pics = !G.pics; gUi(); };
 $('gFin').onclick = gFinish;
