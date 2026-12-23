@@ -666,6 +666,7 @@ async function setupOffline() {
 (async function init() {
   loadSave();
   DATA = await (await fetch('levels.json', { cache: 'no-cache' })).json();
+  if (document.readyState === 'loading') await new Promise(r => addEventListener('DOMContentLoaded', r, { once: true }));      // 後面的程式檔（journey.js 等）都載入了才開始
   await Promise.all([CHAR.hero.img, CHAR.buddy.img, ...CHAR.sprites, ...new Set(DATA.levels.flatMap(l => l.stations.map(st => CHAR.npc(st))))].map(loadImg));
   if (DOOR) doorStart(); else jHome();
   setupOffline();
