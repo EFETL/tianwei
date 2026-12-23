@@ -135,7 +135,7 @@ h1 small{display:block;font-size:16px;color:#4b6b58;font-weight:600}
 .gcard .tag{background:#d9542b;position:static;display:inline-block;margin-bottom:6px;color:#fff}
 #garden{background:#f6f1df}
 #garden.on{display:flex;flex-direction:column;align-items:center}
-.gstage{position:relative;width:100%;max-width:720px;flex:1 1 0;min-height:230px;overflow:hidden;background:#d9d0ba}
+.gstage{position:relative;width:100%;max-width:720px;flex:1 1 0;min-height:min(230px,44vh);overflow:hidden;background:#d9d0ba}
 .gstage .gbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%}
 .gstage .lush{opacity:0;transition:opacity 1.6s}
 .gstage.wet .lush,.gstage.sun .lush{opacity:.5}
@@ -193,7 +193,7 @@ h1 small{display:block;font-size:16px;color:#4b6b58;font-weight:600}
 #gCh b,#gCh small{display:block}#gCh small{font-size:12px;color:#5d6f63}
 #gFin{width:100%;margin-top:8px}
 #gEnd{text-align:center;font-size:17px}#gEnd>b{font-size:20px}#gEnd p{margin:8px 0}#gEnd .big{margin:4px}
-.gcol{display:grid;grid-template-columns:repeat(8,1fr);gap:4px}.gcol img{width:100%}.gcol .q{filter:brightness(0);opacity:.16}
+.gcol{display:grid;grid-template-columns:repeat(4,minmax(0,78px));justify-content:center;gap:4px 14px}.gcol img{width:100%}.gcol .q{filter:brightness(0);opacity:.16}
 /* 六站選單 */
 #hub{overflow-y:auto;background:linear-gradient(#ffe9c9,#f6f1df 60%)}
 .hubin{max-width:720px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 12px) 16px 40px}.hubin h2{margin:12px 0 2px;font-size:26px}.hubin p{margin:0 0 14px;font-size:16px}
@@ -205,61 +205,62 @@ h1 small{display:block;font-size:16px;color:#4b6b58;font-weight:600}
 .gstage.st{container-type:size}
 .gstage.st .gbg,.gstage.st .gsun,.gstage.st .gcloud,.gstage.st #gBed,.gstage.st .gben,.gstage.st .gsprite{display:none!important}
 #sScene{position:absolute;inset:0;overflow:hidden}#sScene [hidden]{display:none!important}
-.sbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%}
-.snpc{position:absolute;left:1%;bottom:2%;height:40%;z-index:40;transition:transform 1.2s}.snpc.away{transform:translateX(-140%)}
+#sScene .sbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%}
+#sScene .snpc{position:absolute;left:1%;bottom:2%;height:40%;z-index:40;transition:transform 1.2s}#sScene .snpc.away{transform:translateX(-140%)}
 #sScene .fl{transform:scaleX(-1)}
-.plop{animation:plop .55s}@keyframes plop{0%{scale:.2}60%{scale:1.2 .9}100%{scale:1}}
+#sScene .plop{animation:plop .55s}@keyframes plop{0%{scale:.2}60%{scale:1.2 .9}100%{scale:1}}
 #gCh .lg{font-size:12px;letter-spacing:-.3px}
 #gCh button img{height:34px;max-width:52px;object-fit:contain;display:block;margin:0 auto 2px}
-.gcol span{display:flex;align-items:center;justify-content:center;aspect-ratio:1}.gcol span img{max-height:100%;width:100%;object-fit:contain}.gcol i{font-style:normal;font-size:27px}
+.gcol span{display:flex;align-items:center;justify-content:center;aspect-ratio:1}.gcol span img{max-height:100%;width:100%;object-fit:contain}.gcol i{font-style:normal;font-size:44px}
 /* 遊客中心 */
-.strip{position:absolute;left:0;top:0;height:100%;display:flex;width:max-content}.strip img{height:100%;width:auto;display:block;flex:none;margin-right:-1px}
-.items{position:absolute;left:36%;right:2%;bottom:9%;display:flex;gap:4%;transition:all .7s;z-index:30}.items.gone{opacity:0;transform:scale(.1)}
-.it{font-size:min(15vw,74px);line-height:1;animation:drop .7s}@keyframes drop{0%{transform:translateY(-55vh)}70%{transform:none}84%{transform:translateY(-14px)}}
-.ride{position:absolute;left:36%;right:3%;bottom:5%;height:40%;z-index:45;transition:bottom 1s,left 1s,right 1s}.ride.in{animation:ridein 1.3s}@keyframes ridein{0%{transform:translateX(130%)}100%{transform:none}}
-.ride.fly{bottom:42%}.ride.mv{left:14%;right:14%}
-.rj{width:100%;height:100%}.rj img{width:100%;height:100%;object-fit:contain;object-position:50% 100%;transition:transform .4s}
-.ride.mv img{animation:wob .45s infinite}.ride.quick img{animation-duration:.16s}@keyframes wob{50%{translate:0 -3%;rotate:-1deg}}
-.rj.hop{animation:hop .6s 2}@keyframes hop{50%{transform:translateY(-70%) rotate(-7deg)}}
+#sScene .strip{position:absolute;left:0;top:0;height:100%;display:flex;width:max-content}#sScene .strip img{height:100%;width:auto;display:block;flex:none;margin-right:-1px}
+#sScene .items{position:absolute;left:36%;right:2%;bottom:9%;display:flex;gap:4%;transition:all .7s;z-index:30}#sScene .items.gone{opacity:0;transform:scale(.1)}
+#sScene .it{font-size:min(15vw,74px);line-height:1;animation:drop .7s}@keyframes drop{0%{transform:translateY(-55vh)}70%{transform:none}84%{transform:translateY(-14px)}}
+#sScene .ride{position:absolute;left:36%;right:3%;bottom:5%;height:40%;z-index:45;transition:bottom 1s,left 1s,right 1s}#sScene .ride.in{animation:ridein 1.3s}@keyframes ridein{0%{transform:translateX(130%)}100%{transform:none}}
+#sScene .ride.fly{bottom:42%}#sScene .ride.mv{left:14%;right:14%}
+#sScene .rj{width:100%;height:100%}#sScene .rj img{width:100%;height:100%;object-fit:contain;object-position:50% 100%;transition:transform .4s}
+#sScene .ride.mv img{animation:wob .45s infinite}#sScene .ride.quick img{animation-duration:.16s}@keyframes wob{50%{translate:0 -3%;rotate:-1deg}}
+#sScene .rj.hop{animation:hop .6s 2}@keyframes hop{50%{transform:translateY(-70%) rotate(-7deg)}}
 /* 天乙宮 */
-.sc-s3 .tint{position:absolute;inset:0;transition:background 1.2s;mix-blend-mode:multiply}
-.t-morning .tint{background:linear-gradient(#ffe9d8,#fff6e2)}.t-evening .tint{background:linear-gradient(#ff9b62,#ffcf9b)}.t-night .tint{background:linear-gradient(#26346f,#5b64a4)}
-.stars{position:absolute;inset:0;opacity:0;transition:opacity 1.2s}.t-night .stars{opacity:1}.stars i{position:absolute;font-style:normal;color:#fff3b8;font-size:14px;animation:tw 2s infinite}@keyframes tw{50%{opacity:.25}}
-.lans{position:absolute;left:0;right:0;top:44px;bottom:0;z-index:20}.lans svg{position:absolute;inset:0;width:100%;height:100%}.lans path{fill:none;stroke:#7a4a2a;stroke-width:2;vector-effect:non-scaling-stroke}
-.lan{position:absolute;height:min(19%,19vw);margin-left:-6%;transform-origin:50% 0;animation:sway 3s infinite ease-in-out;transition:filter 1s}@keyframes sway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
-.lan.plop{animation:plop .55s,sway 3s infinite ease-in-out}
-.t-night .lan,.t-evening .lan{filter:brightness(1.12) drop-shadow(0 0 12px #ffd76a)}
-.w-windy .lan{animation:gale .7s infinite ease-in-out}@keyframes gale{0%,100%{transform:rotate(22deg)}50%{transform:rotate(52deg)}}
-.wea{position:absolute;inset:0;z-index:25;overflow:hidden;transition:background 1s}
-.w-rainy .wea,.w-cloudy .wea{background:rgba(70,90,115,.3)}.w-cold .wea{background:rgba(120,180,255,.32)}.w-hot .wea{background:rgba(255,120,20,.26)}.w-snowy .wea{background:linear-gradient(transparent 55%,rgba(255,255,255,.85) 72%)}
-.wsun{position:absolute;right:5%;top:12%;width:27%;max-width:170px;animation:plop .7s}.wsun.huge{width:52%;max-width:300px;right:-6%;top:8%}
-.wcl{position:absolute;width:31%;max-width:200px;animation:clin 1s backwards}@keyframes clin{0%{transform:translateX(-120vw)}}
-.wr{position:absolute;top:-6%;width:4px;height:18px;border-radius:9px;background:#9ed6f8;animation:wr .8s linear infinite}@keyframes wr{to{top:104%}}
-.ws{position:absolute;top:-8%;color:#fff;font-style:normal;font-size:20px;text-shadow:0 0 3px #6b9ccb;animation:ws 6s linear infinite}@keyframes ws{to{top:104%;transform:translateX(40px) rotate(200deg)}}
-.ww{position:absolute;left:-12%;font-style:normal;font-size:26px;animation:ww 1.7s linear infinite}@keyframes ww{to{left:108%;transform:rotate(500deg) translateY(14px)}}
-.arc{position:absolute;left:4%;right:4%;top:9%;aspect-ratio:2;border-radius:999px 999px 0 0;opacity:0;transition:opacity 1.4s;background:radial-gradient(circle at 50% 100%,transparent 49%,#8d5bc9 50% 53%,#3f8fe0 54% 57%,#4caf50 58% 61%,#f6c62f 62% 65%,#f08a2c 66% 69%,#e8483f 70%,transparent 71%)}
-.w-rainbow .arc{opacity:.9}.w-cold .snpc{animation:shiver .14s infinite}.w-windy .snpc{animation:lean 1s infinite}
+#sScene.sc-s3 .tint{position:absolute;inset:0;transition:background 1.2s;mix-blend-mode:multiply}
+#sScene.t-morning .tint{background:linear-gradient(#ffe9d8,#fff6e2)}#sScene.t-evening .tint{background:linear-gradient(#ff9b62,#ffcf9b)}#sScene.t-night .tint{background:linear-gradient(#26346f,#5b64a4)}
+#sScene .stars{position:absolute;inset:0;opacity:0;transition:opacity 1.2s}#sScene.t-night .stars{opacity:1}#sScene .stars i{position:absolute;font-style:normal;color:#fff3b8;font-size:14px;animation:tw 2s infinite}@keyframes tw{50%{opacity:.25}}
+#sScene .lans{position:absolute;left:0;right:0;top:44px;bottom:0;z-index:20}#sScene .lans svg{position:absolute;inset:0;width:100%;height:100%}#sScene .lans path{fill:none;stroke:#7a4a2a;stroke-width:2;vector-effect:non-scaling-stroke}
+#sScene .lan{position:absolute;height:min(19%,19vw);margin-left:-6%;transform-origin:50% 0;animation:sway 3s infinite ease-in-out;transition:filter 1s}@keyframes sway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+#sScene .lan.plop{animation:plop .55s,sway 3s infinite ease-in-out}
+#sScene.t-night .lan,#sScene.t-evening .lan{filter:brightness(1.12) drop-shadow(0 0 12px #ffd76a)}
+#sScene.w-windy .lan{animation:gale .7s infinite ease-in-out}@keyframes gale{0%,100%{transform:rotate(22deg)}50%{transform:rotate(52deg)}}
+#sScene .wea{position:absolute;inset:0;z-index:25;overflow:hidden;transition:background 1s}
+#sScene.w-rainy .wea,#sScene.w-cloudy .wea{background:rgba(70,90,115,.3)}#sScene.w-cold .wea{background:rgba(120,180,255,.32)}#sScene.w-hot .wea{background:rgba(255,120,20,.26)}#sScene.w-snowy .wea{background:linear-gradient(transparent 55%,rgba(255,255,255,.85) 72%)}
+#sScene .wsun{position:absolute;right:5%;top:12%;width:27%;max-width:170px;animation:plop .7s}#sScene .wsun.huge{width:52%;max-width:300px;right:-6%;top:8%}
+#sScene .wcl{position:absolute;width:31%;max-width:200px;animation:clin 1s backwards}@keyframes clin{0%{transform:translateX(-120vw)}}
+#sScene .wr{position:absolute;top:-6%;width:4px;height:18px;border-radius:9px;background:#9ed6f8;animation:wr .8s linear infinite}@keyframes wr{to{top:104%}}
+#sScene .ws{position:absolute;top:-8%;color:#fff;font-style:normal;font-size:20px;text-shadow:0 0 3px #6b9ccb;animation:ws 6s linear infinite}@keyframes ws{to{top:104%;transform:translateX(40px) rotate(200deg)}}
+#sScene .ww{position:absolute;left:-12%;font-style:normal;font-size:26px;animation:ww 1.7s linear infinite}@keyframes ww{to{left:108%;transform:rotate(500deg) translateY(14px)}}
+#sScene .arc{position:absolute;left:4%;right:4%;top:9%;aspect-ratio:2;border-radius:999px 999px 0 0;opacity:0;transition:opacity 1.4s;background:radial-gradient(circle at 50% 100%,transparent 49%,#8d5bc9 50% 53%,#3f8fe0 54% 57%,#4caf50 58% 61%,#f6c62f 62% 65%,#f08a2c 66% 69%,#e8483f 70%,transparent 71%)}
+#sScene.w-rainbow .arc{opacity:.9}#sScene.w-cold .snpc{animation:shiver .14s infinite}#sScene.w-windy .snpc{animation:lean 1s infinite}
 @keyframes shiver{50%{transform:translateX(3px)}}@keyframes lean{50%{transform:rotate(5deg)}}
 /* 花間小舖 */
-.cac{position:absolute;left:62%;bottom:3%;height:66%;aspect-ratio:.72;transform:translateX(-50%);z-index:30}
-.pot{position:absolute;left:14%;width:72%;bottom:0;z-index:1}
-.cb{position:absolute;left:0;right:0;bottom:0;transform-origin:50% 100%;transition:transform .6s cubic-bezier(.3,1.6,.5,1),bottom .5s;z-index:2}.potted .cb{bottom:33%}
-.cb.z-mid{transform:scale(.8)}.cb.z-big{transform:scale(1.12)}.cb.z-small{transform:scale(.5)}.cb.z-tall{transform:scale(.82,1.28)}.cb.z-short{transform:scale(1.02,.55)}
-.cm{position:relative;transform-origin:50% 100%}.cf{width:100%;display:block}
-.wr0{position:absolute}.w-hat{width:78%;left:11%;bottom:80%}.w-crown{width:52%;left:24%;bottom:83%}.w-bow{width:34%;left:33%;bottom:3%;z-index:3}.w-glasses{width:62%;left:19%;top:33%}.w-scarf{width:60%;left:20%;top:73%}.w-headphones{width:80%;left:10%;top:-24%}
-.f-happy{animation:gj2 .45s 4}@keyframes gj2{50%{transform:translateY(-12%) scale(.97,1.05)}}.f-sad{animation:sadd 2s}@keyframes sadd{50%{transform:scale(1.04,.86)}}
-.f-angry{animation:ang .1s 16}@keyframes ang{50%{transform:translateX(4%) scale(1.05)}}.f-sleepy{animation:slp 2.6s}@keyframes slp{30%,75%{transform:rotate(14deg)}}
-.f-surprised{animation:sur .7s}@keyframes sur{40%{transform:translateY(-26%) scale(.9,1.2)}}.f-silly{animation:gd .4s 5}.f-scared{animation:shiver .08s 26}.f-shy{animation:shy 2s}@keyframes shy{50%{transform:scale(.86) rotate(-7deg)}}
+#sScene .cac{position:absolute;left:62%;bottom:3%;height:66%;aspect-ratio:.72;transform:translateX(-50%);z-index:30}
+#sScene .pot{position:absolute;left:14%;width:72%;bottom:0;z-index:1}
+#sScene .cb{position:absolute;left:0;right:0;bottom:0;transform-origin:50% 100%;transition:transform .6s cubic-bezier(.3,1.6,.5,1),bottom .5s;z-index:2}#sScene .potted .cb{bottom:33%}
+#sScene .cb.z-mid{transform:scale(.8)}#sScene .cb.z-big{transform:scale(1.12)}#sScene .cb.z-small{transform:scale(.5)}#sScene .cb.z-tall{transform:scale(.82,1.28)}#sScene .cb.z-short{transform:scale(1.02,.55)}
+#sScene .cm{position:relative;transform-origin:50% 100%}#sScene .cf{width:100%;display:block}
+#sScene .wr0{position:absolute}#sScene .w-hat{width:78%;left:11%;bottom:80%}#sScene .w-crown{width:52%;left:24%;bottom:83%}#sScene .w-bow{width:34%;left:33%;bottom:3%;z-index:3}#sScene .w-glasses{width:62%;left:19%;top:33%}#sScene .w-scarf{width:60%;left:20%;top:73%}#sScene .w-headphones{width:80%;left:10%;top:-24%}
+#sScene .f-happy{animation:gj2 .45s 4}@keyframes gj2{50%{transform:translateY(-12%) scale(.97,1.05)}}#sScene .f-sad{animation:sadd 2s}@keyframes sadd{50%{transform:scale(1.04,.86)}}
+#sScene .f-angry{animation:ang .1s 16}@keyframes ang{50%{transform:translateX(4%) scale(1.05)}}#sScene .f-sleepy{animation:slp 2.6s}@keyframes slp{30%,75%{transform:rotate(14deg)}}
+#sScene .f-surprised{animation:sur .7s}@keyframes sur{40%{transform:translateY(-26%) scale(.9,1.2)}}#sScene .f-silly{animation:gd .4s 5}#sScene .f-scared{animation:shiver .08s 26}#sScene .f-shy{animation:shy 2s}@keyframes shy{50%{transform:scale(.86) rotate(-7deg)}}
+@supports not (aspect-ratio:1){#sScene .cac{width:48%}#sScene .arc{height:46%}}
 /* 怡心園 */
-.eyes i{position:absolute;bottom:52%;font-style:normal;font-size:24px;animation:peek 3s infinite}@keyframes peek{0%,25%,100%{transform:translateY(60%);opacity:0}45%,80%{transform:none;opacity:1}}
-.pet{position:absolute;height:min(27%,29vw);transform:translateX(-50%);animation:petin .8s}@keyframes petin{0%{bottom:55%;scale:.3}50%{bottom:66%;scale:.8}}.pet img{height:100%;display:block}
-.flash{position:absolute;inset:0;background:#fff;opacity:0;z-index:63}.flash.on{animation:fla .9s}@keyframes fla{0%,25%{opacity:1}}
-.frame{position:absolute;inset:0;border:14px solid #fff;border-bottom-width:46px;opacity:0;z-index:62;pointer-events:none}.frame b{position:absolute;left:0;right:0;bottom:-37px;text-align:center;font-size:20px}.shot .frame{opacity:1}.shot .gtop{opacity:0;pointer-events:none}
+#sScene .eyes i{position:absolute;bottom:52%;font-style:normal;font-size:24px;animation:peek 3s infinite}@keyframes peek{0%,25%,100%{transform:translateY(60%);opacity:0}45%,80%{transform:none;opacity:1}}
+#sScene .pet{position:absolute;height:min(27%,29vw);transform:translateX(-50%);animation:petin .8s}@keyframes petin{0%{bottom:55%;scale:.3}50%{bottom:66%;scale:.8}}#sScene .pet img{height:100%;display:block}
+#sScene .flash{position:absolute;inset:0;background:#fff;opacity:0;z-index:63}#sScene .flash.on{animation:fla .9s}@keyframes fla{0%,25%{opacity:1}}
+#sScene .frame{position:absolute;inset:0;border:14px solid #fff;border-bottom-width:46px;opacity:0;z-index:62;pointer-events:none}#sScene .frame b{position:absolute;left:0;right:0;bottom:-37px;text-align:center;font-size:20px}.shot #sScene .frame{opacity:1}.shot .gtop{opacity:0;pointer-events:none}
 /* 夜市 */
-.bowl{position:absolute;left:62%;bottom:2%;width:min(56cqw,56cqh);transform:translateX(-50%);z-index:35}.bw{width:100%;display:block}.tops{position:absolute;inset:0}
-.top{position:absolute;width:29%;transform:translate(-50%,-50%);animation:tdrop .7s}.top img{width:100%;display:block}.top span{font-size:min(12vw,58px);line-height:1}.top.ch span{font-size:min(6.5vw,32px)}@keyframes tdrop{0%{margin-top:-90%;opacity:0}40%{opacity:1}80%{margin-top:4%}}
-.eater{position:absolute;left:66%;bottom:39%;height:40%;width:max-content;transform:translateX(-50%);z-index:33}.face{height:100%;width:auto;max-width:none;display:block}.eater.bite{animation:bite .3s 3}@keyframes bite{50%{translate:0 9%}}
-.fire{position:absolute;right:58%;top:50%;font-size:70px;line-height:1;opacity:0;transform-origin:100% 50%;pointer-events:none}.fire.on{animation:fire 2.6s}@keyframes fire{0%{opacity:0;transform:rotate(-90deg) scale(0)}12%{opacity:1}20%,60%{transform:rotate(-90deg) scale(var(--f))}40%,80%{opacity:1;transform:rotate(-84deg) scale(calc(var(--f)*1.25))}100%{opacity:0;transform:rotate(-90deg) scale(0)}}
+#sScene .bowl{position:absolute;left:62%;bottom:2%;width:50%;width:min(56cqw,56cqh);transform:translateX(-50%);z-index:35}#sScene .bw{width:100%;display:block}#sScene .tops{position:absolute;inset:0}
+#sScene .top{position:absolute;width:29%;transform:translate(-50%,-50%);animation:tdrop .7s}#sScene .top img{width:100%;display:block}#sScene .top span{font-size:min(12vw,58px);line-height:1}#sScene .top.ch span{font-size:min(6.5vw,32px)}@keyframes tdrop{0%{margin-top:-90%;opacity:0}40%{opacity:1}80%{margin-top:4%}}
+#sScene .eater{position:absolute;left:66%;bottom:39%;height:40%;width:max-content;transform:translateX(-50%);z-index:33}#sScene .face{height:100%;width:auto;max-width:none;display:block}#sScene .eater.bite{animation:bite .3s 3}@keyframes bite{50%{translate:0 9%}}
+#sScene .fire{position:absolute;right:58%;top:50%;font-size:70px;line-height:1;opacity:0;transform-origin:100% 50%;pointer-events:none}#sScene .fire.on{animation:fire 2.6s}@keyframes fire{0%{opacity:0;transform:rotate(-90deg) scale(0)}12%{opacity:1}20%,60%{transform:rotate(-90deg) scale(var(--f))}40%,80%{opacity:1;transform:rotate(-84deg) scale(calc(var(--f)*1.25))}100%{opacity:0;transform:rotate(-90deg) scale(0)}}
 @media (orientation:landscape) and (max-height:520px){#garden.on{flex-direction:row}.gstage{height:100%}.gui{width:46%;max-height:100%}}
 </style>
 </head>

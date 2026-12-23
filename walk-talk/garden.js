@@ -6,8 +6,8 @@
 const G = { on: false, run: 0, T: null };
 const G_NEED = {      // 聽到這些字 → 花園發生什麼事（含常見的辨識誤聽）
   water: /\b(?:water|waters|watering|rain|rainy|drink|walter)\b/, sun: /\b(?:sun|sunny|sunlight|sunshine|light|son)\b/, love: /\b(?:love|loves|hug|hugs|care|heart)\b/ };
-const G_COLOR = { red: /\b(?:red|read|rad)\b/, orange: /\boranges?\b/, yellow: /\byellow\b/, blue: /\b(?:blue|blew)\b/, purple: /\b(?:purple|violet)\b/,
-  pink: /\b(?:pink|pinky|pick)\b/, white: /\b(?:white|why|wide)\b/, rainbow: /\b(?:rainbow|rainbows|colorful|every colou?r|all colou?rs|all)\b/ };
+const G_COLOR = { red: /\b(?:red|read|rad|led)\b/, orange: /\boranges?\b/, yellow: /\byellow\b/, blue: /\b(?:blue|blew)\b/, purple: /\b(?:purple|violet)\b/,
+  pink: /\b(?:pink|pinky|pick)\b/, white: /\b(?:white|why|wide)\b/, rainbow: /\b(?:rainbow|rain bow|rainbows|colorful|every colou?r|all colou?rs|all)\b/ };
 const G_NUM = [, /\b(?:1|one|won|a flower)\b/, /\b(?:2|two|to|too)\b/, /\b(?:3|three|tree|free)\b/, /\b(?:4|four|for)\b/, /\b(?:5|five)\b/, /\b(?:6|six|sick)\b/, /\b(?:7|seven)\b/, /\b(?:8|eight|ate)\b/, /\b(?:9|nine)\b/, /\b(?:10|ten|tan)\b/];
 const G_ACT = { jump: /\bjump(?:s|ing)?\b/, dance: /\bdanc(?:e|es|ing)\b/, run: /\b(?:runs?|running|ran)\b/, fly: /\b(?:fly|flies|flying|fry)\b/, swim: /\bswim(?:s|ming)?\b/, sing: /\b(?:sings?|singing|song)\b/,
   sleep: /\b(?:sleeps?|sleeping|sleepy)\b/, eat: /\b(?:eats?|eating|it's eating)\b/, spin: /\b(?:spin|spins|spinning|turn|turn around|roll)\b/, hide: /\b(?:hides?|hiding|hide and seek)\b/ };
@@ -18,17 +18,32 @@ const G_DOT = { red: '#e8483f', orange: '#f08a2c', yellow: '#f6c62f', blue: '#3f
 const G_SPOT = [[66, 19], [43, 33], [59, 34], [75, 33], [50, 19], [91, 34], [82, 19], [35, 34], [97, 20], [34, 20]];      // [左右 %, 高度 %]，前五個是一開始枯掉的花；最前面留給花精靈
 const G_ZH = { water: '水', sun: '陽光', love: '愛', red: '紅色', orange: '橘色', yellow: '黃色', blue: '藍色', purple: '紫色', pink: '粉紅色', white: '白色', rainbow: '彩虹色', jump: '跳', dance: '跳舞', run: '跑', fly: '飛', swim: '游泳', sing: '唱歌', sleep: '睡覺', eat: '吃東西', spin: '轉圈', hide: '躲起來', pizza: '披薩' };
 
+// 播一句；被來電或鎖定畫面打斷時不會永遠等下去
+function gPlay(src) {
+  let t, n = 0, last = -1;
+  const guard = new Promise(r => { t = setInterval(() => { const c = player.currentTime; n = player.paused || c === last ? n + 1 : 0; last = c; if (n >= 8) r(); }, 500); });
+  return Promise.race([play(src), guard]).finally(() => clearInterval(t));
+}
+// 去掉「不要的」：no red i want yellow → 只留 yellow
+const G_NEG = /\b(?:no|not|don't|can't|cannot|doesn't|isn't|without)(?: (?:very|so|too|want|like|need|it|a|an|the|any|more|some|to|say|be|by|go))* (?!i\b|i'm\b|just\b|and\b|but\b|know\b)\w+/g;
+const G_WEAK = new Set("had up left right pick pinky why wide blew both boss plain son said hoppy hungry code wendy con ache king queen crow clown boat bowl scar music bert fog dock duke toll high pig all high choose shot nite walter mat nap fry light".split(' '));
+// 說到哪些：照說的順序；有清楚的字時，不算只是「聽起來像」的字
+function gPick(re, h) {
+  const g = Object.keys(re).map(k => { const m = re[k].exec(h); return m && { k, i: m.index, weak: G_WEAK.has(m[0]) && m[0] !== k }; }).filter(Boolean).sort((a, b) => a.i - b.i);
+  return (g.some(x => !x.weak) ? g.filter(x => !x.weak) : g).map(x => x.k);
+}
 const gWait = ms => new Promise(r => setTimeout(r, ms));
 const gSave = () => (save.garden = save.garden || { sprites: {}, plays: 0 });
 
 /* ---------- 開始、離開 ---------- */
 async function openGarden(sid) {
   play('audio/sys_go.mp3');                                   // 點擊當下先播一次，iPhone 之後才准自動播音
-  $('home').classList.remove('on'); $('garden').classList.add('on');
-  G.on = true; G.run++; G.sid = sid; G.game = sid === 's2' ? null : STN[sid]; G.pre = G.game ? `x_${sid}_` : 'g_';
+  $('home').classList.remove('on'); $('garden').classList.add('on'); $('gUi').hidden = true; $('gEnd').hidden = true;
+  G.on = true; const run = ++G.run; G.sid = sid; G.game = sid === 's2' ? null : STN[sid]; G.pre = G.game ? `x_${sid}_` : 'g_';
   $('hub').classList.remove('on');
-  try { G.TT = G.TT || { s2: await (await fetch('garden.json')).json(), ...await (await fetch('stations.json')).json() }; G.T = G.TT[sid]; } catch (e) { toast('📶 花園沒有載入成功，請再試一次。'); return closeGarden(); }
-  if (G.on) startGarden();
+  try { G.TT = G.TT || { s2: await (await fetch('garden.json')).json(), ...await (await fetch('stations.json')).json() }; } catch (e) { if (!gLive(run)) return; toast('📶 花園沒有載入成功，請再試一次。'); return closeGarden(); }
+  if (!gLive(run)) return;                                    // 等資料時已經換到別站
+  G.T = G.TT[sid]; startGarden();
 }
 function closeGarden() {
   G.on = false; G.run++; gStop(); player.pause();
@@ -47,7 +62,7 @@ function startGarden() {
 const gLive = run => G.on && G.run === run;
 
 /* ---------- 農夫說話、作答區 ---------- */
-function gLine(id) { const [en, zh] = G.T.ben[id]; $('gEn').textContent = en; $('gZh').textContent = zh; G.last = `audio/${G.pre}${id}.mp3`; return play(G.last); }
+function gLine(id) { if (!G.T.ben[id]) { console.error('沒有這句台詞', G.sid, id); return Promise.resolve(); } const [en, zh] = G.T.ben[id]; $('gEn').textContent = en; $('gZh').textContent = zh; G.last = `audio/${G.pre}${id}.mp3`; return gPlay(G.last); }
 async function gAsk(id) {
   const run = G.run; G.busy = false; G.tries = 0; gUi();
   await gLine(id); if (!gLive(run)) return;
@@ -62,7 +77,7 @@ function gUi() {
   if (G.game) return sUi();
   $('gCh').innerHTML = list.map(k => `<button data-k="${k}" ${G.busy ? 'disabled' : ''}>${G.step === 'color' ? `<i style="background:${G_DOT[k]}"></i>` : `<i class="e">${G_ICON[k] || k}</i>`}<b>${G.step === 'many' ? G.T.num[k] : k}</b>${G_ZH[k] ? `<small>${G_ZH[k]}</small>` : ''}</button>`).join('');
   $('gCh').querySelectorAll('button').forEach(b => b.onclick = () => gAnswer(b.dataset.k, true));
-  $('gFin').hidden = !(G.step === 'act' && G.acts > 0);
+  $('gFin').hidden = !(G.step === 'act' && G.acts > 0); $('gFin').textContent = '🎉 完成 Finish';
 }
 function gDone() { if (G.game) return sGoals(); $('gGoal').innerHTML = [['💧', G.water], ['☀️', G.sun], ['🎨', G.colors.length], ['🔢', G.n], ['🧚', G.acts]].map(([e, ok]) => `<i class="${ok ? 'ok' : ''}">${e}</i>`).join(''); }
 
@@ -92,8 +107,8 @@ function gStop() { if (sr) { const me = sr; sr = null; clearTimeout(me.timer); t
 // 把聽到的話變成動作；聽不懂傳 null
 function gParse(step, text) {
   if (G.game) return sParse(step, text);
-  const h = norm(text), pick = o => Object.keys(o).filter(k => o[k].test(h));
-  if (!h) return null;
+  const raw = norm(text), h = step === 'many' ? raw : raw.replace(G_NEG, ' '), pick = o => gPick(o, h);
+  if (!h.trim()) return null;
   if (step === 'need') {
     const got = pick(G_NEED); if (got.length) return got;
     const s = Object.keys(G_SILLY).sort((a, b) => b.length - a.length).find(k => new RegExp(`\\b${k}\\b`).test(h)); return s ? ['silly:' + s] : null;
@@ -102,13 +117,17 @@ function gParse(step, text) {
   if (step === 'act') { const got = pick(G_ACT); return got.length ? got.slice(0, 2) : null; }
   return gNum(h);
 }
-function gNum(h, noun = 'flowers?') {
-  if (/\b(?:many|a lot|lots|hundred|thousand|million|[1-9]\d+|eleven|twelve|\w+teen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)\b/.test(h) && !/\b10\b/.test(h)) return ['11'];
-  const w = h.replace(new RegExp(`\\b(?:i want|i'd like|want|please|${noun}|i|like)\\b`, 'g'), ' ');       // 「I want to…」的 to 常是贅字，先看有沒有別的數字
-  const ns = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].filter(k => G_NUM[k].test(w)), sure = ns.filter(k => !(k === 2 && !/\b(?:2|two)\b/.test(w)) && !(k === 4 && !/\b(?:4|four)\b/.test(w)));
-  const n = sure.length ? sure[sure.length - 1] : ns[ns.length - 1];
-  return n ? ['' + n] : new RegExp(`\\ba (?:${noun})\\b`).test(h) ? ['1'] : null;
+const G_NUMW = 'zero one two three four five six seven eight nine ten'.split(' ');
+function gNum(h, noun = 'flowers?') {                       // 以最後說的清楚數字為準（five no two → 2）；沒有才猜聽起來像的字
+  if (/\b(?:more than|over) (?:10|ten)\b|\b(?:hundred|thousand|million|1[1-9]|[2-9]\d|\d{3,}|eleven|twelve|\w+teen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)\b/.test(h)) return ['11'];
+  const sure = [...h.matchAll(/\b(?:10|[1-9]|one|two|three|four|five|six|seven|eight|nine|ten)\b/g)].pop();
+  if (sure) return ['' + (+sure[0] || G_NUMW.indexOf(sure[0]))];
+  if (/\b(?:many|a lot|lots)\b/.test(h) && !/\bhow many\b/.test(h)) return ['11'];
+  const w = h.replace(new RegExp(`\\b(?:i want|i'd like|want|please|how many|${noun}|i|like)\\b`, 'g'), ' '), k = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].filter(n => G_NUM[n].test(w)).pop();
+  return k ? ['' + k] : new RegExp(`\\ban? (?:${noun})\\b`).test(h) ? ['1'] : null;
 }
+// 說兩種顏色時的示範句：I want red and yellow flowers.
+const gMix = ks => ks.length < 2 ? 'c_' + ks[0] : 'c_' + Object.keys(G_COLOR).filter(c => ks.includes(c)).join('_');
 function gJudge(me) {
   for (const t of me.heard) { const a = gParse(G.step, t); if (a) { $('gHeard').textContent = '👂 我聽到：' + t; return gDo(a); } }
   if (/not-allowed|language-not-supported/.test(me.err)) srOff = '🎤 不能使用麥克風，點圖片也可以玩。';
@@ -127,7 +146,7 @@ async function gDo(keys) {
   if (G.game) return sDo(keys);
   const run = G.run, live = () => gLive(run), step = G.step; G.busy = true; ding(true);
   const heard = $('gHeard').textContent; gUi(); $('gHeard').textContent = heard;
-  const me = async id => { const t = G.T.me[id]; if (t) { $('gTip').textContent = '💬 ' + t[0]; await play(`audio/${G.pre}me_${id}.mp3`); } return live(); };
+  const me = async id => { const t = G.T.me[id]; if (t) { $('gTip').textContent = '💬 ' + t[0]; await gPlay(`audio/${G.pre}me_${id}.mp3`); } return live(); };
   if (step === 'need') {
     if (keys[0].startsWith('silly:')) {
       gDrop(G_SILLY[keys[0].slice(6)]); gShake(); await gLine('silly'); if (live()) { G.busy = false; gUi(); } return;
@@ -143,7 +162,7 @@ async function gDo(keys) {
   }
   if (step === 'color') {
     G.colors = keys; gBloom(0); gDone();
-    if (!await me('c_' + (keys.length > 1 ? 'mix' : keys[0]))) return;
+    if (!await me(gMix(keys))) return;
     await gLine(keys.length > 1 ? 'c_mix' : 'c_' + keys[0]); if (!live()) return;
     G.step = 'many'; return gAsk('q3');
   }

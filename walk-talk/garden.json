@@ -211,9 +211,6 @@
   "c_rainbow": [
    "I want rainbow flowers."
   ],
-  "c_mix": [
-   "I want two colors."
-  ],
   "c_red": [
    "I want red flowers."
   ],
@@ -294,6 +291,69 @@
   ],
   "a_hide": [
    "It can hide."
+  ],
+  "c_red_orange": [
+   "I want red and orange flowers."
+  ],
+  "c_red_yellow": [
+   "I want red and yellow flowers."
+  ],
+  "c_red_blue": [
+   "I want red and blue flowers."
+  ],
+  "c_red_purple": [
+   "I want red and purple flowers."
+  ],
+  "c_red_pink": [
+   "I want red and pink flowers."
+  ],
+  "c_red_white": [
+   "I want red and white flowers."
+  ],
+  "c_orange_yellow": [
+   "I want orange and yellow flowers."
+  ],
+  "c_orange_blue": [
+   "I want orange and blue flowers."
+  ],
+  "c_orange_purple": [
+   "I want orange and purple flowers."
+  ],
+  "c_orange_pink": [
+   "I want orange and pink flowers."
+  ],
+  "c_orange_white": [
+   "I want orange and white flowers."
+  ],
+  "c_yellow_blue": [
+   "I want yellow and blue flowers."
+  ],
+  "c_yellow_purple": [
+   "I want yellow and purple flowers."
+  ],
+  "c_yellow_pink": [
+   "I want yellow and pink flowers."
+  ],
+  "c_yellow_white": [
+   "I want yellow and white flowers."
+  ],
+  "c_blue_purple": [
+   "I want blue and purple flowers."
+  ],
+  "c_blue_pink": [
+   "I want blue and pink flowers."
+  ],
+  "c_blue_white": [
+   "I want blue and white flowers."
+  ],
+  "c_purple_pink": [
+   "I want purple and pink flowers."
+  ],
+  "c_purple_white": [
+   "I want purple and white flowers."
+  ],
+  "c_pink_white": [
+   "I want pink and white flowers."
   ]
  }
 }

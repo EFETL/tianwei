@@ -77,7 +77,7 @@
   },
   "tip": {
    "pack": "旅行要帶什麼？說三樣，可以一樣一樣說。",
-   "ride": "說一種交通工具，它就會開過來！",
+   "ride": "說一種交通工具，它就會出現！",
    "drive": "你來指揮！可以說 go、stop、fast…"
   },
   "hint": {
@@ -132,8 +132,12 @@
     "出發！告訴它要做什麼！"
    ],
    "more_drive": [
-    "What's next?",
-    "接下來呢？"
+    "What's next? Stop? Jump? Fly?",
+    "接下來呢？停下來？跳？還是飛？"
+   ],
+   "silly_drive": [
+    "Ha ha! It can't do that! Tell it what to do!",
+    "哈哈！它不會那個！告訴它要做什麼！"
    ],
    "end": [
     "What a great trip! See you again!",
@@ -192,7 +196,7 @@
     "掉頭！咻！"
    ],
    "r_back": [
-    "Oh! We are going back!",
+    "Oh! We are going backward!",
     "喔！我們在倒退！"
    ],
    "r_jump": [
@@ -244,8 +248,68 @@
    "night": [
     "It's night."
    ],
-   "c_mix": [
-    "I want two colors."
+   "c_red_orange": [
+    "I want red and orange lanterns."
+   ],
+   "c_red_yellow": [
+    "I want red and yellow lanterns."
+   ],
+   "c_red_blue": [
+    "I want red and blue lanterns."
+   ],
+   "c_red_purple": [
+    "I want red and purple lanterns."
+   ],
+   "c_red_pink": [
+    "I want red and pink lanterns."
+   ],
+   "c_red_white": [
+    "I want red and white lanterns."
+   ],
+   "c_orange_yellow": [
+    "I want orange and yellow lanterns."
+   ],
+   "c_orange_blue": [
+    "I want orange and blue lanterns."
+   ],
+   "c_orange_purple": [
+    "I want orange and purple lanterns."
+   ],
+   "c_orange_pink": [
+    "I want orange and pink lanterns."
+   ],
+   "c_orange_white": [
+    "I want orange and white lanterns."
+   ],
+   "c_yellow_blue": [
+    "I want yellow and blue lanterns."
+   ],
+   "c_yellow_purple": [
+    "I want yellow and purple lanterns."
+   ],
+   "c_yellow_pink": [
+    "I want yellow and pink lanterns."
+   ],
+   "c_yellow_white": [
+    "I want yellow and white lanterns."
+   ],
+   "c_blue_purple": [
+    "I want blue and purple lanterns."
+   ],
+   "c_blue_pink": [
+    "I want blue and pink lanterns."
+   ],
+   "c_blue_white": [
+    "I want blue and white lanterns."
+   ],
+   "c_purple_pink": [
+    "I want purple and pink lanterns."
+   ],
+   "c_purple_white": [
+    "I want purple and white lanterns."
+   ],
+   "c_pink_white": [
+    "I want pink and white lanterns."
    ],
    "c_red": [
     "I want red lanterns."
@@ -329,12 +393,12 @@
   ],
   "ben": {
    "q_time": [
-    "Hello, my friend! Is it morning or night? You choose!",
-    "哈囉，小朋友！現在是早上還是晚上？你來決定！"
+    "Hello, my friend! Is it morning, afternoon, or night? You choose!",
+    "哈囉，小朋友！現在是早上、下午還是晚上？你來決定！"
    ],
    "silly_time": [
-    "Ha ha! That sounds good! But is it morning or night?",
-    "哈哈！聽起來不錯！不過現在是早上還是晚上？"
+    "Ha ha! But is it morning, afternoon, or night?",
+    "哈哈！不過現在是早上、下午還是晚上？"
    ],
    "r_morning": [
     "Good morning! The sky is pretty!",
@@ -346,7 +410,7 @@
    ],
    "r_evening": [
     "Good evening! The sky is orange!",
-    "晚上好！天空變橘色了！"
+    "傍晚囉！天空變橘色了！"
    ],
    "r_night": [
     "It's night! I can see the stars!",
@@ -357,28 +421,32 @@
     "我們來做燈籠！你想要什麼顏色？"
    ],
    "silly_color": [
-    "Ha ha! Yummy! But what color do you want?",
-    "哈哈！好吃！不過你想要什麼顏色？"
+    "Ha ha! That's not a color! What color do you want?",
+    "哈哈！那不是顏色！你想要什麼顏色？"
    ],
    "q_many": [
     "How many lanterns do you want?",
     "你想要幾個燈籠？"
+   ],
+   "silly_many": [
+    "Ha ha! How many lanterns do you want?",
+    "哈哈！你想要幾個燈籠？"
    ],
    "many": [
     "Wow! So many! Let's make ten!",
     "哇！好多！我們來做十個！"
    ],
    "q_weather": [
-    "Now make some weather! How's the weather?",
-    "現在來變天氣！天氣怎麼樣？"
+    "Now you can change the weather! How's the weather?",
+    "現在換你改變天氣！天氣怎麼樣？"
    ],
    "more_weather": [
     "How's the weather now?",
     "現在天氣怎麼樣？"
    ],
    "silly_weather": [
-    "Ha ha! It's not raining that! How's the weather?",
-    "哈哈！天上不會下那個！天氣怎麼樣？"
+    "Ha ha! That's not the weather! How's the weather?",
+    "哈哈！那不是天氣！天氣怎麼樣？"
    ],
    "r_sunny": [
     "It's sunny! I need my hat!",
@@ -603,12 +671,12 @@
   ],
   "ben": {
    "q_size": [
-    "Hello! This is my cactus. Do you want it big or small?",
-    "哈囉！這是我的仙人掌。你要它大大的還是小小的？"
+    "Hello! This is my cactus. Do you want it big, small, tall, or short?",
+    "哈囉！這是我的仙人掌。你要它變大、變小、變高還是變矮？"
    ],
    "silly_size": [
-    "Ha ha! It doesn't eat that! Big or small?",
-    "哈哈！它不吃那個！要大還是要小？"
+    "Ha ha! Big, small, tall, or short?",
+    "哈哈！要大、要小、要高，還是要矮？"
    ],
    "r_big": [
     "Wow! It's so big!",
@@ -640,7 +708,7 @@
    ],
    "silly_wear": [
     "Ha ha! It can't wear that! What does it want to wear?",
-    "哈哈！那個它不能穿！它想穿戴什麼？"
+    "哈哈！那個它沒辦法戴！它想穿戴什麼？"
    ],
    "r_hat": [
     "A hat! It looks great!",
@@ -838,16 +906,16 @@
     "嗨！我的朋友躲起來了！你可以叫他們出來嗎？"
    ],
    "more_find": [
-    "You found it! Who else is hiding?",
-    "你找到了！還有誰躲著？"
+    "You found it! Call another friend!",
+    "你找到了！再叫一個朋友出來！"
    ],
    "again_find": [
-    "It's here now! Who else is hiding?",
-    "牠已經出來了！還有誰躲著？"
+    "It's here now! Call another friend!",
+    "牠已經出來了！再叫一個朋友出來！"
    ],
    "silly_find": [
-    "Ha ha! It's not here today! Who is hiding?",
-    "哈哈！牠今天不在這裡！是誰躲起來了？"
+    "Ha ha! It's not here today! Call another friend!",
+    "哈哈！牠今天不在這裡！再叫一個朋友出來！"
    ],
    "q_act": [
     "They want to play! What can they do?",
@@ -921,7 +989,7 @@
     "I want some beef."
    ],
    "fish": [
-    "I want a fish."
+    "I want some fish."
    ],
    "corn": [
     "I want some corn."
@@ -1058,8 +1126,8 @@
     "很辣喔！小心！"
    ],
    "h_3": [
-    "Fire! Fire! Drink some water!",
-    "噴火了！快喝水！"
+    "Wow! It's so hot! Drink some water!",
+    "哇！好辣好辣！快喝水！"
    ],
    "q_taste": [
     "How is it?",

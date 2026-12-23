@@ -34,6 +34,7 @@ const isReal = () => save.mode === 'real';
 function lvSave(id) { const v = save.levels[id] = save.levels[id] || {}; v.done = v.done || {}; v.words = v.words || {}; v.real = v.real || {}; v.steps = v.steps || 0; v.pos = v.pos || null; return v; }
 function persist() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch (e) { if (!persist.warned) { persist.warned = true; toast('⚠️ 這個瀏覽器不能存進度，關掉後星星會不見。請不要用無痕模式。'); } } }
 
+addEventListener('storage', e => { if (e.key === SAVE_KEY && e.newValue && document.hidden) loadSave(); });      // 別的分頁存了新進度，在背景的這頁跟著更新
 function loadImg(src) { return new Promise(r => { const i = new Image(); i.onload = () => r(i); i.onerror = () => r(null); i.src = src; IMG[src] = i; }); }
 
 /* ---------- 聲音 ---------- */

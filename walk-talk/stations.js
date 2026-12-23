@@ -30,7 +30,7 @@ const STN = {
     init() { G.v = { sp: 0, dir: 1 }; const a = G.anim = q$('.strip').animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-50%)' }], { duration: 15000, iterations: Infinity }); a.currentTime = 15e6 + 1500; a.pause(); },
     steps: {
       pack: { list: ['map', 'water', 'hat', 'camera', 'umbrella', 'sandwich', 'shoes', 'bag'], need: 3, max: 3, next: 'ride', icon: k => emo({ map: '🗺️', water: '💧', hat: '👒', camera: '📷', umbrella: '☂️', sandwich: '🥪', shoes: '👟', bag: '🎒' }[k]),
-        re: rx({ map: 'maps?|mat|nap', water: 'waters?|walter|drinks?', hat: 'hats?|caps?|had', camera: 'cameras?|phone', umbrella: 'umbrellas?', sandwich: 'sandwich|sandwiches|lunch|snacks?|food', shoes: 'shoes?|sneakers', bag: 'bags?|backpack' }),
+        re: rx({ map: 'maps?|mat|nap', water: 'waters?|walter|drinks?', hat: 'hats?|caps?|had', camera: 'cameras?|phone', umbrella: 'umbrellas?', sandwich: 'sandwich|sandwiches|lunch|snacks?|food', shoes: 'shoes?|sneakers|choose', bag: 'bags?|backpack' }),
         run(k) { const d = document.createElement('span'); d.className = 'it'; d.textContent = { map: '🗺️', water: '💧', hat: '👒', camera: '📷', umbrella: '☂️', sandwich: '🥪', shoes: '👟', bag: '🎒' }[k]; q$('.items').append(d); } },
       ride: { list: ['bike', 'car', 'bus', 'train', 'boat', 'plane', 'scooter', 'balloon'], next: 'drive', icon: k => pic('ride_' + k), me: k => 'r_' + k, line: k => 'r_' + k,
         re: rx({ bike: 'bikes?|bicycles?|cycle', car: 'cars?|taxi', bus: 'bus|buses|boss', train: 'trains?|mrt', boat: 'boats?|ships?|both', plane: 'planes?|airplanes?|plain', scooter: 'scooters?|motorcycles?|motorbikes?', balloon: 'balloons?|hot air' }),
@@ -38,7 +38,8 @@ const STN = {
         run(k) { q$('.items').classList.add('gone'); const r = q$('.ride'); r.hidden = false; r.querySelector('img').src = X('ride_' + k); again(r, 'in'); sAdd(k); } },
       drive: { list: ['go', 'stop', 'fast', 'slow', 'turn', 'back', 'jump', 'fly'], repeat: true, max: 3, line: k => 'r_' + k, icon: k => emo({ go: '🟢', stop: '✋', fast: '💨', slow: '🐢', turn: '↩️', back: '⏪', jump: '⬆️', fly: '🪽' }[k]),
         re: rx({ go: 'go|goes|going|let\'s go|start', stop: 'stop|stops|stopped|red light', fast: 'fast|faster|quick|quickly|hurry', slow: 'slow|slowly|slower|so low', turn: 'turn|turns|around|left|right', back: 'back|backwards?', jump: 'jump|jumps|jumping|hop', fly: 'fly|flies|flying|fry|up' }),
-        prune: (g, h) => /\bdon't go\b/.test(h) ? ['stop'] : g.some(k => /fast|slow|back/.test(k)) ? g.filter(k => k !== 'go') : g,
+        neg: h => /\bdon't (?:go|move)\b/.test(h) ? ['stop'] : /\bdon't stop\b/.test(h) ? ['go'] : null,
+        prune: g => g.some(k => /fast|slow|back/.test(k)) ? g.filter(k => k !== 'go') : g,
         enter() { q$('.snpc').classList.add('away'); },
         run(k) {
           const v = G.v, r = q$('.ride'), im = r.querySelector('img');
@@ -56,7 +57,7 @@ const STN = {
     scene: () => `<img class="sbg" src="${X('s3_bg')}" alt=""><div class="arc"></div><div class="tint"></div><div class="stars">${Array.from({ length: 22 }, (_, i) => `<i style="left:${(i * 37) % 97}%;top:${(i * 23) % 36}%;animation-delay:${i % 5 * .4}s">✦</i>`).join('')}</div><div class="lans"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 12Q50 21 100 12M0 30Q50 39 100 30"/></svg>${S_LAN.map(([x, y], i) => `<img class="lan" hidden data-i="${i}" style="left:${x}%;top:${y}%;animation-delay:${-i * .37}s" alt="">`).join('')}</div><div class="wea"></div>${npc('s3')}`,
     steps: {
       time: { list: ['morning', 'afternoon', 'evening', 'night'], next: 'color', line: k => 'r_' + k, icon: k => emo({ morning: '🌅', afternoon: '🌞', evening: '🌇', night: '🌙' }[k]),
-        re: rx({ morning: 'morning|mornings|mourning', afternoon: 'afternoon|noon|day', evening: 'evening|sunset', night: 'night|nights|knight|tonight|dark|moon' }), run: k => sTime(k) },
+        re: rx({ morning: 'morning|mornings|mourning', afternoon: 'afternoon|noon|day', evening: 'evening|sunset', night: 'night|nights|nite|knight|tonight|dark|moon' }), run: k => sTime(k) },
       color: { list: Object.keys(G_COLOR), re: G_COLOR, max: 2, next: 'many', color: true, run(ks) { G.colors = ks; sLan(0); } },
       many: { num: true, noun: 'lanterns?|lantern|lights?|lamps?', next: 'weather', count(i) { sLan(i); } },
       weather: { list: ['sunny', 'rainy', 'cloudy', 'windy', 'snowy', 'hot', 'cold', 'rainbow'], repeat: true, max: 2, line: k => 'r_' + k, icon: k => emo(S_WEA[k]),
@@ -70,15 +71,15 @@ const STN = {
     scene: () => `<img class="sbg" src="${X('s4_bg')}" alt="">${npc('s4')}<div class="cac"><img class="pot" alt="" hidden><div class="cb z-mid"><div class="cm"><img class="cf" src="${X('cac_happy')}" alt=""></div></div></div>`,
     steps: {
       size: { list: ['big', 'small', 'tall', 'short'], next: 'color', line: k => 'r_' + k, icon: k => emo({ big: '🐘', small: '🐜', tall: '🦒', short: '🐢' }[k]), run: k => sSize(k),
-        re: rx({ big: 'big|bigger|large|huge|pig|giant', small: 'small|smaller|little|tiny|mini', tall: 'tall|taller|high|toll', short: 'short|shorter' }) },
+        re: rx({ big: 'big|bigger|large|huge|pig|giant', small: 'small|smaller|little|tiny|mini', tall: 'tall|taller|high|toll', short: 'short|shorter|shot' }) },
       color: { list: Object.keys(G_COLOR), re: G_COLOR, max: 1, next: 'wear', color: true, run([c]) { const p = q$('.pot'); p.src = X('pot_' + c); p.hidden = false; q$('.cac').classList.add('potted'); again(p, 'plop'); } },
       wear: { list: ['hat', 'crown', 'bow', 'glasses', 'scarf', 'headphones'], max: 3, next: 'feel', line: k => 'r_' + k, icon: k => pic('wear_' + k), run: k => sWear(k),
         silly: { shoes: '👟', shoe: '👟', socks: '🧦', pants: '👖', dress: '👗', shirt: '👕', 't shirt': '👕', skirt: '👗', gloves: '🧤', watch: '⌚' },
-        re: rx({ hat: 'hats?|caps?|had', crown: 'crowns?|king|queen|crow', bow: 'bow|bows|bow tie|ribbon|boat|bowl', glasses: 'glasses|glass|sunglasses', scarf: 'scarf|scarves|scar', headphones: 'headphones?|head phones?|earphones?|music' }) },
+        re: rx({ hat: 'hats?|caps?|had', crown: 'crowns?|king|queen|crow|clown', bow: 'bow|bows|bow tie|ribbon|boat|bowl', glasses: 'glasses|glass|sunglasses', scarf: 'scarf|scarves|scar', headphones: 'headphones?|head phones?|earphones?|music' }) },
       feel: { list: ['happy', 'sad', 'angry', 'sleepy', 'surprised', 'silly', 'scared', 'shy'], repeat: true, max: 2, line: k => 'r_' + k, icon: k => pic('cac_' + k),
-        re: rx({ happy: 'happy|happily|hoppy|good|great|fine|smile|smiling', sad: 'sad|said|cry|crying|unhappy', angry: 'angry|mad|hungry', sleepy: 'sleepy|sleep|sleeping|tired', surprised: 'surprised?|surprise|wow', silly: 'silly|funny|crazy|happy face', scared: 'scared|afraid|scary', shy: 'shy|shine',
+        re: rx({ happy: 'happy|happily|hoppy|good|great|fine|smile|smiling', sad: 'sad|said|cry|crying|unhappy', angry: 'angry|mad|hungry', sleepy: 'sleepy|sleep|sleeping|tired', surprised: 'surprised?|surprise|wow', silly: 'silly|funny|crazy', scared: 'scared|afraid|scary', shy: 'shy|shine',
           big: 'big', small: 'small', tall: 'tall', short: 'short', hat: 'hat', crown: 'crown', bow: 'bow', glasses: 'glasses', scarf: 'scarf', headphones: 'headphones' }),
-        prune: (g, h) => /\bnot (?:very |so )?(?:happy|good)\b/.test(h) ? ['sad'] : g,
+        neg: h => /\bnot (?:very |so |too )?(?:happy|good)\b/.test(h) ? ['sad'] : /\bnot (?:very |so |too )?(?:sad|angry)\b/.test(h) ? ['happy'] : null,
         run(k) {
           if (S_SIZE[k]) return sSize(k); if (S_WEAR[k]) return sWear(k);
           q$('.cf').src = X('cac_' + k); q$('.cm').className = 'cm'; void q$('.cm').offsetWidth; q$('.cm').classList.add('f-' + k); sAdd(k);
@@ -96,7 +97,7 @@ const STN = {
         re2(k) { const p = q$(`.pet[data-k="${k}"] img`); p.className = ''; void p.offsetWidth; p.className = 'a-jump'; } },
       act: { list: Object.keys(G_ACT), re: G_ACT, repeat: true, max: 2, next: 'photo', me: k => 'a_' + k, line: k => 'r_' + k, icon: k => emo(G_ICON[k]), fin: /\b(?:photos?|pictures?|cheese|camera)\b/, finLabel: '📸 拍照 Take a picture',
         enter() { q$('.eyes').innerHTML = ''; },
-        run(k) { qa$('.pet img').forEach((p, i) => setTimeout(() => { if (!p.isConnected) return; p.className = ''; void p.offsetWidth; p.className = 'a-' + k; }, i * 110)); const fx = { sing: '🎵', sleep: '💤', eat: '🍎', fly: '✨', swim: '💦', dance: '🎶' }[k]; if (fx) gBurst(fx, 7); } },
+        run(k) { qa$('.pet img').forEach((p, i) => setTimeout(() => { if (!p.isConnected || G.step !== 'act') return; p.className = ''; void p.offsetWidth; p.className = 'a-' + k; }, i * 110)); const fx = { sing: '🎵', sleep: '💤', eat: '🍎', fly: '✨', swim: '💦', dance: '🎶' }[k]; if (fx) gBurst(fx, 7); } },
       photo: { list: ['cheese'], any: 'cheese', re: rx({ cheese: 'cheese' }), icon: () => emo('🧀'), last: true,
         run() { qa$('.pet img').forEach(p => p.className = ''); again(q$('.flash'), 'on'); $('gStage').classList.add('shot'); } } } },
 
@@ -112,7 +113,7 @@ const STN = {
         after(n) { const t = n === 0 ? 0 : n < 4 ? 1 : n < 8 ? 2 : 3; q$('.face').src = X(t > 1 ? 'face_hot' : 'face_yummy'); if (n) sFire(n); return 'h_' + t; } },
       taste: { list: ['yummy', 'hot', 'sour', 'sweet', 'cold', 'salty', 'yucky'], repeat: true, max: 2, me: k => 't_' + k, line: k => 'r_' + k, icon: k => pic('face_' + k),
         re: rx({ yummy: 'yummy|delicious|good|great|nice|tasty|love it|like it|wow', hot: 'hot|spicy|fire', sour: 'sour|sower|sauer', sweet: 'sweets?|suite', cold: 'cold|cool|ice|icy', salty: 'salty|salt', yucky: 'yucky|yuck|bad|terrible|awful|gross|strange|weird' }),
-        prune: (g, h) => /\b(?:not (?:very |so )?(?:good|yummy|nice|delicious)|don't like)\b/.test(h) ? ['yucky'] : g,
+        neg: h => /\b(?:not (?:very |so |too )?(?:good|yummy|nice|delicious)|don't like)\b/.test(h) ? ['yucky'] : /\bnot (?:very |so |too )?(?:hot|spicy|yucky|bad|sour|salty)\b/.test(h) ? ['yummy'] : null,
         run(k) { q$('.face').src = X('face_' + k); again(q$('.eater'), 'bite'); q$('.fire').textContent = ''; if (k === 'hot') sFire(4); else gBurst({ yummy: '❤️', sour: '🍋', sweet: '🍬', cold: '❄️', salty: '🧂', yucky: '💫' }[k], 8); } } } }
 };
 const S_WEA = { sunny: '☀️', rainy: '🌧️', cloudy: '☁️', windy: '🍃', snowy: '❄️', hot: '🥵', cold: '🥶', rainbow: '🌈' };
@@ -137,6 +138,7 @@ function sSize(k) { const c = q$('.cb'); c.className = 'cb z-' + k; again(q$('.c
 function sWear(k) { const o = q$('.w-' + k); if (o) return again(o, 'plop'); if (/hat|crown/.test(k)) qa$('.w-hat,.w-crown').forEach(e => e.remove()); const i = document.createElement('img'); i.className = `wr0 w-${k} plop`; i.src = X('wear_' + k); i.alt = ''; q$('.cm').append(i); }
 function sTop(html, chili) {
   const t = q$('.tops'), n = t.children.length, d = document.createElement('div'), [x, y] = chili ? [24 + Math.random() * 50, 18 + Math.random() * 28] : S_TOP[n % S_TOP.length];
+  while (t.children.length > 14) t.firstChild.remove();
   d.className = 'top' + (chili ? ' ch' : ''); d.style.cssText = `left:${x}%;top:${y}%`; d.innerHTML = html; t.append(d); again(q$('.bw'), 'plop');
 }
 function sFire(n) { const f = q$('.fire'); f.textContent = '🔥'; f.style.setProperty('--f', .35 + n * .17); again(f, 'on'); }
@@ -161,26 +163,28 @@ function sUi() {
 function sParse(step, text) {
   const st = G.game.steps[step], h = norm(text); if (!h) return null;
   if (st.fin && G.acts && st.fin.test(h)) return ['fin'];
-  if (st.num) { if (st.zero && /\b(?:0|zero|no|none|don't)\b/.test(h) && !/\b(?:[1-9]|10)\b/.test(h)) return ['0']; const n = gNum(h, st.noun); if (n) return n; }
+  if (st.num) { const n = /\b(?:don't|do not) know\b/.test(h) ? null : gNum(h.replace(/\b(?:no|not|don't want)(?: any)? (?:chil\w*|peppers?|spicy|hot)\b/g, 'zero'), st.noun); if (n) return n; if (st.zero && !/\bknow\b/.test(h) && /\b(?:0|zero|no|not|none|don't (?:want|like))\b/.test(h)) return ['0']; }
   else {
-    let got = Object.keys(st.re).map(k => [k, h.search(st.re[k])]).filter(x => x[1] >= 0).sort((a, b) => a[1] - b[1]).map(x => x[0]);      // 照說的順序
+    const neg = st.neg && st.neg(h); if (neg) return neg;
+    let got = gPick(st.re, h.replace(G_NEG, ' '));
     if (st.color && got.includes('rainbow')) return ['rainbow'];
     if (st.color && st.max > 1 && got.length > 2) return ['rainbow'];
+    if (!got.length && st.any) return [st.any];
     if (st.prune) got = st.prune(got, h);
     if (got.length) return got.slice(0, st.max || 1);
   }
   for (const k in st.odd || {}) if (st.odd[k][0].test(h)) return ['silly:' + k];
   const all = { ...G_SILLY, ...(st.silly || {}) }, s = Object.keys(all).sort((a, b) => b.length - a.length).find(k => new RegExp(`\\b${k}s?\\b`).test(h));
-  return s ? ['silly:' + s] : st.any ? [st.any] : null;
+  return s ? ['silly:' + s] : null;
 }
 async function sDo(keys) {
   const run = G.run, live = () => gLive(run), step = G.step, st = G.game.steps[step]; G.busy = true; ding(true);
   const heard = $('gHeard').textContent; gUi(); $('gHeard').textContent = heard;
-  const me = async id => { const t = G.T.me[id]; if (t) { $('gTip').textContent = '💬 ' + t[0]; await play(`audio/${G.pre}me_${id}.mp3`); } return live(); };
+  const me = async id => { const t = G.T.me[id]; if (t) { $('gTip').textContent = '💬 ' + t[0]; await gPlay(`audio/${G.pre}me_${id}.mp3`); } return live(); };
   if (keys[0] === 'fin') return sNext();
   if (keys[0].startsWith('silly:')) {
     const w = keys[0].slice(6), odd = (st.odd || {})[w], e = odd ? odd[1] : (st.silly || {})[w] || G_SILLY[w];
-    if (st.sillyIn) { sTop(`<span>${e}</span>`); G.got.push(keys[0]); } else { gDrop(e); gShake(); }
+    if (st.sillyIn) { sTop(`<span>${e}</span>`); if (!G.got.includes(keys[0])) G.got.push(keys[0]); } else { gDrop(e); gShake(); }
     const full = st.sillyIn && G.got.length >= st.need;
     await gLine(odd ? odd[2] : 'silly_' + step); if (!live()) return;
     if (full) { G.ok[step] = 1; return sNext(); }
@@ -196,15 +200,15 @@ async function sDo(keys) {
   }
   if (st.color) {
     st.run(keys); G.ok[step] = 1; sGoals();
-    if (!await me('c_' + (keys.length > 1 ? 'mix' : keys[0]))) return;
+    if (!await me(gMix(keys))) return;
     await gLine('c_' + (keys.length > 1 ? 'mix' : keys[0])); if (!live()) return;
     return sNext();
   }
   const fresh = st.need ? keys.filter(k => !G.got.includes(k)) : keys;
   if (!fresh.length) { if (st.re2) st.re2(keys[0]); await gLine('again_' + step); if (live()) { G.busy = false; gUi(); } return; }
   for (const k of fresh) {
-    st.run(k); if (st.need) G.got.push(k); G.acts++;
-    if (!st.need || G.got.length >= st.need) G.ok[step] = 1; sGoals();
+    st.run(k); if (st.need) G.got.push(k); const main = !st.list || st.list.includes(k); if (main) G.acts++;      // 順便改大小、時間不算這一步完成
+    if (st.need ? G.got.length >= st.need : main) G.ok[step] = 1; sGoals();
     if (!await me(st.me ? st.me(k) : k)) return;
     if (st.line) { await gLine(st.line(k)); if (!live()) return; }
   }
