@@ -21,6 +21,7 @@ const S_ZH = { map: '地圖', water: '水', hat: '帽子', camera: '相機', umb
 const zhOf = k => S_ZH[k] || G_ZH[k] || '';
 const npc = n => `<img class="snpc" src="${nSrc(n, 'stand')}" alt="">`;
 const ANIMALS = { elephant: '🐘', lion: '🦁', tiger: '🐯', panda: '🐼', bear: '🐻', monkey: '🐵', pig: '🐷', cow: '🐮', horse: '🐴', sheep: '🐑', dinosaur: '🦖', snake: '🐍', turtle: '🐢', mouse: '🐭', penguin: '🐧', fox: '🦊', bee: '🐝' };
+const S_PACK = { money: '💰', wallet: '👛', sunscreen: '🧴', 'sun cream': '🧴', sunglasses: '🕶️', jacket: '🧥', coat: '🧥', raincoat: '🧥', clothes: '👕', tissue: '🧻', tissues: '🧻', 'toilet paper': '🧻', mask: '😷', medicine: '💊', 'first aid kit': '🩹', towel: '🧺', fruit: '🍎', 'power bank': '🔋', charger: '🔋', ticket: '🎫', key: '🔑', friend: '👫', family: '👨‍👩‍👧', notebook: '📓', pen: '🖊️', watch: '⌚', fan: '🪭', 'bug spray': '🦟', 'mosquito spray': '🦟', flashlight: '🔦', music: '🎵', guitar: '🎸', game: '🎮', chair: '🪑', tent: '⛺', blanket: '🧺', basket: '🧺', kite: '🪁' };
 
 const STN = {
   /* ---------- 遊客中心：出發去玩 ---------- */
@@ -29,7 +30,7 @@ const STN = {
     scene: () => `<div class="strip"><img src="${X('s1_bg')}" alt=""><img class="fl" src="${X('s1_bg')}" alt=""><img src="${X('s1_bg')}" alt=""><img class="fl" src="${X('s1_bg')}" alt=""></div>${npc('s1')}<div class="items"></div><div class="ride" hidden><div class="rj"><img alt=""></div></div>`,
     init() { G.v = { sp: 0, dir: 1 }; const a = G.anim = q$('.strip').animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-50%)' }], { duration: 15000, iterations: Infinity }); a.currentTime = 15e6 + 1500; a.pause(); },
     steps: {
-      pack: { list: ['map', 'water', 'hat', 'camera', 'umbrella', 'sandwich', 'shoes', 'bag'], need: 3, max: 3, next: 'ride', icon: k => emo({ map: '🗺️', water: '💧', hat: '👒', camera: '📷', umbrella: '☂️', sandwich: '🥪', shoes: '👟', bag: '🎒' }[k]),
+      pack: { list: ['map', 'water', 'hat', 'camera', 'umbrella', 'sandwich', 'shoes', 'bag'], need: 3, max: 3, next: 'ride', silly: { ...ANIMALS, ...S_PACK }, sillyIn: true, put(e) { const d = document.createElement('span'); d.className = 'it'; d.textContent = e; q$('.items').append(d); }, icon: k => emo({ map: '🗺️', water: '💧', hat: '👒', camera: '📷', umbrella: '☂️', sandwich: '🥪', shoes: '👟', bag: '🎒' }[k]),
         re: rx({ map: 'maps?|mat|nap', water: 'waters?|walter|drinks?', hat: 'hats?|caps?|had', camera: 'cameras?|phone', umbrella: 'umbrellas?', sandwich: 'sandwich|sandwiches|lunch|snacks?|food', shoes: 'shoes?|sneakers|choose', bag: 'bags?|backpack' }),
         run(k) { const d = document.createElement('span'); d.className = 'it'; d.textContent = { map: '🗺️', water: '💧', hat: '👒', camera: '📷', umbrella: '☂️', sandwich: '🥪', shoes: '👟', bag: '🎒' }[k]; q$('.items').append(d); } },
       ride: { list: ['bike', 'car', 'bus', 'train', 'boat', 'plane', 'scooter', 'balloon'], next: 'drive', icon: k => pic('ride_' + k), me: k => 'r_' + k, line: k => 'r_' + k,
@@ -106,7 +107,7 @@ const STN = {
     coll: ['egg', 'beef', 'fish', 'corn', 'tomato', 'mushroom', 'cheese', 'candy'], cimg: k => pic('food_' + k), unit: '種',
     scene: () => `<img class="sbg" src="${X('s6_bg')}" alt="">${npc('s6')}<div class="eater"><img class="face" src="${X('face_wait')}" alt=""><span class="fire"></span></div><div class="bowl"><img class="bw" src="${X('bowl')}" alt=""><div class="tops"></div></div>`,
     steps: {
-      food: { list: ['egg', 'beef', 'fish', 'corn', 'tomato', 'mushroom', 'cheese', 'candy'], need: 3, max: 3, next: 'hot', silly: { ...ANIMALS, monster: '👾', shoe: '👟', sock: '🧦', rock: '🪨', book: '📕', flower: '🌻', car: '🚗', ball: '⚽', soap: '🧼', poop: '💩', robot: '🤖' }, icon: k => pic('food_' + k), sillyIn: true,
+      food: { list: ['egg', 'beef', 'fish', 'corn', 'tomato', 'mushroom', 'cheese', 'candy'], need: 3, max: 3, next: 'hot', silly: { ...ANIMALS, monster: '👾', shoe: '👟', sock: '🧦', rock: '🪨', book: '📕', flower: '🌻', car: '🚗', ball: '⚽', soap: '🧼', poop: '💩', robot: '🤖' }, icon: k => pic('food_' + k), sillyIn: true, put(e) { sTop(`<span>${e}</span>`); },
         re: rx({ egg: 'eggs?|ache', beef: 'beef|meat|meet|steak|pork', fish: 'fish|fishes', corn: 'corns?|con', tomato: 'tomato|tomatoes|tomatos', mushroom: 'mushrooms?|mushroom', cheese: 'cheese|cheeses', candy: 'candy|candies' }),
         run(k) { sTop(`<img src="${X('food_' + k)}" alt="">`); sAdd(k); }, re2(k) { sTop(`<img src="${X('food_' + k)}" alt="">`); } },
       hot: { num: true, zero: true, noun: 'chil(?:i|ies|lies|li|e|es|is)|chilly|peppers?|hot', next: 'taste', emoji: '🌶️', count() { sTop('<span>🌶️</span>', true); },
@@ -182,13 +183,18 @@ async function sDo(keys) {
   const heard = $('gHeard').textContent; gUi(); $('gHeard').textContent = heard;
   const me = async id => { const x = gTx('me', id); if (x) { $('gTip').textContent = '💬 ' + x[0][0]; await gPlay(x[1]); } return live(); };
   if (keys[0] === 'fin') return sNext();
+  if (keys[0] === 'gift') {                                    // 不在清單上的東西，也收下
+    st.put('🎁'); G.got.push('gift' + G.got.length); fPose('laugh');
+    if (G.got.length >= st.need) { G.ok[step] = 1; sGoals(); await gWait(700); if (live()) sNext(); return; }
+    return gAsk('more_' + step);
+  }
   if (keys[0].startsWith('silly:')) {
     const w = keys[0].slice(6), odd = (st.odd || {})[w], e = odd ? odd[1] : (st.silly || {})[w] || G_SILLY[w];
-    if (st.sillyIn) { sTop(`<span>${e}</span>`); if (!G.got.includes(keys[0])) G.got.push(keys[0]); } else fHead(e); if (st.sillyIn) { fPose('laugh'); fBoing(); }
+    if (st.sillyIn) { st.put(e); if (!G.got.includes(keys[0])) G.got.push(keys[0]); } else fHead(e); if (st.sillyIn) { fPose('laugh'); fBoing(); }
     const full = st.sillyIn && G.got.length >= st.need;
     const mon = full && G.sid === 's6' && G.got.every(x => /^silly/.test(x));
-    await gLine(mon ? fShow('monster') : odd ? odd[2] : 'silly_' + step); if (!live()) return;
-    if (full) { G.ok[step] = 1; return sNext(); }
+    await gLine(mon ? fShow('monster') : odd ? odd[2] : full && step === 'pack' ? '' : step === 'pack' ? 'more_pack' : 'silly_' + step); if (!live()) return;
+    if (full) { G.ok[step] = 1; sGoals(); return sNext(); }
     G.busy = false; gUi(); return;
   }
   if (st.num) {

@@ -38,7 +38,8 @@ function gTx(grp, id) {
   const own = G.L && G.L[grp][id], m = grp === 'me' ? 'me_' : '', t = own || G.T[grp][id];
   return t && [t, own ? `audio/y_${G.lv}_${G.sid}_${m}${id}.mp3` : `audio/${G.pre}${m}${id}.mp3`];
 }
-const gTipOf = step => { const f = G.L && G.L.frame[step]; return f ? `說一個單字也可以。挑戰整句：${f}` : G.T.tip[step]; };
+const gCnt = step => { const st = G.game && G.game.steps[step]; return st && st.need ? `🎯 ${Math.min(G.got.length, st.need)}／${st.need}　` : ''; };
+const gTipOf = step => gCnt(step) + gTip0(step), gTip0 = step => { const f = G.L && G.L.frame[step]; return f ? `說一個單字也可以。挑戰整句：${f}` : G.T.tip[step]; };
 // 說出整句：多一個獎勵（沒說整句也一樣過關）
 const G_FULL = { e1: 3, e2: 4, j1: 6, hs: 8, ad: 5 };
 function gStar(text) {
@@ -72,7 +73,7 @@ function startGarden() {
 const gLive = run => G.on && G.run === run;
 
 /* ---------- 農夫說話、作答區 ---------- */
-function gLine(id) { const x = gTx('ben', id); if (!x) { console.error('沒有這句台詞', G.sid, id); return Promise.resolve(); } const run = G.run, [en, zh] = x[0]; $('gEn').textContent = en; $('gZh').textContent = zh; fPose(fPoseOf(id) || fRest()); G.last = x[1]; return gPlay(G.last).then(() => { if (gLive(run) && /^(?:silly|again)/.test(id)) fPose(fRest()); }); }
+function gLine(id) { if (!id) return gWait(700); const x = gTx('ben', id); if (!x) { console.error('沒有這句台詞', G.sid, id); return Promise.resolve(); } const run = G.run, [en, zh] = x[0]; $('gEn').textContent = en; $('gZh').textContent = zh; fPose(fPoseOf(id) || fRest()); G.last = x[1]; return gPlay(G.last).then(() => { if (gLive(run) && /^(?:silly|again)/.test(id)) fPose(fRest()); }); }
 async function gAsk(id) {
   const run = G.run; G.busy = false; G.tries = 0; gUi();
   await gLine(id); if (!gLive(run)) return;
@@ -138,8 +139,39 @@ function gNum(h, noun = 'flowers?') {                       // 以最後說的�
 }
 // 說兩種顏色時的示範句：I want red and yellow flowers.
 const gMix = ks => ks.length < 2 ? 'c_' + ks[0] : 'c_' + Object.keys(G_COLOR).filter(c => ks.includes(c)).join('_');
+// 說得合理、只是不在清單上，也算數（2026-12-24）：三個字以上馬上算；只說一兩個字，第二次就算
+// 「不知道」、請對方再說一次、把題目念回來，不算
+const gQ = () => norm($('gEn').textContent).split(' ');
+function gReal(text) {
+  const h = norm(text), w = h.split(' '), q = new Set(gQ());
+  if (!/[a-z]{2}/.test(h)) return false;
+  if (w.length < 8 && /\b(?:don't know|dunno|no idea|not sure|pardon|excuse me|say (?:it|that) again|don't understand|what does)\b/.test(h)) return false;
+  if (w.length >= 3 && w.every(x => q.has(x))) return false;
+  const put = G.game && G.game.steps[G.step].put;              // 帶什麼、加什麼：只說一個東西也馬上算
+  return w.length >= 3 || G.tries >= 1 || !!put && w.some(x => x.length > 2 && !q.has(x) && !/^(?:yes|yeah|yep|nope|hello|hey|okay|what|why|how|who|and|the|you|umm?|uh|because|need|want|bring|like|please|sorry|thank|thanks|nothing|don't)$/.test(x));
+}
+// 要帶、要加的東西：直接收下。其他題目（顏色、交通工具…）畫面只有那幾種，就送一個還沒出現、孩子也沒說不要的
+function gGift(text) {
+  const st = G.game && G.game.steps[G.step];
+  if (st && st.put) return ['gift'];
+  if (st ? st.num : G.step === 'many') return ['' + (3 + Math.floor(Math.random() * 6))];
+  const re = st ? st.re : { need: G_NEED, color: G_COLOR, act: G_ACT }[G.step], h = norm(text);
+  const all = st ? st.list : G.step === 'need' ? ['water', 'sun'].filter(k => !G[k]) : Object.keys(re);
+  const a = all.filter(k => !(re[k] && re[k].test(h))), b = a.filter(k => !(G.got || []).includes(k) && k !== G.last1), c = b.length ? b : a.length ? a : all;
+  return [c[Math.floor(Math.random() * c.length)]];
+}
+async function gGive(text) {
+  const run = G.run, k = gGift(text), name = k[0] === 'gift' ? '' : /^\d/.test(k[0]) ? '：' + k[0] : `：${zhOf(k[0])} ${k[0]}`;
+  gStar(text); G.busy = true; gUi(); $('gHeard').textContent = '👂 我聽到：' + text; $('gTip').textContent = '👍 說得好！';
+  gBurst('🎁', 6); const d = document.createElement('b'); d.className = 'nbadge gift'; d.textContent = '🎁 送你' + (name || '一個禮物！'); $('gFx').append(d); setTimeout(() => d.remove(), 2400);
+  await gPlay('audio/sys_great.mp3'); if (!gLive(run)) return;
+  G.busy = false; return gDo(k);
+}
 function gJudge(me) {
-  for (const t of me.heard) { const a = gParse(G.step, t); if (a) { $('gHeard').textContent = '👂 我聽到：' + t; if (!/^(?:silly|fin)/.test(a[0])) gStar(t); return gDo(a); } }
+  for (const t of me.heard) { const a = gParse(G.step, t); if (a) {
+    if (/^silly/.test(a[0]) && !(G.game && G.game.steps[G.step].put) && (++G.tries >= 2 || norm(t).split(' ').length >= 6)) return gGive(t);      // 好笑的答案笑一次就好，再說就過關；說了完整的句子，馬上算
+    $('gHeard').textContent = '👂 我聽到：' + t; if (!/^(?:silly|fin)/.test(a[0])) gStar(t); return gDo(a); } }
+  if (me.heard[0] && gReal(me.heard[0])) return gGive(me.heard[0]);
   if (/not-allowed|language-not-supported/.test(me.err)) srOff = '🎤 不能使用麥克風，點圖片也可以玩。';
   const got = me.heard[0], net = me.err === 'network';
   if (++G.tries >= 2 || srOff || net || /^(audio-capture|start)$/.test(me.err)) G.pics = true;
