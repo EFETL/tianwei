@@ -181,10 +181,6 @@ h1 small{display:block;font-size:16px;color:#4b6b58;font-weight:600}
 #gEnd{text-align:center;font-size:17px}#gEnd>b{font-size:20px}#gEnd p{margin:8px 0}#gEnd .big{margin:4px}
 .gcol{display:grid;grid-template-columns:repeat(4,minmax(0,78px));justify-content:center;gap:4px 14px}.gcol img{width:100%}.gcol .q{filter:brightness(0);opacity:.16}
 /* 六站選單 */
-#hubList{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:12px}
-#hubList .cnt{white-space:nowrap}#hubList button{position:relative;height:232px;border-radius:20px;overflow:hidden;background-size:cover;background-position:50% 60%;box-shadow:0 3px 10px rgba(0,0,0,.14);text-align:left;padding:0}
-#hubList img{position:absolute;left:50%;top:8px;height:134px;transform:translateX(-50%)}
-#hubList span{position:absolute;left:0;right:0;bottom:0;background:var(--card);padding:7px 11px 9px}#hubList b{display:block;font-size:18px}#hubList small{display:block;font-size:13px;color:#5d6f63}
 /* 五站共用 */
 .gstage.st{container-type:size}
 .gstage.st .gbg,.gstage.st .gsun,.gstage.st .gcloud,.gstage.st #gBed,.gstage.st .gben,.gstage.st .gsprite{display:none!important}
@@ -263,8 +259,17 @@ h1 small{display:block;font-size:16px;color:#4b6b58;font-weight:600}
 #pickList button{display:flex;align-items:center;gap:14px;background:var(--card);border-radius:20px;padding:8px 18px;box-shadow:0 3px 10px rgba(0,0,0,.1);text-align:left}#pickList img{height:76px;width:66px;object-fit:contain}#pickList b{display:block;font-size:24px}#pickList small{font-size:15px;color:#5d6f63}
 #go{display:block;position:relative;width:100%;min-height:150px;text-align:left;padding:20px 128px 18px 20px;margin:12px 0 18px;border-radius:24px;border:4px solid var(--main2);background:linear-gradient(120deg,#fff1c2,#ffd9e4);box-shadow:0 5px 14px rgba(0,0,0,.16)}#go img{position:absolute;right:14px;bottom:12px;height:122px;animation:gobob 1.6s ease-in-out infinite}#go b{display:block;font-size:30px;line-height:1.25;color:#b23a1d}#go span{display:block;font-size:18px;font-weight:600;margin:4px 0}#go small{font-size:16px;color:#4b5b50}
 @keyframes gobob{50%{transform:translateY(-8px) rotate(4deg)}}@media (prefers-reduced-motion:reduce){#go img{animation:none}}
-.hor{font-size:18px;font-weight:700;margin:4px 0 10px}
-#hubList em{position:absolute;left:8px;top:8px;min-width:32px;height:32px;line-height:32px;border-radius:99px;background:var(--main2);text-align:center;font-style:normal;font-weight:700;font-size:16px}#hubList .now{outline:4px solid var(--main2)}#hubList .lock{filter:grayscale(.75) opacity(.7)}
+/* 首頁地圖 */
+#hmap{position:relative;width:100%;max-width:560px;margin:0 auto 18px;border-radius:24px;overflow:hidden;border:4px solid #fff;box-shadow:0 4px 14px rgba(0,0,0,.18)}#hmCv{display:block;width:100%}#hmPins{position:absolute;inset:0}
+#hmPins button{position:absolute;width:128px;margin-left:-64px;margin-top:-36px;display:flex;flex-direction:column;align-items:center;background:none;padding:0}
+#hmPins i{display:block;width:72px;height:72px;border-radius:50%;border:4px solid #fff;background-size:cover;background-position:50% 60%;overflow:hidden;box-shadow:0 3px 8px rgba(0,0,0,.3);text-align:center}#hmPins i img{height:104px;margin-top:4px}
+#hmPins em{position:absolute;left:18px;top:-6px;min-width:28px;height:28px;line-height:28px;border-radius:99px;background:var(--main2);font-style:normal;font-weight:700;font-size:15px;box-shadow:0 1px 4px rgba(0,0,0,.3)}
+#hmPins [data-s=s1] em{left:auto;right:18px}
+#hmPins span{margin-top:-8px;position:relative;background:var(--card);border-radius:12px;padding:3px 9px 4px;box-shadow:0 2px 6px rgba(0,0,0,.2);line-height:1.25;white-space:nowrap}#hmPins b{display:block;font-size:16px}#hmPins small{display:block;font-size:13px;color:#4b5b50}
+#hmPins .lock i{filter:grayscale(.8) opacity(.75)}#hmPins .lock span{opacity:.88}#hmPins .now i{border-color:var(--main2);animation:hmnow 1.4s ease-in-out infinite}@keyframes hmnow{50%{box-shadow:0 0 0 12px rgba(233,162,59,.45)}}
+#hmPins .me{position:absolute;z-index:10;translate:-50% -80%;display:flex;align-items:flex-end;pointer-events:none}#hmPins .me img{height:58px}#hmPins .me img+img{height:42px;margin-left:-8px}
+@media (min-width:900px){#home .wrap{max-width:1060px;display:grid;grid-template-columns:1fr auto;grid-template-rows:repeat(7,auto) 1fr;column-gap:28px;padding-bottom:24px}#home .wrap>*{grid-column:1}#hmap{grid-column:2!important;grid-row:1/9;width:min(500px,calc((100vh - 60px)*.5825));margin:0;align-self:start}}
+@media (prefers-reduced-motion:reduce){#hmPins .now i{animation:none}}
 .door .nodoor{display:none}.nbadge.full{top:20%}
 /* 更新提示 */
 .updbar{display:block;width:100%;background:#d6452b;color:#fff;border-radius:16px;padding:11px 14px;margin:0 0 12px;text-align:center;box-shadow:0 3px 10px rgba(0,0,0,.2)}.updbar[hidden]{display:none}.updbar b{display:block;font-size:19px}.updbar small{font-size:14px}
@@ -323,6 +328,7 @@ h1 small{display:block;font-size:16px;color:#4b6b58;font-weight:600}
       <h1>田尾散步說英語<small>Walk &amp; Talk in Tianwei</small></h1>
     </div>
     <button id="go"><img src="img/g_sprite_rainbow.webp" alt=""><b id="goT"></b><span>說英文，畫面就會變！</span><small id="goS"></small></button>
+    <div id="hmap" role="group" aria-label="六站地圖"><canvas id="hmCv" width="1000"></canvas><div id="hmPins"></div></div>
     <div class="mode nodoor" id="modeBox">
       <b>走路方式 How to walk</b>
       <div class="seg">
@@ -331,8 +337,6 @@ h1 small{display:block;font-size:16px;color:#4b6b58;font-weight:600}
       </div>
       <p id="modeNote"></p>
     </div>
-    <p class="hor">六站 Six stops</p>
-    <div id="hubList"></div>
     <p class="offline" id="offline" role="status"></p>
     <details class="how nodoor"><summary>怎麼玩 How to play</summary>
       1. 到一站，先玩「變變變」：按 🎤 說英文，畫面就會變。說一個單字也可以，說整句會有 🌟。<br>
@@ -400,6 +404,6 @@ h1 small{display:block;font-size:16px;color:#4b6b58;font-weight:600}
 <script src="fun.js?v=e16075c4"></script>
 <script src="walk.js?v=455fb790"></script>
 <script src="coin.js?v=d98243d4"></script>
-<script src="journey.js?v=59f4e077"></script>
+<script src="journey.js?v=cb49459a"></script>
 </body>
 </html>

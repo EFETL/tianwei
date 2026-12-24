@@ -27,8 +27,21 @@ function jHome() {
   $('lvPill').innerHTML = DOOR ? '👋 換下一位' : `${lv.name_zh}　<u>換年級</u>`;
   $('goT').textContent = talk ? `💬 和 ${jName(sid)} 聊聊` : n === 6 ? '▶ 再走一圈！' : n ? '▶ 繼續玩！' : '▶ 開始玩！';
   $('goS').textContent = `第 ${HUB.indexOf(sid) + 1} 站　${i.zh}・${i.title}`;
-  $('hubList').innerHTML = HUB.map((s, k) => { const i = hubInfo(s), ok = jOpen(s); return `<button data-s="${s}" class="${ok ? '' : 'lock'} ${s === sid && !DOOR ? 'now' : ''}" style="background-image:url(${i.bg})"><img src="img/npc_${s}.webp" alt=""><em>${jDone(s) ? '✓' : ok ? k + 1 : '🔒'}</em><span><b>${i.title}</b><small>${i.zh}</small>${DOOR ? '' : `<small class="cnt">⭐ ${i.n}/8　🎁 ${eggN(s)}/3</small>`}</span></button>`; }).join('');
-  $('hubList').querySelectorAll('button').forEach(b => b.onclick = () => jOpen(b.dataset.s) ? jPlay(b.dataset.s) : toast('🔒 先玩完前一站，就會打開喔！'));
+  homeMap(sid);
+}
+/* 首頁地圖：和走路時同一張田尾地圖，縮小到整條路線都看得到。走過的路變綠，小旅人站在往下一站的路上 */
+const HM = { y: 130, h: 2060 };                    // 只取地圖中有路線的那一段
+function homeMap(sid) {
+  if (!bg || LV !== jLv()) { LV = jLv(); buildBg(); }
+  const c = $('hmCv'), g = c.getContext('2d'), k = c.width / WORLD.w; c.height = HM.h * k;
+  g.setTransform(k, 0, 0, k, 0, -HM.y * k); g.drawImage(bg, 0, 0);
+  g.strokeStyle = '#3f9a6f'; g.lineWidth = 20; g.lineCap = 'round';
+  if (!DOOR) HUB.filter(jDone).forEach(s => { const [A, B] = legOf(jSt(s)); g.beginPath(); g.moveTo(A.x, A.y); g.lineTo(B.x, B.y); g.stroke(); });
+  const at = (x, y) => `left:${x / WORLD.w * 100}%;top:${(y - HM.y) / HM.h * 100}%`;
+  const [A, B] = legOf(jSt(sid)), f = sid === 's1' ? 0 : .5;      // 第一段路很短，站在起點才不會擋到站名
+  $('hmPins').innerHTML = HUB.map((s, n) => { const i = hubInfo(s), st = jSt(s), ok = jOpen(s); return `<button data-s="${s}" style="${at(st.x, st.y)};z-index:${9 - n}" class="${ok ? '' : 'lock'} ${s === sid && !DOOR ? 'now' : ''}"><i style="background-image:url(${i.bg})"><img src="img/npc_${s}.webp" alt=""></i><em>${jDone(s) ? '✓' : ok ? n + 1 : '🔒'}</em><span><b>${i.title}</b><small>${i.zh}${DOOR || !jPlayed(s) ? '' : ` ⭐${i.n} 🎁${eggN(s)}`}</small></span></button>`; }).join('')
+    + `<div class="me" style="${at(A.x + (B.x - A.x) * f, A.y + (B.y - A.y) * f)}"><img src="${CHAR.hero.img}" alt=""><img src="${CHAR.buddy.img}" alt=""></div>`;
+  $('hmPins').querySelectorAll('button').forEach(b => b.onclick = () => jOpen(b.dataset.s) ? jPlay(b.dataset.s) : toast('🔒 先玩完前一站，就會打開喔！'));
 }
 $('lvPill').onclick = () => DOOR ? doorReset() : jPick();
 $('go').onclick = () => {
