@@ -52,12 +52,13 @@ function tDraw() {
     <h2>${left ? `再走 <b>${left}</b> 步` : '到了！'}</h2><p>${left ? '→ ' : ''}${i.zh}・${i.title}</p>
     <div class="rb"><i style="width:${(1 - left / t.need) * 100}%"></i></div>
     <p class="td">👣 今天走了 <b>${t.n}</b> 步${t.laps ? `　🏅 走完 ${t.laps} 圈` : ''}${cFull() ? '<br>🌟 今天的走路金幣存滿囉！' : ''}</p>
-    ${Tour.msg ? `<p class="tmsg">⚠️ ${Tour.msg === 'denied' ? '沒有拿到「動作與方向」權限，所以不能計步。按「再試一次」，然後按「允許」。' : '這台裝置不能計步（請用手機），可以按「不走路，直接玩」。'}</p>` : ''}
-    ${left ? `${ok && Ped.got ? '<button class="big" id="tPk">🌙 放進口袋走</button>' : ''}${Tour.msg ? '<button class="big" id="tRe">🔁 再試一次</button>' : ''}<p class="tip">👀 眼睛看前面，到了會叫你</p>` : '<button class="big" id="tGo">🎤 開始玩</button>'}
-    <button class="ico" id="tSkip">🪑 不走路，直接玩</button>
-    <div class="tset">每站走幾步？ ${T_NEED.map(n => `<button class="ico ${n === t.need ? 'sel' : ''}" data-n="${n}">${n}</button>`).join('')}</div>`;
+    ${Tour.msg ? `<p class="tmsg">⚠️ ${Tour.msg === 'denied' ? Tour.deny > 1 ? '還是沒有拿到權限。iPhone 通常要把這個網頁（或 App）整個關掉再打開，才會再問一次。現在想玩，就按「不走路，直接玩」。' : '沒有拿到「動作與方向」權限，所以不能計步。按「再問我一次」，然後按「允許」。' : '這台裝置不能計步（請用手機）。按「不走路，直接玩」就可以玩。'}</p>` : ''}
+    ${left ? `${ok && Ped.got ? '<button class="big" id="tPk">🌙 放進口袋走</button>' : ''}${Tour.msg === 'denied' && !(Tour.deny > 1) ? '<button class="big" id="tRe">🔁 再問我一次</button>' : ''}<p class="tip">👀 眼睛看前面，到了會叫你</p>` : '<button class="big" id="tGo">🎤 開始玩</button>'}
+    <button class="${Tour.msg ? 'big' : 'ico'}" id="tSkip">🪑 ${Tour.msg ? '不走路，直接玩' : '這一站不走路，直接玩'}</button>
+    <div class="tset" ${left ? '' : 'hidden'}>每站走幾步？ ${T_NEED.map(n => `<button class="ico ${n === t.need ? 'sel' : ''}" data-n="${n}">${n}</button>`).join('')}</div>`;
+  if (Tour.phase === 'rest') tRest();                          // 「先不要走」之後重畫，「繼續走」還要在
   const on = (id, f) => { if ($(id)) $(id).onclick = f; };
-  on('tPk', openPocket); on('tGo', tArrive); on('tRe', () => { Tour.msg = null; stopPed(); startPed(); tDraw(); }); on('tSkip', () => { const sid = J.sid; leaveTour(); jPlay(sid); });
+  if (Tour.phase !== 'rest') on('tPk', openPocket); on('tGo', tArrive); on('tRe', () => { Tour.msg = null; stopPed(); startPed(); tDraw(); }); on('tSkip', () => { const sid = J.sid; if (Tour.msg) { save.mode = 'screen'; persist(); toast('已改成「螢幕上走」，回首頁可以改回來'); } leaveTour(); jPlay(sid); });
   $('tourBody').querySelectorAll('[data-n]').forEach(b => b.onclick = () => { const t = tSave(); t.need = +b.dataset.n; t.got = Math.min(t.got, t.need - 1); persist(); tDraw(); });
 }
 function tStep(n) {
@@ -78,7 +79,7 @@ function tNext(lap) {
   persist(); safeAsk('go', tWalk, () => { Tour.phase = 'rest'; tDraw(); tRest(); });
 }
 function tWalk() { Tour.phase = 'walk'; startPed(); play('audio/sys_go_real.mp3'); tDraw(); }
-function tRest() { const b = $('tPk') || document.createElement('button'); b.className = 'big'; b.textContent = '👟 繼續走'; b.onclick = () => safeAsk('go', tWalk, () => { tDraw(); tRest(); }); if (!b.isConnected) $('tourBody').querySelector('.rb').after(b); }
+function tRest() { const b = $('tPk') || document.createElement('button'); b.id = 'tPk'; b.className = 'big'; b.textContent = '👟 繼續走'; b.onclick = () => safeAsk('go', tWalk, () => { tDraw(); tRest(); }); if (!b.isConnected) $('tourBody').querySelector('.rb').after(b); }
 function tDone(n) {
   $('tourBody').innerHTML = `<div class="tw win">${HUB.map(s => `<img src="${nSrc(s, { s2: 'dance', s3: 'wow' }[s] || 'cheer')}" alt="">`).join('')}</div><h2>🎉 走完一圈了！</h2><p>You did it! 這一圈走了 <b>${n}</b> 步</p><p class="td">👣 今天走了 <b>${tSave().n}</b> 步</p><p class="tip">💧 休息一下，喝口水</p>
     <button class="big" id="tAgain">👟 再走一圈</button> <button class="ico" id="tHome">回首頁</button>`;

@@ -285,7 +285,7 @@ function stopPed() {
 }
 function onMotion(e) {
   const a = e.accelerationIncludingGravity; if (!a || a.x == null) return;
-  if (!Ped.got) { Ped.got = true; Ped.msg = null; updReal(); }
+  if (!Ped.got) { Ped.got = true; Ped.msg = null; if (Tour.msg === 'nosensor') Tour.msg = null; updReal(); }
   const m = Math.hypot(a.x, a.y, a.z);
   Ped.base += (m - Ped.base) * 0.02;     // 慢慢跟著重力
   Ped.sm += (m - Ped.sm) * 0.35;         // 平滑一下
@@ -304,7 +304,7 @@ function onMotion(e) {
 }
 function realStep(n = 1) { if (walking()) tStep(n); }
 function updReal() { updPocket(); if (Tour.on && Tour.phase === 'walk') tDraw(); }
-function realMsg(kind) { Ped.msg = Tour.msg = kind; updReal(); }
+function realMsg(kind) { Ped.msg = Tour.msg = kind; if (kind === 'denied') Tour.deny = (Tour.deny || 0) + 1; updReal(); }      // deny：這次開啟後被拒絕幾次
 function setMode(m) {
   save.mode = m; persist();
   if (m !== 'real') stopPed(); else askMotion();      // 首頁先問權限，出發才開始計步
@@ -472,14 +472,15 @@ const norm = s => s.toLowerCase().replace(/[’‘]/g, "'").replace(/[^a-z0-9' ]
 // 是非題常見的其他說法（沒說 yes/no 也算回答到）
 const SOFT = "maybe|probably|definitely|absolutely|of course|a little|a bit|a lot|only|just|once|sometimes|never|not|don't|can't|won't|didn't|haven't|sounds good|sorry|nothing|how much|can i|could you|let me";
 const answered = (t, heard) => !!matched(t, heard);
-function matched(t, heard) {          // 傳回答對的那一句，畫面就顯示那一句
+function matched(t, heard, loose) {      // loose：第二次說，只要有說到東西就算
+  heard = heard.filter(x => !norm(x) || norm(x).replace(G_DUN, ' ').trim());      // 只說「不知道」不算          // 傳回答對的那一句，畫面就顯示那一句
   const say = norm(t.say).split(' '), q = new Set(say);
   return heard.find(raw => {
-    const h = norm(raw);
+    const h = norm(raw).replace(G_DUN, ' ').replace(/\s+/g, ' ').trim();
     const w = h.split(' ');
     if (!h || !/[a-z0-9]/.test(h) || (!t.echoOk && w.length >= 3 && w.length >= say.length * .7 && w.every(x => q.has(x)))) return false;      // 只是把題目念回來（或收到喇叭的聲音）
-    // 只說「不知道」不算；後面有說出理由（六個字以上）就算
-    const x = w.length >= 6 ? h.replace(/\b(?:don't know|no idea)\b/g, '') : h;
+    if (loose && gClean(h).split(' ').some(y => y.length > 1 && !G_FILL.test(y))) return true;
+    const x = h;
     return t.any ? !new RegExp(`\\b(?:${t.no})\\b`).test(x) : new RegExp(`\\b(?:${t.ok}${/^yes\|/.test(t.ok) ? '|' + SOFT : ''})\\b`).test(h);
   });
 }
@@ -507,7 +508,7 @@ function listen() {
   b.classList.add('live'); b.textContent = '👂 我在聽…說完按這裡'; $('panel').classList.add('recording'); $('heard').textContent = '';
   const done = me.done = () => {
     if (sr !== me) return;
-    clearTimeout(me.timer); sr = null;
+    clearTimeout(me.timer); clearTimeout(me.quiet); sr = null;
     $('panel').classList.remove('recording'); b.classList.remove('live'); b.textContent = '🎤 再說一次';
     if (D === me.talk && D.i === me.i && !D.answered) judge(me);
   };
@@ -515,18 +516,25 @@ function listen() {
     const all = [...e.results], n = Math.max(...all.map(x => x.length));
     me.heard = Array.from({ length: n }, (_, k) => joinParts(all.map(x => (x[k] || x[0]).transcript))).filter(Boolean);
     if (sr === me) $('heard').textContent = me.heard[0] ? '👂 ' + me.heard[0] : '';
+    if (r.continuous) quiet(7000);                               // 說完 7 秒沒有再說，就當作說完了
   };
+  const quiet = ms => { clearTimeout(me.quiet); me.quiet = setTimeout(() => { if (sr === me && !me.stopping) listen(); }, ms); };
+  if (r.continuous) {
+    quiet(12000);                                                // 12 秒都沒聽到聲音：不要一直等，請他再說一次
+    r.onspeechstart = () => { if (sr === me) clearTimeout(me.quiet); };      // 正在說話就不算時間（最長還是 30 秒）
+    r.onspeechend = () => { if (sr === me && !me.stopping) quiet(5000); };
+  }
   r.onerror = e => { me.err = e.error; };
   r.onend = done;
   me.timer = setTimeout(() => { try { r.stop(); } catch (e) {} setTimeout(() => { try { r.abort(); } catch (e) {} done(); }, 1500); }, r.continuous ? 30000 : 9000);   // 有些手機不會自己結束
   try { r.start(); } catch (e) { me.err = 'start'; done(); }
 }
-function stopListen() { if (!sr) return; const me = sr; sr = null; clearTimeout(me.timer); try { me.r.abort(); } catch (e) {} $('panel').classList.remove('recording'); const b = $('mic'); if (b) { b.classList.remove('live'); b.textContent = '🎤 再說一次'; } }
+function stopListen() { if (!sr) return; const me = sr; sr = null; clearTimeout(me.timer); clearTimeout(me.quiet); try { me.r.abort(); } catch (e) {} $('panel').classList.remove('recording'); const b = $('mic'); if (b) { b.classList.remove('live'); b.textContent = '🎤 再說一次'; } }
 function judge(me) {
   const t = D.st.turns[D.i], st = D.st, i = D.i, talk = D;
   const same = () => D === talk && D.i === i;
-  const hit = matched(t, me.heard), said = norm(hit || '').split(' ').filter(Boolean).length;
-  if (hit && said < (LV.min || 1) && !D.short) {      // 答到了但太短：鼓勵多說一點，只問一次，再說就過關
+  const first = matched(t, me.heard), hit = first || (D.tries >= 1 && matched(t, me.heard, true)), said = norm(hit || '').split(' ').filter(Boolean).length;
+  if (first && said < (LV.min || 1) && !D.short) {      // 答到了但太短：鼓勵多說一點，只問一次，再說就過關
     D.short = true; showStarter();
     $('heard').textContent = '👂 我聽到：' + hit;
     $('tip').textContent = '👍 聽懂了！再多說一點點，' + LV.tip;
@@ -557,6 +565,7 @@ function judge(me) {
 }
 function showStarter() { $('starter').textContent = D.st.turns[D.i].start || ''; }
 function help() {
+  stopListen();
   if (!$('starter').textContent) { showStarter(); $('tip').textContent = '💡 ' + D.st.turns[D.i].hint; }
   else showChoices('選一個你想說的，再跟著說。');
 }
@@ -570,6 +579,7 @@ function setupRec() {
     player.pause();
     const me = rec = { on: true }, chunks = [], talk = D;
     b.textContent = '⏳ 準備麥克風'; $('panel').classList.add('recording');
+    me.timer = setTimeout(() => endRec(me, false), 15000);      // 權限視窗一直沒人按：不要永遠等
     try {
       me.stream = await navigator.mediaDevices.getUserMedia({ audio: true });
       if (!me.on) return me.stream.getTracks().forEach(t => t.stop());   // 等權限時已換題或關閉
@@ -583,7 +593,7 @@ function setupRec() {
         const p = $('playMe'); p.hidden = false; p.onclick = () => play(url); play(url);
       };
       me.mr.start(); b.classList.add('live'); b.textContent = '⏹ 說完按這裡';
-      me.timer = setTimeout(() => endRec(me, true), 6000);
+      clearTimeout(me.timer); me.timer = setTimeout(() => endRec(me, true), 6000);
     } catch (e) {
       if (!me.on) return;
       endRec(me, false); b.hidden = true;
@@ -623,8 +633,14 @@ document.querySelectorAll('#modeBox [data-m]').forEach(b => b.onclick = () => se
 async function setupOffline() {
   const el = $('offline'), sw = navigator.serviceWorker;
   if (!sw || location.protocol === 'file:') { el.textContent = '📶 這個瀏覽器不能存離線教材，請連著網路使用。'; return; }
-  const fail = () => { el.innerHTML = '⚠️ 離線教材沒有下載成功，現在要連著網路才能用。 <button class="ico" id="offRetry">🔁 再試一次</button>'; $('offRetry').onclick = setupOffline; };
-  const ready = () => { el.textContent = '✅ 離線教材已準備好，沒有網路也能用。'; };
+  let failed = false;
+  const fail = () => {
+    if (failed) return; failed = true;                         // 同一次下載只算一次
+    const n = setupOffline.n = (setupOffline.n || 0) + 1;
+    el.innerHTML = (n > 1 ? `⚠️ 還是沒有下載成功（試了 ${n} 次）。連著網路就能玩，不用等它。想下載請換 Wi-Fi，或清出一點手機空間。` : '⚠️ 離線教材沒有下載成功。連著網路還是可以玩！') + ' <button class="ico" id="offRetry">🔁 重新下載</button>';
+    $('offRetry').onclick = () => { el.textContent = '⏳ 重新下載中，請稍等…'; setTimeout(setupOffline, 400); };
+  };
+  const ready = () => { setupOffline.n = 0; el.textContent = '✅ 離線教材已準備好，沒有網路也能用。'; };
   // 更新提示放在首頁最上面。按下當時才找最新的一版
   const offerUpdate = w => {
     ready(); J.upd = w; if (DOOR) return doorUpd();      // 門口版沒有人按：等到沒人玩時自己換新版
@@ -658,14 +674,18 @@ async function setupOffline() {
       document.addEventListener('visibilitychange', check); addEventListener('online', check); addEventListener('pageshow', check); if (DOOR) setInterval(check, 1800000);
     }
   } catch (e) {
-    if (await sw.getRegistration().catch(() => null)) ready(); else fail();
+    const g = await sw.getRegistration().catch(() => null); if (g && g.active) ready(); else fail();
   }
 }
 
 /* ---------- 開始 ---------- */
 (async function init() {
   loadSave();
-  DATA = await (await fetch('levels.json', { cache: 'no-cache' })).json();
+  try { DATA = await (await fetch('levels.json', { cache: 'no-cache' })).json(); if (!DATA.levels) throw Error('levels'); }
+  catch (e) {                                                  // 第一次開就斷線：不要一片空白
+    $('pick').classList.add('on'); $('pickList').innerHTML = '<p style="font-size:20px;line-height:1.7">📶 教材沒有載入成功。<br>請連上網路，再按下面的按鈕。</p><button class="big" id="reB">🔁 重新載入</button>';
+    $('reB').onclick = () => location.reload(); return;
+  }
   if (document.readyState === 'loading') await new Promise(r => addEventListener('DOMContentLoaded', r, { once: true }));      // 後面的程式檔（journey.js 等）都載入了才開始
   await Promise.all([CHAR.hero.img, CHAR.buddy.img, ...CHAR.sprites, ...new Set(DATA.levels.flatMap(l => l.stations.map(st => CHAR.npc(st))))].map(loadImg));
   if (DOOR) doorStart(); else jHome();

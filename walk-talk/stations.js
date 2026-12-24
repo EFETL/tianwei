@@ -34,13 +34,11 @@ const STN = {
         re: rx({ map: 'maps?|mat|nap', water: 'waters?|walter|drinks?', hat: 'hats?|caps?|had', camera: 'cameras?|phone', umbrella: 'umbrellas?', sandwich: 'sandwich|sandwiches|lunch|snacks?|food', shoes: 'shoes?|sneakers|choose', bag: 'bags?|backpack' }),
         run(k) { const d = document.createElement('span'); d.className = 'it'; d.textContent = { map: '🗺️', water: '💧', hat: '👒', camera: '📷', umbrella: '☂️', sandwich: '🥪', shoes: '👟', bag: '🎒' }[k]; q$('.items').append(d); } },
       ride: { list: ['bike', 'car', 'bus', 'train', 'boat', 'plane', 'scooter', 'balloon'], next: 'drive', icon: k => pic('ride_' + k), me: k => 'r_' + k, line: k => 'r_' + k,
-        re: rx({ bike: 'bikes?|bicycles?|cycle', car: 'cars?|taxi', bus: 'bus|buses|boss', train: 'trains?|mrt', boat: 'boats?|ships?|both', plane: 'planes?|airplanes?|plain', scooter: 'scooters?|motorcycles?|motorbikes?', balloon: 'balloons?|hot air' }),
+        re: rx({ bike: 'bikes?|bicycles?|cycle', car: 'cars?|taxi|uber|drives?|driving', bus: 'bus|buses|boss', train: 'trains?|mrt', boat: 'boats?|ships?|both', plane: 'planes?|airplanes?|plain', scooter: 'scooters?|motorcycles?|motorbikes?', balloon: 'balloons?|hot air' }),
         odd: { walk: [/\b(?:walk|walking|foot|feet|run)\b/, '👟', 'walk'] }, silly: { ...ANIMALS, rocket: '🚀', dragon: '🐉' },
         run(k) { q$('.items').classList.add('gone'); const r = q$('.ride'); r.hidden = false; r.querySelector('img').src = X('ride_' + k); again(r, 'in'); sAdd(k); } },
       drive: { list: ['go', 'stop', 'fast', 'slow', 'turn', 'back', 'jump', 'fly'], repeat: true, max: 3, line: k => 'r_' + k, icon: k => emo({ go: '🟢', stop: '✋', fast: '💨', slow: '🐢', turn: '↩️', back: '⏪', jump: '⬆️', fly: '🪽' }[k]),
         re: rx({ go: 'go|goes|going|let\'s go|start', stop: 'stop|stops|stopped|red light', fast: 'fast|faster|quick|quickly|hurry', slow: 'slow|slowly|slower|so low', turn: 'turn|turns|around|left|right', back: 'back|backwards?', jump: 'jump|jumps|jumping|hop', fly: 'fly|flies|flying|fry|up' }),
-        neg: h => /\bdon't (?:go|move)\b/.test(h) ? ['stop'] : /\bdon't stop\b/.test(h) ? ['go'] : null,
-        prune: g => g.some(k => /fast|slow|back/.test(k)) ? g.filter(k => k !== 'go') : g,
         enter() { q$('.snpc').remove(); const d = document.createElement('div'); d.className = 'nbub'; d.innerHTML = `<img src="${nSrc('s1', 'stand')}" alt="">`; $('sScene').append(d); },
         run(k) {
           $('sScene').classList.remove('space'); const v = G.v, r = q$('.ride'), im = r.querySelector('img');
@@ -78,7 +76,7 @@ const STN = {
         silly: { shoes: '👟', shoe: '👟', socks: '🧦', pants: '👖', dress: '👗', shirt: '👕', 't shirt': '👕', skirt: '👗', gloves: '🧤', watch: '⌚' },
         re: rx({ hat: 'hats?|caps?|had', crown: 'crowns?|king|queen|crow|clown', bow: 'bow|bows|bow tie|ribbon|boat|bowl', glasses: 'glasses|glass|sunglasses', scarf: 'scarf|scarves|scar', headphones: 'headphones?|head phones?|earphones?|music' }) },
       feel: { list: ['happy', 'sad', 'angry', 'sleepy', 'surprised', 'silly', 'scared', 'shy'], repeat: true, max: 2, line: k => 'r_' + k, icon: k => pic('cac_' + k),
-        re: rx({ happy: 'happy|happily|hoppy|good|great|fine|smile|smiling', sad: 'sad|said|cry|crying|unhappy', angry: 'angry|mad|hungry', sleepy: 'sleepy|sleep|sleeping|tired', surprised: 'surprised?|surprise|wow', silly: 'silly|funny|crazy', scared: 'scared|afraid|scary', shy: 'shy|shine',
+        re: rx({ happy: 'happy|happily|hoppy|good|great|fine|okay|ok|so so|excited|glad|smile|smiling', sad: 'sad|said|bored|lonely|cry|crying|unhappy', angry: 'angry|mad|hungry', sleepy: 'sleepy|sleep|sleeping|tired', surprised: 'surprised?|surprise|wow', silly: 'silly|funny|crazy', scared: 'scared|afraid|scary', shy: 'shy|shine',
           big: 'big', small: 'small', tall: 'tall', short: 'short', hat: 'hat', crown: 'crown', bow: 'bow', glasses: 'glasses', scarf: 'scarf', headphones: 'headphones' }),
         neg: h => /\bnot (?:very |so |too )?(?:happy|good)\b/.test(h) ? ['sad'] : /\bnot (?:very |so |too )?(?:sad|angry)\b/.test(h) ? ['happy'] : null,
         run(k) {
@@ -107,13 +105,13 @@ const STN = {
     coll: ['egg', 'beef', 'fish', 'corn', 'tomato', 'mushroom', 'cheese', 'candy'], cimg: k => pic('food_' + k), unit: '種',
     scene: () => `<img class="sbg" src="${X('s6_bg')}" alt="">${npc('s6')}<div class="eater"><img class="face" src="${X('face_wait')}" alt=""><span class="fire"></span></div><div class="bowl"><img class="bw" src="${X('bowl')}" alt=""><div class="tops"></div></div>`,
     steps: {
-      food: { list: ['egg', 'beef', 'fish', 'corn', 'tomato', 'mushroom', 'cheese', 'candy'], need: 3, max: 3, next: 'hot', silly: { ...ANIMALS, monster: '👾', shoe: '👟', sock: '🧦', rock: '🪨', book: '📕', flower: '🌻', car: '🚗', ball: '⚽', soap: '🧼', poop: '💩', robot: '🤖' }, icon: k => pic('food_' + k), sillyIn: true, put(e) { sTop(`<span>${e}</span>`); },
-        re: rx({ egg: 'eggs?|ache', beef: 'beef|meat|meet|steak|pork', fish: 'fish|fishes', corn: 'corns?|con', tomato: 'tomato|tomatoes|tomatos', mushroom: 'mushrooms?|mushroom', cheese: 'cheese|cheeses', candy: 'candy|candies' }),
+      food: { list: ['egg', 'beef', 'fish', 'corn', 'tomato', 'mushroom', 'cheese', 'candy'], need: 3, max: 3, next: 'hot', silly: { ...ANIMALS, pork: '🥓', bacon: '🥓', shrimp: '🦐', carrot: '🥕', onion: '🧅', garlic: '🧄', potato: '🥔', broccoli: '🥦', pepper: '🫑', monster: '👾', shoe: '👟', sock: '🧦', rock: '🪨', book: '📕', flower: '🌻', car: '🚗', ball: '⚽', soap: '🧼', poop: '💩', robot: '🤖' }, icon: k => pic('food_' + k), sillyIn: true, put(e) { sTop(`<span>${e}</span>`); },
+        re: rx({ egg: 'eggs?|ache', beef: 'beef|meat|meet|steak', fish: 'fish|fishes', corn: 'corns?|con', tomato: 'tomato|tomatoes|tomatos', mushroom: 'mushrooms?|mushroom', cheese: 'cheese|cheeses', candy: 'candy|candies' }),
         run(k) { sTop(`<img src="${X('food_' + k)}" alt="">`); sAdd(k); }, re2(k) { sTop(`<img src="${X('food_' + k)}" alt="">`); } },
       hot: { num: true, zero: true, noun: 'chil(?:i|ies|lies|li|e|es|is)|chilly|peppers?|hot', next: 'taste', emoji: '🌶️', count() { sTop('<span>🌶️</span>', true); },
         after(n) { const t = n === 0 ? 0 : n < 4 ? 1 : n < 8 ? 2 : 3; q$('.face').src = X(t > 1 ? 'face_hot' : 'face_yummy'); if (n) sFire(n); return 'h_' + t; } },
       taste: { list: ['yummy', 'hot', 'sour', 'sweet', 'cold', 'salty', 'yucky'], repeat: true, max: 2, me: k => 't_' + k, line: k => 'r_' + k, icon: k => pic('face_' + k),
-        re: rx({ yummy: 'yummy|delicious|good|great|nice|tasty|love it|like it|wow', hot: 'hot|spicy|fire', sour: 'sour|sower|sauer', sweet: 'sweets?|suite', cold: 'cold|cool|ice|icy', salty: 'salty|salt', yucky: 'yucky|yuck|bad|terrible|awful|gross|strange|weird' }),
+        re: rx({ yummy: 'yummy|delicious|good|great|nice|tasty|love it|love this|like it|like this|wow|okay|ok|fine|so so|perfect|amazing', hot: 'hot|spicy|fire', sour: 'sour|sower|sauer', sweet: 'sweets?|suite', cold: 'cold|cool|ice|icy', salty: 'salty|salt', yucky: 'yucky|yuck|bad|terrible|awful|gross|strange|weird' }),
         neg: h => /\b(?:not (?:very |so |too )?(?:good|yummy|nice|delicious)|don't like)\b/.test(h) ? ['yucky'] : /\bnot (?:very |so |too )?(?:hot|spicy|yucky|bad|sour|salty)\b/.test(h) ? ['yummy'] : null,
         run(k) { q$('.face').src = X('face_' + k); again(q$('.eater'), 'bite'); q$('.fire').textContent = ''; if (k === 'hot') sFire(4); else gBurst({ yummy: '❤️', sour: '🍋', sweet: '🍬', cold: '❄️', salty: '🧂', yucky: '💫' }[k], 8); } } } }
 };
@@ -161,21 +159,89 @@ function sUi() {
   $('gCh').querySelectorAll('button').forEach(b => b.onclick = () => gAnswer(b.dataset.k));
   $('gFin').hidden = !(st.repeat && G.acts > 0); $('gFin').textContent = st.finLabel || '🎉 完成 Finish';
 }
+// 「because」後面是理由，不是要帶的東西
+const sWhat = x => x.split(' ').filter(y => y && !G_FILL.test(y)).join(' ');
+const sHead = h => { const a = h.split(/\b(?:because|cause|so that|so|since|if|when)\b/)[0].trim(); return sWhat(a) ? a : h; };
+// 開車：照學生說的順序一個一個做（stop, go, stop 就是三個動作）
+//   改口：go fast, no, slow down → 只做 no 後面的
+//   don't 只吃掉一個動作（don't go fast），再看有沒有改口（go slow）；沒有改口就做相反的：don't turn left → 直走
+const S_DO = "go(?:es|ing)?|mov(?:e|ing)|driv(?:e|ing)|turn(?:s|ing)?|stop(?:s|ping)?|jump(?:s|ing)?|fly(?:ing)?|run|hurry|slow|fast|left|right|back";
+const S_DNO = new RegExp(`(?<!\\bwhy )\\b(?:don't|do not|never|not|can't|cannot)(?: (?:you|want|need|like|to|please|let|it|be))* (${S_DO})\\b(?: (?:so|too|very|that|to|the|up|down|again))*(?: (faster|fast|quickly|quick|slowly|slower|slow|left|right|around|backwards?|back|away))?\\b(?: (?:or|nor) (?:(?:go|turn|to|the) )*(?:${S_DO}))*`, 'g');
+function sDrive(h) {
+  const x = h.replace(/\bno (?:more )?(?=(?:\w+ing|turns|jumps|stops)\b)/g, "don't ").replace(/\bleft (?=my|the|it|a|our)\b/g, ' ').replace(/\b(?:speed up|hurry up|go faster)\b/g, 'fast').replace(/\bslow(?:er)? down\b/g, 'slow').replace(/\b(?:start again|keep going|go (?:forward|straight|on|ahead))\b/g, 'go').replace(/\b(?:forwards?|straight)\b/g, 'go').replace(/\bback up\b/g, 'back').replace(/\bstand up\b/g, 'stop');
+  const keys = t => {
+    const re = G.game.steps.drive.re, a = [];
+    for (const m of t.matchAll(new RegExp(Object.keys(re).map(k => `(?<${k}>${re[k].source})`).join('|'), 'g'))) a.push({ k: Object.keys(m.groups).find(k => m.groups[k]), w: m[0], i: m.index, e: m.index + m[0].length });
+    const out = [];
+    a.forEach((g, n) => {
+      const nx = a[n + 1], near = nx && /^ (?:(?:to|the|very|so|too|really|more|a|little|bit) )*$/.test(t.slice(g.e, nx.i));
+      if (g.w === 'up' && n) return;                                             // jump up
+      if (near && ((g.k === 'go' && /fast|slow|back|turn/.test(nx.k)) || (g.k === 'turn' && nx.k === 'back'))) return;      // go fast、turn back 是一個動作
+      if (g.k === 'jump' || out[out.length - 1] !== g.k) out.push(g.k);
+      if (g.k === 'jump') { const c = /^ (?:up )?(twice|two times|2 times|three times|3 times)\b/.exec(t.slice(g.e)); for (let c2 = c ? (/^(?:three|3)/.test(c[1]) ? 2 : 1) : 0; c2; c2--) out.push('jump'); }
+    });
+    return out;
+  };
+  // 一段一段看：no、wait 後面是改口，用最後有指令的那一段
+  const one = t => {
+    let opp = '', ban = '', end = 0;
+    const y = t.replace(S_DNO, (m, v, mod, at) => {
+      if (mod && !/^(?:go|mov|driv|turn|run)/.test(v)) return ` ${mod} `.padEnd(m.length);      // not left, right
+      const w = mod || v; end = at + m.length; ban = keys(w)[0];
+      opp = /^(?:fast|quick|hurry)/.test(w) ? 'slow' : /^slow/.test(w) ? 'fast' : /^(?:go|mov|driv|run|away)/.test(w) ? 'stop' : 'go'; return ' '.repeat(m.length);
+    });
+    let got = keys(y);
+    if (opp && !keys(y.slice(end)).length) { got = got.filter(k => k !== ban); if (!got.length || (opp !== 'go' && got[got.length - 1] !== opp)) got.push(opp); }      // go fast then don't go fast
+    return got;
+  };
+  const ps = x.split(/\b(?:no|wait|sorry|i mean)\b/).map(one).filter(k => k.length);
+  return ps.length ? ps[ps.length - 1].slice(0, 3) : [];
+}
+const S_SAME = { 'sun cream': 'sunscreen', tissues: 'tissue', 'toilet paper': 'tissue', 'mosquito spray': 'bug spray', charger: 'charger' };
+// 帶東西、加配料：照說的順序，清單上和清單外的都收
+function sParsePut(st, h) {
+  const all = { ...G_SILLY, ...(st.silly || {}) }, take = x => {
+    const got = gPick(st.re, x).map(k => { const m = st.re[k].exec(x); return { k, i: m.index, n: m[0].length }; });
+    for (const k of Object.keys(all).sort((a, b) => b.length - a.length)) {
+      const m = new RegExp(`\\b${k}s?\\b`).exec(x); if (!m || /^(?:food|noodles?)$/.test(k)) continue;
+      if (Object.values(st.re).some(r => r.test(m[0])) || got.some(g => m.index < g.i + g.n && g.i < m.index + m[0].length)) continue;
+      const one = k.replace(/s$/, ''); got.push({ k: 'silly:' + (S_SAME[k] || (all[one] ? one : k)), i: m.index, n: m[0].length });
+    }
+    // 用 and 連起來、清單上沒有的：tofu and corn
+    x = x.replace(/\b(?:want|like|love|need|have|going) to\b/g, m => ' '.repeat(m.length)).split(/\b(?:to|for|which|that)\b/)[0];
+    const ps = x.split(/\band\b/); let at = 0;
+    if (ps.length > 1) for (const p of ps) { const w = sWhat(p); if (w && w.split(' ').length < 3 && !got.some(g => g.i >= at && g.i < at + p.length)) got.push({ k: 'gift:' + w, i: at, n: p.length }); at += p.length + 3; }
+    return [...new Set(got.sort((a, b) => a.i - b.i).map(g => g.k))].slice(0, st.max);
+  };
+  const a = take(sHead(h)); return a.length ? a : take(h);
+}
 function sParse(step, text) {
-  const st = G.game.steps[step], h = norm(text); if (!h) return null;
-  if (st.fin && G.acts && st.fin.test(h)) return ['fin'];
-  if (st.num) { const n = /\b(?:don't|do not) know\b/.test(h) ? null : gNum(h.replace(/\b(?:no|not|don't want)(?: any)? (?:chil\w*|peppers?|spicy|hot)\b/g, 'zero'), st.noun); if (n) return n; if (st.zero && !/\bknow\b/.test(h) && /\b(?:0|zero|no|not|none|don't (?:want|like))\b/.test(h)) return ['0']; }
+  const st = G.game.steps[step], h = norm(text).replace(/\bnot zero\b/g, ' ').trim(); if (!h) return null;
+  const pos = gNo(h, step);                          // 拿掉說「不要」的部分
+  if (st.fin && G.acts && st.fin.test(pos) && !/\b(?:no|not|don't|never)\b.*\b(?:photos?|pictures?|cheese|camera)\b/.test(h)) return ['fin'];
+  if (st.put) { const a = sParsePut(st, pos); return a.length ? a : null; }
+  if (st.zero && /\bzero\b|\b(?:can't|cannot|don't|do not|never) (?:want |eat |like )?even\b|\b(?:can't|cannot) even\b/.test(h)) return ['0'];
+  if (st.zero && pos !== h && new RegExp(`\\b(?:${G_NW})\\b`).test(pos)) return gNum(pos, st.noun);      // not three just one
+  if (st.zero && !new RegExp(`\\b(?:${G_NW})\\b`).test(pos)) {      // 辣椒：不能吃辣＝0，不要太辣＝2
+    if (/\b(?:0|zero|none|nothing)\b/.test(h)) return ['0'];
+    if (!/\beven\b/.test(h) && /\b(?:not|don't|do not)\b(?: \w+){0,3} (?:too|so|very|that|a lot|many|much)\b/.test(h)) return ['2'];
+    if (!/\b(?:no|not|don't|can't|cannot|never)\b/.test(h) && /\b(?:a little|a bit|mild)\b/.test(h)) return ['2'];
+    if (/\b(?:can't|cannot|can not|don't|do not|not|never|no|hate|without)\b(?: \w+){0,3} (?:spic\w*|hot|chil\w*|peppers?)\b/.test(h)) return ['0'];
+  }
+  if (st.zero && new RegExp(`\\b(?:${G_NW})\\b`).test(h) && !new RegExp(`\\b(?:${G_NW})\\b`).test(pos)) return null;      // not five、can't eat three：再問一次
+  if (st.num) { const n = /\b(?:don't|do not) know\b/.test(h) ? null : gNum((st.zero ? h : pos).replace(/\b(?:no|not|don't want)(?: any)? (?:chil\w*|peppers?|spicy|hot)\b/g, 'zero'), st.noun); if (n) return n; if (st.zero && !/\bknow\b/.test(h) && /\b(?:0|zero|no|not|none|don't (?:want|like))\b/.test(h)) return ['0']; }
   else {
-    const neg = st.neg && st.neg(h); if (neg) return neg;
-    let got = gPick(st.re, h.replace(G_NEG, ' '));
+    if (step === 'drive') { const d = sDrive(h); if (d.length) return d; }
+    let got = step === 'drive' ? [] : gPick(st.re, pos);
+    const neg = st.neg && !got.length && st.neg(h); if (neg) return neg;
     if (st.color && got.includes('rainbow')) return ['rainbow'];
     if (st.color && st.max > 1 && got.length > 2) return ['rainbow'];
-    if (!got.length && st.any) return [st.any];
+    if (!got.length && st.any) return /\b(?:no|not|don't|never|can't|cannot|won't)\b/.test(h) && !sWhat(pos) ? null : [st.any];
     if (st.prune) got = st.prune(got, h);
     if (got.length) return got.slice(0, st.max || 1);
   }
-  for (const k in st.odd || {}) if (st.odd[k][0].test(h)) return ['silly:' + k];
-  const all = { ...G_SILLY, ...(st.silly || {}) }, s = Object.keys(all).sort((a, b) => b.length - a.length).find(k => new RegExp(`\\b${k}s?\\b`).test(h));
+  for (const k in st.odd || {}) if (st.odd[k][0].test(pos)) return ['silly:' + k];
+  const all = { ...G_SILLY, ...(st.silly || {}) }, s = Object.keys(all).sort((a, b) => b.length - a.length).find(k => new RegExp(`\\b${k}s?\\b`).test(pos));
   return s ? ['silly:' + s] : null;
 }
 async function sDo(keys) {
@@ -183,11 +249,23 @@ async function sDo(keys) {
   const heard = $('gHeard').textContent; gUi(); $('gHeard').textContent = heard;
   const me = async id => { const x = gTx('me', id); if (x) { $('gTip').textContent = '💬 ' + x[0][0]; await gPlay(x[1]); } return live(); };
   if (keys[0] === 'fin') return sNext();
-  if (keys[0] === 'gift') {                                    // 不在清單上的東西，也收下
-    st.put('🎁'); G.got.push('gift' + G.got.length); fPose('laugh');
+  if (st.put && keys.length > 1) {                              // 一次說好幾樣：一樣一樣收下
+    const nu = keys.filter(k => !G.got.includes(k)).slice(0, st.need - G.got.length); if (!nu.length) { await gLine('again_' + step); if (live()) { G.busy = false; gUi(); } return; }
+    for (const k of nu) {
+      if (/^(?:silly|gift):/.test(k)) { const w = k.slice(6); st.put(k.startsWith('gift') ? '🎁' : (st.silly || {})[w] || G_SILLY[w]); fPose('laugh'); G.got.push(k); G.last1 = k; await gWait(500); if (!live()) return; }
+      else { st.run(k); fAct(k, step); G.got.push(k); G.acts++; if (!await me(k)) return; }
+    }
+    if (G.got.length < st.need) return gAsk('more_' + step);
+    G.ok[step] = 1; sGoals(); if (G.sid === 's6' && G.got.every(x => /^silly/.test(x))) { await gLine(fShow('monster')); if (!live()) return; }
+    return sNext();
+  }
+  if (keys[0].startsWith('gift')) {                            // 不在清單上的東西，也收下
+    if (G.got.includes(keys[0])) { await gLine('again_' + step); if (live()) { G.busy = false; gUi(); } return; }
+    st.put('🎁'); G.got.push(keys[0]); fPose('laugh');
     if (G.got.length >= st.need) { G.ok[step] = 1; sGoals(); await gWait(700); if (live()) sNext(); return; }
     return gAsk('more_' + step);
   }
+  if (st.put && G.got.includes(keys[0]) && keys[0].startsWith('silly:')) { await gLine('again_' + step); if (live()) { G.busy = false; gUi(); } return; }
   if (keys[0].startsWith('silly:')) {
     const w = keys[0].slice(6), odd = (st.odd || {})[w], e = odd ? odd[1] : (st.silly || {})[w] || G_SILLY[w];
     if (st.sillyIn) { st.put(e); if (!G.got.includes(keys[0])) G.got.push(keys[0]); } else fHead(e); if (st.sillyIn) { fPose('laugh'); fBoing(); }
