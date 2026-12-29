@@ -108,14 +108,20 @@ function jQuit() { if (Tour.on && G.on) { closeGarden(); tBack(); } else jLeave(
 $('back').onclick = jLeave;
 
 /* ---------- 門口版 ---------- */
-let doorT = 0;
+let doorT = 0, doorTry = 0, doorCT = 0;
 function doorStart() {
-  document.body.classList.add('door'); doorReset();
+  document.body.classList.add('door'); doorReset(); doorT = Date.now(); clearInterval(toArena.boot);
+  if (ARENA) document.querySelectorAll('.swap').forEach(b => { b.hidden = false; b.onclick = async () => { toast('⏳ 換遊戲…'); if (!await toArena()) toast('📶 現在連不上網路，先玩這個吧！'); }; });
   ['pointerdown', 'keydown'].forEach(t => addEventListener(t, () => { doorT = Date.now(); wakeOn(); }, true));
   setInterval(() => {
-    if ($('pick').classList.contains('on')) return doorUpd();
-    if (sr || rec || !player.paused && !player.ended) { doorT = Math.max(doorT, Date.now() - 30000); return; }      // 正在說、正在聽：至少再等 30 秒
-    const s = (Date.now() - doorT) / 1000; if (s > 60) doorReset(); else if (s > 50) toast('👋 還在玩嗎？點一下畫面就繼續');
+    if ($('pick').classList.contains('on')) {
+      doorUpd();
+      if (ARENA && Date.now() - doorT > 60000 && Date.now() - doorTry > 60000) { doorTry = Date.now(); toArena(); }      // 沒人玩：回擂台賽首頁（那裡會播影片）；斷線就一分鐘後再試
+      return;
+    }
+    const moving = player.currentTime !== doorCT; doorCT = player.currentTime;      // 音檔卡在下載中不算「正在聽」
+    if (sr || rec || !player.paused && !player.ended && moving) { doorT = Math.max(doorT, Date.now() - 30000); return; }      // 正在說、正在聽：至少再等 30 秒
+    const s = (Date.now() - doorT) / 1000; if (s > 60) { doorReset(); if (ARENA) { doorTry = Date.now(); toArena(); } } else if (s > 50) toast('👋 還在玩嗎？點一下畫面就繼續');
   }, 1000);
 }
 function doorReset() {

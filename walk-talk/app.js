@@ -14,6 +14,14 @@ const WORLD = { w: 1200, h: 2300 };
 const START = { x: 300, y: 2110 };
 const PX_PER_STEP = 28;       // 換算「步數」
 const DOOR = new URLSearchParams(location.search).has('door');      // 補習班門口版：網址加 ?door，見 journey.js
+const ARENA = new URLSearchParams(location.search).get('door') === 'arena' ? 'https://bluewhale-learning.com/efetl/door/' : '';      // 從門口「單字擂台賽」過來的（?door=arena）：可以換遊戲，沒人玩就回去
+// 門口的直式大電視（1080×1920）：整頁放大到像平板一樣大，字和按鈕才看得清楚、按得到
+let Z = 1;
+function fitDoor() {
+  Z = DOOR && innerWidth >= 900 && innerHeight > innerWidth ? innerWidth / 600 : 1;
+  document.documentElement.style.zoom = Z === 1 ? '' : Z; document.documentElement.style.setProperty('--z', Z);
+}
+fitDoor(); addEventListener('resize', fitDoor);
 const SAVE_KEY = DOOR ? 'walktalk-door' : 'walktalk-v1';
 
 const $ = id => document.getElementById(id);
@@ -189,8 +197,8 @@ function pickWords() {
 }
 /* ---------- 繪圖 ---------- */
 function resize() {
-  const dpr = Math.min(2, devicePixelRatio || 1);
-  view.w = innerWidth; view.h = innerHeight;
+  const dpr = Math.min(2, (devicePixelRatio || 1) * Z);
+  view.w = innerWidth / Z; view.h = innerHeight / Z;
   cv.width = view.w * dpr; cv.height = view.h * dpr;
   view.scale = Math.max(0.6, Math.min(1.3, view.w / 560));
   view.dpr = dpr;
@@ -678,13 +686,29 @@ async function setupOffline() {
   }
 }
 
+/* 回門口的「單字擂台賽」首頁：先確定連得到再換頁，斷線時留在這裡（這邊離線也能玩） */
+async function toArena() {
+  if (toArena.on) return true; toArena.on = true;
+  const n = toArena.tap;
+  try { const c = new AbortController(), t = setTimeout(() => c.abort(), 8000), r = await fetch(ARENA, { cache: 'no-store', signal: c.signal }); clearTimeout(t); if (!r.ok) throw Error(r.status); }
+  catch (e) { toArena.on = false; return false; }
+  if (n !== toArena.tap) { toArena.on = false; return true; }      // 等待時又有人碰畫面＝還要玩，不切走
+  setTimeout(() => { toArena.on = false; }, 6000); location.href = ARENA; return true;
+}
+
+toArena.tap = 0;
+if (ARENA) {
+  addEventListener('pointerdown', () => { toArena.tap++; }, true);
+  toArena.boot = setInterval(toArena, 60000);      // 載入卡住（一直空白）也會回去；順利開始後由 journey.js 接手
+}
+
 /* ---------- 開始 ---------- */
 (async function init() {
   loadSave();
   try { DATA = await (await fetch('levels.json', { cache: 'no-cache' })).json(); if (!DATA.levels) throw Error('levels'); }
   catch (e) {                                                  // 第一次開就斷線：不要一片空白
     $('pick').classList.add('on'); $('pickList').innerHTML = '<p style="font-size:20px;line-height:1.7">📶 教材沒有載入成功。<br>請連上網路，再按下面的按鈕。</p><button class="big" id="reB">🔁 重新載入</button>';
-    $('reB').onclick = () => location.reload(); return;
+    $('reB').onclick = () => location.reload(); if (ARENA) { $('swap').hidden = false; $('swap').onclick = toArena; } return;
   }
   if (document.readyState === 'loading') await new Promise(r => addEventListener('DOMContentLoaded', r, { once: true }));      // 後面的程式檔（journey.js 等）都載入了才開始
   await Promise.all([CHAR.hero.img, CHAR.buddy.img, ...CHAR.sprites, ...new Set(DATA.levels.flatMap(l => l.stations.map(st => CHAR.npc(st))))].map(loadImg));

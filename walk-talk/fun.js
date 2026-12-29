@@ -32,7 +32,7 @@ function fAct(k, step) {
 // 好笑的答案：掉下來落在人物頭上晃一晃
 function fHead(e) {
   const n = fNpc(), a = n.getBoundingClientRect(), b = $('gStage').getBoundingClientRect(); fPose('laugh'); fBoing();
-  const d = document.createElement('span'); d.className = 'nhead'; d.textContent = e; d.style.cssText = `left:${a.left - b.left + a.width / 2}px;top:${Math.max(4, a.top - b.top + a.height * .1)}px`;
+  const d = document.createElement('span'); d.className = 'nhead'; d.textContent = e; d.style.cssText = `left:${(a.left - b.left + a.width / 2) / Z}px;top:${Math.max(4, (a.top - b.top + a.height * .1) / Z)}px`;
   $('gFx').append(d); setTimeout(() => d.remove(), 2600);
 }
 function fBoing() {

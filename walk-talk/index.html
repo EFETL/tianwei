@@ -122,7 +122,7 @@ h1 small{display:block;font-size:16px;color:#4b6b58;font-weight:600}
 /* 說英文，變變變（公路花園的樣式，其他站在下面） */
 #garden{background:#f6f1df}
 #garden.on{display:flex;flex-direction:column;align-items:center}
-.gstage{position:relative;width:100%;max-width:720px;flex:1 1 0;min-height:min(230px,44vh);overflow:hidden;background:#d9d0ba}
+.gstage{position:relative;width:100%;max-width:720px;flex:1 1 0;min-height:min(230px,calc(44vh / var(--z,1)));overflow:hidden;background:#d9d0ba}
 .gstage .gbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%}
 .gstage .lush{opacity:0;transition:opacity 1.6s}
 .gstage.wet .lush,.gstage.sun .lush{opacity:.5}
@@ -156,11 +156,11 @@ h1 small{display:block;font-size:16px;color:#4b6b58;font-weight:600}
 .a-hide{animation:gh 2.6s}@keyframes gh{25%,70%{transform:translateY(130%)}}
 #gFx{position:absolute;inset:0;z-index:65;pointer-events:none;overflow:hidden}
 .grain i{position:absolute;top:18%;width:4px;height:17px;border-radius:9px;background:#8fd0f5;opacity:0;animation:grain .75s linear 4}
-@keyframes grain{0%{opacity:1;transform:none}100%{opacity:.7;transform:translateY(46vh)}}
+@keyframes grain{0%{opacity:1;transform:none}100%{opacity:.7;transform:translateY(calc(46vh / var(--z,1)))}}
 .gdrop{position:absolute;left:44%;top:0;font-size:56px;animation:gdrop 1.8s forwards}
-@keyframes gdrop{45%{transform:translateY(26vh)}60%{transform:translate(25px,19vh) rotate(30deg)}100%{transform:translate(170px,-20vh) rotate(260deg)}}
+@keyframes gdrop{45%{transform:translateY(calc(26vh / var(--z,1)))}60%{transform:translate(25px,calc(19vh / var(--z,1))) rotate(30deg)}100%{transform:translate(170px,-20vh) rotate(260deg)}}
 .gup{position:absolute;bottom:12%;opacity:0;animation:gup 2s}
-@keyframes gup{20%{opacity:1}100%{opacity:0;transform:translateY(-34vh)}}
+@keyframes gup{20%{opacity:1}100%{opacity:0;transform:translateY(calc(-34vh / var(--z,1)))}}
 .gtop{position:absolute;left:0;right:0;top:0;z-index:70;display:flex;justify-content:space-between;align-items:center;padding:calc(env(safe-area-inset-top) + 8px) 10px}
 #gGoal i{font-style:normal;font-size:17px;margin:0 3px;filter:grayscale(1);opacity:.35;transition:.4s;display:inline-block}
 #gGoal i.ok{filter:none;opacity:1;transform:scale(1.15)}
@@ -196,7 +196,7 @@ h1 small{display:block;font-size:16px;color:#4b6b58;font-weight:600}
 /* 遊客中心 */
 #sScene .strip{position:absolute;left:0;top:0;height:100%;display:flex;width:max-content}#sScene .strip img{height:100%;width:auto;display:block;flex:none;margin-right:-1px}
 #sScene .items{position:absolute;left:36%;right:2%;bottom:9%;display:flex;gap:4%;transition:all .7s;z-index:30}#sScene .items.gone{opacity:0;transform:scale(.1)}
-#sScene .it{font-size:min(15vw,74px);line-height:1;animation:drop .7s}@keyframes drop{0%{transform:translateY(-55vh)}70%{transform:none}84%{transform:translateY(-14px)}}
+#sScene .it{font-size:min(15vw,74px);line-height:1;animation:drop .7s}@keyframes drop{0%{transform:translateY(calc(-55vh / var(--z,1)))}70%{transform:none}84%{transform:translateY(-14px)}}
 #sScene .ride{position:absolute;left:36%;right:3%;bottom:5%;height:40%;z-index:45;transition:bottom 1s,left 1s,right 1s}#sScene .ride.in{animation:ridein 1.3s}@keyframes ridein{0%{transform:translateX(130%)}100%{transform:none}}
 #sScene .ride.fly{bottom:42%}#sScene .ride.mv{left:14%;right:14%}
 #sScene .rj{width:100%;height:100%}#sScene .rj img{width:100%;height:100%;object-fit:contain;object-position:50% 100%;transition:transform .4s}
@@ -269,9 +269,9 @@ h1 small{display:block;font-size:16px;color:#4b6b58;font-weight:600}
 #hmPins span{margin-top:-8px;position:relative;background:var(--card);border-radius:12px;padding:3px 9px 4px;box-shadow:0 2px 6px rgba(0,0,0,.2);line-height:1.25;white-space:nowrap}#hmPins b{display:block;font-size:16px}#hmPins small{display:block;font-size:13px;color:#4b5b50}
 #hmPins .lock i{filter:grayscale(.8) opacity(.75)}#hmPins .lock span{opacity:.88}#hmPins .now i{border-color:var(--main2);animation:hmnow 1.4s ease-in-out infinite}@keyframes hmnow{50%{box-shadow:0 0 0 12px rgba(233,162,59,.45)}}
 #hmPins .me{position:absolute;z-index:10;translate:-50% -80%;display:flex;align-items:flex-end;pointer-events:none}#hmPins .me img{height:58px}#hmPins .me img+img{height:42px;margin-left:-8px}
-@media (min-width:900px){#home .wrap{max-width:1060px;display:grid;grid-template-columns:1fr auto;grid-template-rows:repeat(7,auto) 1fr;column-gap:28px;padding-bottom:24px}#home .wrap>*{grid-column:1}#hmap{grid-column:2!important;grid-row:1/9;width:min(500px,calc((100vh - 60px)*.5825));margin:0;align-self:start}}
+@media (min-width:900px) and (orientation:landscape){#home .wrap{max-width:1060px;display:grid;grid-template-columns:1fr auto;grid-template-rows:repeat(7,auto) 1fr;column-gap:28px;padding-bottom:24px}#home .wrap>*{grid-column:1}#hmap{grid-column:2!important;grid-row:1/9;width:min(500px,calc((100vh - 60px)*.5825));margin:0;align-self:start}}
 @media (prefers-reduced-motion:reduce){#hmPins .now i{animation:none}}
-.door .nodoor{display:none}.nbadge.full{top:20%}.nbadge.gift{top:38%}
+.door .nodoor{display:none}.swap{min-height:44px;font-size:17px;background:#fff3c4;font-weight:700}.pill[hidden]{display:none}.nbadge.full{top:20%}.nbadge.gift{top:38%}
 /* 更新提示 */
 .updbar{display:block;width:100%;background:#d6452b;color:#fff;border-radius:16px;padding:11px 14px;margin:0 0 12px;text-align:center;box-shadow:0 3px 10px rgba(0,0,0,.2)}.updbar[hidden]{display:none}.updbar b{display:block;font-size:19px}.updbar small{font-size:14px}
 /* 金幣（coin.js） */
@@ -292,7 +292,7 @@ h1 small{display:block;font-size:16px;color:#4b6b58;font-weight:600}
 #garden .nup{animation:nup .3s}@keyframes nup{0%{scale:.94}}
 #garden .nlaugh{animation:nlaugh .22s 7}@keyframes nlaugh{25%{translate:0 -3%;rotate:-3deg}75%{translate:0 -3%;rotate:3deg}}
 #garden .ndance{animation:ndance .42s 4}@keyframes ndance{25%{translate:-3% -7%;rotate:-6deg}75%{translate:3% -7%;rotate:6deg}}
-#gFx .nhead{position:absolute;font-size:44px;line-height:1;translate:-50% -50%;animation:nhead 2.5s forwards}@keyframes nhead{0%{transform:translateY(-60vh)}22%{transform:none}30%{transform:translateY(-26px) rotate(-14deg)}40%{transform:none}52%{transform:rotate(16deg)}64%{transform:rotate(-14deg)}76%{transform:none;opacity:1}100%{transform:translate(70px,90px) rotate(200deg);opacity:0}}
+#gFx .nhead{position:absolute;font-size:44px;line-height:1;translate:-50% -50%;animation:nhead 2.5s forwards}@keyframes nhead{0%{transform:translateY(calc(-60vh / var(--z,1)))}22%{transform:none}30%{transform:translateY(-26px) rotate(-14deg)}40%{transform:none}52%{transform:rotate(16deg)}64%{transform:rotate(-14deg)}76%{transform:none;opacity:1}100%{transform:translate(70px,90px) rotate(200deg);opacity:0}}
 #gFx .nbadge{position:absolute;left:50%;top:17%;translate:-50% 0;background:#fff3c4;border:3px solid #e9a23b;border-radius:99px;padding:8px 18px;font-size:20px;white-space:nowrap;animation:nbadge 2.3s forwards}@keyframes nbadge{0%{scale:0}16%{scale:1.25}26%,82%{scale:1;opacity:1}100%{opacity:0}}
 .nend{background:#fff3c4;border-radius:14px;padding:6px 12px}
 #sScene .nbub{position:absolute;left:3%;top:58px;width:min(27%,120px);aspect-ratio:1;border-radius:50%;overflow:hidden;background:#fff3c4;border:4px solid #fff;box-shadow:0 3px 8px rgba(0,0,0,.25);z-index:60}#sScene .nbub img{position:absolute;left:50%;top:0;height:200%;transform:translateX(-50%);transform-origin:50% 30%}
@@ -306,7 +306,7 @@ h1 small{display:block;font-size:16px;color:#4b6b58;font-weight:600}
 #sScene .cb.z-giant{transform:scale(1.75)}
 #garden .quake{animation:shake .12s 9}
 #garden .disco::after{content:'';position:absolute;inset:0;z-index:59;pointer-events:none;mix-blend-mode:screen;animation:disco .9s infinite}@keyframes disco{0%,100%{background:rgba(255,60,120,.35)}33%{background:rgba(60,120,255,.35)}66%{background:rgba(255,200,40,.35)}}
-#sScene .pet.soar{animation:soar 3.7s}@keyframes soar{25%,75%{translate:0 calc(-38vh + var(--i)*3vh);rotate:-10deg}50%{translate:-10% calc(-44vh + var(--i)*3vh);rotate:10deg}}
+#sScene .pet.soar{animation:soar 3.7s}@keyframes soar{25%,75%{translate:0 calc((-38vh + var(--i)*3vh) / var(--z,1));rotate:-10deg}50%{translate:-10% calc((-44vh + var(--i)*3vh) / var(--z,1));rotate:10deg}}
 #sScene .pet{transition:opacity .3s,scale .3s}#sScene .pet.gone{opacity:0;scale:.2}
 #gFx .peek{font-size:30px;left:58%;bottom:46%;animation:gj3 .5s 7 alternate}#gFx .peek.p2{left:80%;bottom:50%}
 #sScene .bowl.alive{animation:alive .5s 7}@keyframes alive{25%{translate:-5% -9%;rotate:-7deg}75%{translate:5% -9%;rotate:7deg}}#sScene .meyes{position:absolute;left:50%;top:14%;translate:-50% -50%;font-size:60px;font-style:normal;line-height:1}
@@ -317,13 +317,13 @@ h1 small{display:block;font-size:16px;color:#4b6b58;font-weight:600}
 <body>
 
 <!-- 選年級（第一次、換年級、門口版每一位） -->
-<section id="pick" class="screen"><div class="wrap"><div class="hero"><img src="img/hero.webp" alt=""><img class="pal" src="img/buddy.webp" alt=""><h1>你是幾年級？<small>Choose your group</small></h1></div><div id="pickList"></div></div></section>
+<section id="pick" class="screen"><div class="wrap"><button class="pill swap" id="swap" hidden>🎮 換遊戲 Other game</button><div class="hero"><img src="img/hero.webp" alt=""><img class="pal" src="img/buddy.webp" alt=""><h1>你是幾年級？<small>Choose your group</small></h1></div><div id="pickList"></div></div></section>
 
 <!-- 首頁 -->
 <section id="home" class="screen">
   <div class="wrap">
     <button class="updbar" hidden></button>
-    <div class="hubtop"><button class="pill" id="lvPill"></button><button class="pill coinbtn nodoor"></button></div>
+    <div class="hubtop"><button class="pill" id="lvPill"></button><button class="pill coinbtn nodoor"></button><button class="pill swap" hidden>🎮 換遊戲</button></div>
     <div class="hero">
       <img src="img/hero.webp" alt=""><img class="pal" src="img/buddy.webp" alt="">
       <h1>田尾散步說英語<small>Walk &amp; Talk in Tianwei</small></h1>
@@ -399,12 +399,12 @@ h1 small{display:block;font-size:16px;color:#4b6b58;font-weight:600}
   </div>
   <div class="gui" id="gEnd" hidden></div>
 </section>
-<script src="app.js?v=d8386840"></script>
+<script src="app.js?v=04c67497"></script>
 <script src="garden.js?v=4b917cef"></script>
 <script src="stations.js?v=9d40bbd1"></script>
-<script src="fun.js?v=e16075c4"></script>
+<script src="fun.js?v=2f15d3be"></script>
 <script src="walk.js?v=b6539ec3"></script>
 <script src="coin.js?v=d98243d4"></script>
-<script src="journey.js?v=cb49459a"></script>
+<script src="journey.js?v=0b919845"></script>
 </body>
 </html>
