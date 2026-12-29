@@ -62,8 +62,10 @@ function gTx(grp, id) {
   const own = G.L && G.L[grp][id], m = grp === 'me' ? 'me_' : '', t = own || G.T[grp][id];
   return t && [t, own ? `audio/y_${G.lv}_${G.sid}_${m}${id}.mp3` : `audio/${G.pre}${m}${id}.mp3`];
 }
-const gCnt = step => { const st = G.game && G.game.steps[step]; return st && st.need ? `🎯 ${Math.min(G.got.length, st.need)}／${st.need}　` : ''; };
-const gTipOf = step => gCnt(step) + gTip0(step), gTip0 = step => { const f = G.L && G.L.frame[step]; return f ? `說一個單字也可以。挑戰整句：${f}` : G.T.tip[step]; };
+const gCnt = step => { const st = G.game && G.game.steps[step]; return st && st.need > 1 ? `🎯 ${Math.min(G.got.length, st.need)}／${st.need}　` : ''; };
+const gTipOf = step => gCnt(step) + gTip0(step), gTip0 = step => { const f = G.L && G.L.frame[step];
+  if (DOOR && step !== 'photo') return f ? `👀 看圖片，用英文說！挑戰整句：${f}` : '👀 看圖片，用英文說說看！說不出來就點圖片。';
+  return f ? `說一個單字也可以。挑戰整句：${f}` : G.T.tip[step]; };
 // 說出整句：多一個獎勵（沒說整句也一樣過關）
 const G_FULL = { e1: 3, e2: 4, j1: 6, hs: 8, ad: 5 };
 function gStar(text) {
@@ -103,10 +105,10 @@ async function gAsk(id) {
   await gLine(id); if (!gLive(run)) return;
 }
 function gUi() {
-  const off = noSpeech(), pics = G.pics || !!off; $('gRe').disabled = $('gPic').disabled = G.busy;
+  const off = noSpeech(), pics = DOOR || G.pics || !!off;      /* 門口版：圖片一直都在，當作提示 */ $('gRe').disabled = $('gPic').disabled = G.busy;
   $('gMic').hidden = !!off; $('gMic').disabled = G.busy; $('gHeard').textContent = '';
   $('gTip').textContent = off || gTipOf(G.step);
-  $('gPic').hidden = !!off; $('gPic').textContent = pics ? '🎤 只用說的' : '🖼️ 看圖片選';
+  $('gPic').hidden = DOOR || !!off; $('gPic').textContent = pics ? '🎤 只用說的' : '🖼️ 看圖片選';
   const list = { need: ['water', 'sun', 'pizza'], color: Object.keys(G_COLOR), many: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], act: Object.keys(G_ACT) }[G.step] || [];
   $('gCh').hidden = !pics;
   if (G.game) return sUi();
@@ -114,7 +116,7 @@ function gUi() {
   $('gCh').querySelectorAll('button').forEach(b => b.onclick = () => gAnswer(b.dataset.k, true));
   $('gFin').hidden = !(G.step === 'act' && G.acts > 0); $('gFin').textContent = '🎉 完成 Finish';
 }
-function gDone() { if (G.game) return sGoals(); $('gGoal').innerHTML = [['💧', G.water], ['☀️', G.sun], ['🎨', G.colors.length], ['🔢', G.n], ['🧚', G.acts]].map(([e, ok]) => `<i class="${ok ? 'ok' : ''}">${e}</i>`).join(''); }
+function gDone() { if (G.game) return sGoals(); $('gGoal').innerHTML = [['💧', G.water], ['☀️', G.sun], ['🎨', G.colors.length], ['🔢', G.n], ['🧚', G.acts]].filter(x => !DOOR || !/☀️|🔢/.test(x[0])).map(([e, ok]) => `<i class="${ok ? 'ok' : ''}">${e}</i>`).join(''); }
 
 /* ---------- 聽 ---------- */
 function gListen() {
@@ -239,6 +241,10 @@ async function gDo(keys) {
       gNeed(k); fAct(k, step); if (!await me(k)) return;
       await gWait(k === 'love' ? 600 : 900); if (!live()) return;
     }
+    if (DOOR) {                                                // 門口版：說一樣就好，水和陽光一起來
+      for (const k of ['water', 'sun']) if (!G[k]) gNeed(k);
+      await gWait(1300); if (!live()) return;
+    }
     if (G.water && G.sun) { G.step = 'color'; return gAsk('q2'); }
     return gAsk({ water: 'water1', sun: 'sun1', love: 'love' }[fresh.find(k => k !== 'love') || 'love']);
   }
@@ -246,6 +252,11 @@ async function gDo(keys) {
     G.colors = keys; gBloom(0); gDone();
     if (!await me(gMix(keys))) return;
     await gLine(keys.length > 1 ? 'c_mix' : 'c_' + keys[0]); if (!live()) return;
+    if (DOOR) {                                                // 門口版：不問幾朵，直接全部開
+      G.n = 5; for (let i = 1; i < 5; i++) { gBloom(i); await gWait(260); if (!live()) return; }
+      gBorn(); await gWait(900); if (!live()) return;
+      G.step = 'act'; return gAsk('q4');
+    }
     G.step = 'many'; return gAsk('q3');
   }
   if (step === 'many') {
@@ -263,6 +274,7 @@ async function gDo(keys) {
     if (!await me('a_' + k)) return;
     await gLine(egg ? fShow(egg) : 'a_' + k); if (!live()) return;
   }
+  if (DOOR) { await gWait(900); if (live()) gFinish(); return; }
   gAsk('q5');
 }
 function gNeed(k) {

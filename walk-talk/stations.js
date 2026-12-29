@@ -121,6 +121,15 @@ const S_PET = [[46, 5], [64, 5], [82, 5], [55, 31], [73, 31], [91, 31], [95, 7],
 const S_SIZE = { big: 1, small: 1, tall: 1, short: 1 }, S_WEAR = { hat: 1, crown: 1, bow: 1, glasses: 1, scarf: 1, headphones: 1 };
 const S_TOP = [[36, 30], [60, 27], [48, 38], [27, 40], [70, 40], [40, 22], [57, 44], [34, 46], [66, 20], [50, 26]];
 
+/* ---------- 門口版：每站只說 3 句（後面還有人在排隊） ---------- */
+if (DOOR) {
+  Object.values(STN).forEach(g => Object.values(g.steps).forEach(st => { if (st.need) st.need = 1; }));      // 帶東西、找動物、加配料：說一樣就過
+  const a = STN.s3.steps, b = STN.s4.steps;
+  a.color.next = 'weather'; a.color.run = ks => { G.colors = ks; const run = G.run; for (let i = 0; i < 5; i++) setTimeout(() => { if (gLive(run)) sLan(i); }, i * 220); };      // 不問幾個燈籠
+  b.size.next = 'wear'; b.size.run = k => { sSize(k); b.color.run(['orange']); };      // 不問花盆顏色
+  STN.s3.goals = STN.s3.goals.filter(x => x[1] !== 'many'); STN.s4.goals = STN.s4.goals.filter(x => x[1] !== 'color');
+}
+
 /* ---------- 各站的小動作 ---------- */
 function sTime(k) { const s = $('sScene'); s.className = s.className.replace(/\bt-\w+/g, '') + ' t-' + k; }
 function sLan(i) { const l = q$(`.lan[data-i="${i}"]`); l.src = X('lan_' + G.colors[i % G.colors.length]); l.hidden = false; again(l, 'plop'); }
@@ -250,7 +259,7 @@ async function sDo(keys) {
   const me = async id => { const x = gTx('me', id); if (x) { $('gTip').textContent = '💬 ' + x[0][0]; await gPlay(x[1]); } return live(); };
   if (keys[0] === 'fin') return sNext();
   if (st.put && keys.length > 1) {                              // 一次說好幾樣：一樣一樣收下
-    const nu = keys.filter(k => !G.got.includes(k)).slice(0, st.need - G.got.length); if (!nu.length) { await gLine('again_' + step); if (live()) { G.busy = false; gUi(); } return; }
+    const nu = keys.filter(k => !G.got.includes(k)).slice(0, DOOR ? st.max : st.need - G.got.length); if (!nu.length) { await gLine('again_' + step); if (live()) { G.busy = false; gUi(); } return; }
     for (const k of nu) {
       if (/^(?:silly|gift):/.test(k)) { const w = k.slice(6); st.put(k.startsWith('gift') ? '🎁' : (st.silly || {})[w] || G_SILLY[w]); fPose('laugh'); G.got.push(k); G.last1 = k; await gWait(500); if (!live()) return; }
       else { st.run(k); fAct(k, step); G.got.push(k); G.acts++; if (!await me(k)) return; }
@@ -298,7 +307,8 @@ async function sDo(keys) {
     if (egg || st.line) { await gLine(egg ? fShow(egg) : st.line(k)); if (!live()) return; }
   }
   if (st.last) { await gWait(1300); if (live()) { G.busy = false; sFinish(); } return; }
-  if (st.repeat || (st.need && G.got.length < st.need)) return gAsk('more_' + step);
+  const once = DOOR && st.repeat && G.acts > 0; if (once) { await gWait(1200); if (!live()) return; }      // 門口版：做一次就往下
+  if ((st.repeat && !once) || (st.need && G.got.length < st.need)) return gAsk('more_' + step);
   sNext();
 }
 function sNext() {

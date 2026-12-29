@@ -406,32 +406,33 @@ function startTalk(st) {
   $('dlg').classList.add('on'); renderTurn();
 }
 function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = (Math.random() * (i + 1)) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; }
+const turnsOf = st => DOOR ? st.turns.slice(0, 3) : st.turns;      // 門口版只聊 3 句
 function renderTurn() {
   const st = D.st, t = st.turns[D.i];
   const order = shuffle(t.choices.map((c, j) => ({ c, j })));
   const npcSrc = `audio/${st.id}_t${D.i}_npc.mp3`;
   const why = st.speak ? noSpeech() : 'x', spk = !why;         // spk：這一題先用說的
-  D.tries = 0; D.answered = false; D.short = false;
+  D.tries = 0; D.answered = false; D.short = DOOR;      // 門口版：說得短也算
   $('panel').innerHTML = `
     <div class="top"><span style="font-size:30px">${st.emoji}</span>
       <div class="place">${st.name_zh}<small>${st.name_en}</small></div>
-      <div class="dots">${st.turns.map((_, k) => `<i class="${k < D.i ? 'ok' : k === D.i ? 'on' : ''}"></i>`).join('')}</div>
+      <div class="dots">${turnsOf(st).map((_, k) => `<i class="${k < D.i ? 'ok' : k === D.i ? 'on' : ''}"></i>`).join('')}</div>
       <button class="x" id="dx">✕</button></div>
     <div class="npc ${D.zh ? '' : 'zhoff'}" id="npcRow"><div class="face"><img src="${CHAR.npc(st)}" alt="${st.npc}"></div>
       <div class="bub"><div class="who">${st.npc}</div><div class="en">${t.say}</div>${t.pic ? `<div class="pic">${t.pic}</div>` : ''}<div class="zh">${t.zh}</div>
         <div style="margin-top:6px"><button class="ico" id="again">🔊 再聽一次</button><button class="ico" id="zhB">中文</button></div></div></div>
-    <div class="helper"><img src="${CHAR.buddy.img}" alt=""><div id="tip">${spk ? (D.i === 0 ? `我是${CHAR.buddy.name}！聽完按 🎤，用英文回答。${LV.tip || '說一個單字也可以喔！'}` : '換你說！' + (LV.tip || '說一個單字也可以。')) : why !== 'x' ? why : D.i === 0 ? `我是${CHAR.buddy.name}！聽聽看，選出最好的回答。` : '選出最好的回答吧！'}</div></div>
+    <div class="helper"><img src="${CHAR.buddy.img}" alt=""><div id="tip">${spk && DOOR ? '👇 選一句，按 🎤 念出來！也可以說自己的話。' : spk ? (D.i === 0 ? `我是${CHAR.buddy.name}！聽完按 🎤，用英文回答。${LV.tip || '說一個單字也可以喔！'}` : '換你說！' + (LV.tip || '說一個單字也可以。')) : why !== 'x' ? why : D.i === 0 ? `我是${CHAR.buddy.name}！聽聽看，選出最好的回答。` : '選出最好的回答吧！'}</div></div>
     ${spk ? `<div class="spk" id="spk"><button class="mic" id="mic">🎤 按這裡說英文</button>
       <div class="heard" id="heard"></div>
-      <div class="row"><button class="ico" id="helpB">💡 幫我</button><span class="starter" id="starter"></span></div>
+      <div class="row" ${DOOR ? 'hidden' : ''}><button class="ico" id="helpB">💡 幫我</button><span class="starter" id="starter"></span></div>
       <div class="priv">🔒 按下才會聽。聲音會送到網路辨識，我們不會保存錄音。</div></div>` : ''}
-    <div class="ch" ${spk ? 'hidden' : ''}>${order.map(o => `<div class="c" data-j="${o.j}"><button class="t">${o.c[0]}<small class="zhc" ${D.zh ? '' : 'hidden'}>${o.c[1]}</small></button><button class="p" aria-label="聽">🔊</button></div>`).join('')}</div>
+    <div class="ch" ${spk && !DOOR ? 'hidden' : ''}>${order.map(o => `<div class="c" data-j="${o.j}"><button class="t">${o.c[0]}<small class="zhc" ${D.zh ? '' : 'hidden'}>${o.c[1]}</small></button><button class="p" aria-label="聽">🔊</button></div>`).join('')}</div>
     <div class="say" id="say">
       <button class="ico" id="hearMe">🔊 聽正確說法</button>
       <button class="ico rec" id="recB">🎤 跟著說</button>
       <button class="ico" id="playMe" hidden>▶️ 聽我自己</button>
     </div>
-    <button class="big next" id="nextB" hidden>${D.i < st.turns.length - 1 ? '下一句 Next ➜' : '完成 Finish 🎉'}</button>`;
+    <button class="big next" id="nextB" hidden>${D.i < turnsOf(st).length - 1 ? '下一句 Next ➜' : '完成 Finish 🎉'}</button>`;
   $('dx').onclick = jQuit;
   $('again').onclick = () => play(npcSrc);
   $('zhB').onclick = () => { D.zh = !D.zh; $('npcRow').classList.toggle('zhoff', !D.zh); document.querySelectorAll('.zhc').forEach(e => e.hidden = !D.zh); };
@@ -447,6 +448,7 @@ function choose(el, j, src) {
   if (D.answered) return;
   const t = D.st.turns[D.i];
   if (t.choices[j][2]) {
+    stopListen(); if (DOOR && $('spk')) $('spk').hidden = true;
     D.answered = true; el.classList.add('right'); ding(true);
     $('tip').textContent = ['答對了！Great!', '好棒！Good job!', '沒錯！You got it!'][D.i % 3] + ' 也試著說說看。';
     document.querySelectorAll('.c').forEach(c => { if (c !== el) c.style.opacity = .4; });
@@ -463,7 +465,7 @@ function choose(el, j, src) {
 function advance() {
   if (!D) return;
   stopRec(); stopListen(); player.pause();
-  if (++D.i < D.st.turns.length) renderTurn(); else finishTalk();
+  if (++D.i < turnsOf(D.st).length) renderTurn(); else finishTalk();
 }
 /* ---------- 口說回答 ----------
  * 用瀏覽器內建語音辨識（要網路）。只看有沒有回答到：levels.json 的 ok＝聽到其中一個字就算對；any＝什麼答案都可以（例如名字）。
@@ -541,6 +543,14 @@ function stopListen() { if (!sr) return; const me = sr; sr = null; clearTimeout(
 function judge(me) {
   const t = D.st.turns[D.i], st = D.st, i = D.i, talk = D;
   const same = () => D === talk && D.i === i;
+  if (DOOR) {                                                     // 念了畫面上不合適的那一句：給提示，不算答對
+    const near = c => Math.max(0, ...me.heard.slice(0, 1).map(x => { const a = norm(x).split(' '), b = norm(c[0]).split(' '); return gLcs(a, b) / Math.max(a.length, b.length); }));
+    const good = Math.max(...t.choices.filter(c => c[2]).map(near)), bad = t.choices.findIndex(c => !c[2] && near(c) >= .9 && near(c) > good);
+    if (bad >= 0) {
+      const el = document.querySelector(`#panel .c[data-j="${bad}"]`); D.miss++; ding(false); again(el, 'wrong');
+      $('heard').textContent = '👂 我聽到：' + me.heard[0]; $('tip').textContent = '念得很清楚！不過換一句試試看。💡 ' + t.hint; return;
+    }
+  }
   const first = matched(t, me.heard), hit = first || (D.tries >= 1 && matched(t, me.heard, true)), said = norm(hit || '').split(' ').filter(Boolean).length;
   if (first && said < (LV.min || 1) && !D.short) {      // 答到了但太短：鼓勵多說一點，只問一次，再說就過關
     D.short = true; showStarter();
@@ -549,7 +559,7 @@ function judge(me) {
     play('audio/sys_more.mp3'); return;
   }
   if (hit) {
-    D.answered = true; ding(true);
+    D.answered = true; ding(true); if (DOOR) document.querySelector('#panel .ch').hidden = true;
     const j = t.choices.findIndex(c => c[2]), c = t.choices[j], src = `audio/${st.id}_t${i}_c${j}.mp3`;
     $('tip').textContent = ['太棒了！Great job!', '說得好！Well done!', '聽懂了！You did it!'][i % 3];
     $('spk').innerHTML = `<div class="heard" id="heard"></div><div class="model">${c[0]}<small>${c[1]}<br>${LV.min ? '參考說法' : '完整的說法'}${t.modelNote || ''}，想跟著說也可以</small></div><div class="row"><button class="ico" id="hearM">🔊 再聽一次</button></div>`;
