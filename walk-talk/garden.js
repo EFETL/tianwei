@@ -64,6 +64,7 @@ function gTx(grp, id) {
 }
 const gCnt = step => { const st = G.game && G.game.steps[step]; return st && st.need > 1 ? `🎯 ${Math.min(G.got.length, st.need)}／${st.need}　` : ''; };
 const gTipOf = step => gCnt(step) + gTip0(step), gTip0 = step => { const f = G.L && G.L.frame[step];
+  if (jLock() && step !== 'photo') return f ? `👀 看圖片，按 🎤 用英文說！挑戰整句：${f}` : '👀 看圖片，按 🎤 用英文說說看！';
   if (DOOR && step !== 'photo') return f ? `👀 看圖片，用英文說！挑戰整句：${f}` : '👀 看圖片，用英文說說看！說不出來就點圖片。';
   return f ? `說一個單字也可以。挑戰整句：${f}` : G.T.tip[step]; };
 // 說出整句：多一個獎勵（沒說整句也一樣過關）
@@ -110,10 +111,10 @@ function gUi() {
   $('gTip').textContent = off || gTipOf(G.step);
   $('gPic').hidden = DOOR || !!off; $('gPic').textContent = pics ? '🎤 只用說的' : '🖼️ 看圖片選';
   const list = { need: ['water', 'sun', 'pizza'], color: Object.keys(G_COLOR), many: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], act: Object.keys(G_ACT) }[G.step] || [];
-  $('gCh').hidden = !pics;
-  if (G.game) return sUi();
+  $('gCh').hidden = !pics; $('gCh').classList.toggle('look', jLock());
+  if (G.game) { sUi(); return jLook($('gCh')); }
   $('gCh').innerHTML = list.map(k => `<button data-k="${k}" ${G.busy ? 'disabled' : ''}>${G.step === 'color' ? `<i style="background:${G_DOT[k]}"></i>` : `<i class="e">${G_ICON[k] || k}</i>`}<b>${G.step === 'many' ? G.T.num[k] : k}</b>${G_ZH[k] ? `<small>${G_ZH[k]}</small>` : ''}</button>`).join('');
-  $('gCh').querySelectorAll('button').forEach(b => b.onclick = () => gAnswer(b.dataset.k, true));
+  $('gCh').querySelectorAll('button').forEach(b => b.onclick = () => gAnswer(b.dataset.k, true)); jLook($('gCh'));
   $('gFin').hidden = !(G.step === 'act' && G.acts > 0); $('gFin').textContent = '🎉 完成 Finish';
 }
 function gDone() { if (G.game) return sGoals(); $('gGoal').innerHTML = [['💧', G.water], ['☀️', G.sun], ['🎨', G.colors.length], ['🔢', G.n], ['🧚', G.acts]].filter(x => !DOOR || !/☀️|🔢/.test(x[0])).map(([e, ok]) => `<i class="${ok ? 'ok' : ''}">${e}</i>`).join(''); }
@@ -126,6 +127,7 @@ function gListen() {
     try { me.r.stop(); } catch (e) {} me.timer = setTimeout(() => { try { me.r.abort(); } catch (e) {} me.done(); }, 2000); return;
   }
   player.pause();
+  if (!SR) { $('gTip').textContent = J_MIC; return; }
   const run = G.run, step = G.step, me = sr = { r: new SR(), heard: [], err: '' }, r = me.r, b = $('gMic');
   r.lang = 'en-US'; r.interimResults = true; r.maxAlternatives = 5; r.continuous = false;
   b.classList.add('live'); b.textContent = '👂 我在聽…'; $('gHeard').textContent = '';
@@ -214,6 +216,7 @@ function gJudge(me) {
     if (G.tries >= 2) G.pics = true;      // 好笑的答案笑一次就好，再說就過關；說了完整的句子，馬上算
     $('gHeard').textContent = '👂 我聽到：' + t; if (!/^(?:silly|fin)/.test(a[0])) gStar(t); return gDo(a); } }
   if (me.heard[0] && gReal(me.heard[0]) && gGift(me.heard[0])) return gGive(me.heard[0]);
+  if (jLock()) return jRetry(me);
   if (/not-allowed|language-not-supported/.test(me.err)) srOff = '🎤 不能使用麥克風，點圖片也可以玩。';
   const got = me.heard[0], net = me.err === 'network';
   if (++G.tries >= 2 || srOff || net || /^(audio-capture|start)$/.test(me.err)) G.pics = true;
@@ -222,7 +225,7 @@ function gJudge(me) {
   $('gTip').textContent = srOff || (net ? '📶 語音辨識連不上網路，點圖片也可以玩。' : got ? `很勇敢！${G.T.hint[G.step]}` : '我沒聽清楚，再說一次好嗎？');
   if (!srOff && !net) play(got ? 'audio/sys_tryagain.mp3' : 'audio/sys_unclear.mp3');
 }
-function gAnswer(k) { if (G.busy) return; gStop(); gDo([k === 'pizza' ? 'silly:pizza' : k]); }
+function gAnswer(k) { if (G.busy || jLock()) return; gStop(); gDo([k === 'pizza' ? 'silly:pizza' : k]); }
 
 /* ---------- 說了就會變 ---------- */
 async function gDo(keys) {

@@ -17,8 +17,9 @@ const jOpen = sid => DOOR || jDone(sid) || sid === jNext();
 const PICK = { e1: 'yellow', e2: 'orange', j1: 'pink', hs: 'purple', ad: 'blue' };
 function jPick() {
   ['home', 'coin'].forEach(s => $(s).classList.remove('on')); $('pick').classList.add('on');
-  $('pickList').innerHTML = DATA.levels.map(l => `<button data-l="${l.id}"><img src="img/g_sprite_${PICK[l.id]}.webp" alt=""><span><b>${l.name_zh}</b><small>${l.name_en}</small></span></button>`).join('');
-  $('pickList').querySelectorAll('button').forEach(b => b.onclick = () => { save.lv = b.dataset.l; persist(); $('pick').classList.remove('on'); jHome(); });
+  const list = DOOR ? DATA.levels.flatMap(l => l.id === 'e1' ? J_E1.map(x => ({ ...l, ...x })) : [l]) : DATA.levels;
+  $('pickList').innerHTML = list.map(l => `<button data-l="${l.id}" ${l.touch ? 'data-t="1"' : ''}><img src="img/g_sprite_${l.pal || PICK[l.id]}.webp" alt=""><span><b>${l.name_zh}</b><small>${l.name_en}</small></span></button>`).join('');
+  $('pickList').querySelectorAll('button').forEach(b => b.onclick = () => { save.lv = b.dataset.l; save.touch = b.dataset.t ? 1 : 0; persist(); $('pick').classList.remove('on'); jHome(); });
 }
 function jHome() {
   if (!jLv()) return jPick();
@@ -127,5 +128,23 @@ function doorStart() {
 function doorReset() {
   J.run++; closeTalk(); closeGarden(); $('jSkip').hidden = true; ['map', 'home'].forEach(s => $(s).classList.remove('on'));
   save = { levels: {}, mode: 'screen' }; persist(); srOff = ''; jPick();
+}
+/* 一、二年級可以點圖片和句子；三年級以上圖片和句子只能看，要用說的（2026-12-30）
+ * 麥克風壞了、斷線也不開放點選，改請他找老師 */
+const J_E1 = [{ name_zh: '國小一、二年級', name_en: 'Grades 1–2', touch: 1 }, { name_zh: '國小三年級', name_en: 'Grade 3', pal: 'red' }];
+const jLock = () => DOOR && !save.touch;
+const J_MIC = '🎤 麥克風現在不能用，請找老師幫忙。';
+const jErr = e => /^(?:audio-capture|start|not-allowed|service-not-allowed|language-not-supported)$/.test(e) ? J_MIC : e === 'network' ? '📶 現在連不上網路。等一下再按 🎤 說一次，或請老師幫忙。' : '';
+function jLook(box) {                              // 只能看：按鈕全部關掉，點了就提醒用說的
+  box.onclick = jLock() ? () => toast('🎤 這裡只能看，按麥克風用英文說喔！') : null;
+  if (jLock()) box.querySelectorAll('button').forEach(b => { b.disabled = true; b.onclick = null; });
+}
+function jRetry(me) {                              // 變變變沒說對：第一次請他再說，第二次起念一句給他跟著說
+  const got = me.heard[0], bad = jErr(me.err); gUi(); $('gHeard').textContent = got ? '👂 我聽到：' + got : '';
+  if (bad) { $('gTip').textContent = bad; return; }
+  if (++G.tries < 2) { $('gTip').textContent = got ? `很勇敢！${G.T.hint[G.step]}` : '我沒聽清楚，再說一次好嗎？'; play(got ? 'audio/sys_tryagain.mp3' : 'audio/sys_unclear.mp3'); return; }
+  const st = G.game && G.game.steps[G.step], bs = [...$('gCh').querySelectorAll('button')], b = bs.find(b => !(G.got || []).includes(b.dataset.k) && b.dataset.k !== '0') || bs[0], k = b.dataset.k;
+  const x = gTx('me', st ? st.num ? 'n_' + k : st.color ? 'c_' + k : st.me ? st.me(k) : k : { need: k, color: 'c_' + k, many: 'n_' + k, act: 'a_' + k }[G.step]);
+  b.classList.add('model'); $('gTip').textContent = `🗣️ 聽一次，再按 🎤 跟著說：${x ? x[0][0] : k}`; if (x) play(x[1]);
 }
 function doorUpd() { if (J.upd && $('pick').classList.contains('on')) { const w = J.upd; J.upd = null; w.postMessage('update'); } }

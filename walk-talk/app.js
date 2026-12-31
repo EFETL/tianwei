@@ -412,7 +412,7 @@ function renderTurn() {
   const order = shuffle(t.choices.map((c, j) => ({ c, j })));
   const npcSrc = `audio/${st.id}_t${D.i}_npc.mp3`;
   const why = st.speak ? noSpeech() : 'x', spk = !why;         // spk：這一題先用說的
-  D.tries = 0; D.answered = false; D.short = DOOR;      // 門口版：說得短也算
+  D.tries = D.bad = 0; D.answered = false; D.short = DOOR;      // 門口版：說得短也算
   $('panel').innerHTML = `
     <div class="top"><span style="font-size:30px">${st.emoji}</span>
       <div class="place">${st.name_zh}<small>${st.name_en}</small></div>
@@ -421,12 +421,12 @@ function renderTurn() {
     <div class="npc ${D.zh ? '' : 'zhoff'}" id="npcRow"><div class="face"><img src="${CHAR.npc(st)}" alt="${st.npc}"></div>
       <div class="bub"><div class="who">${st.npc}</div><div class="en">${t.say}</div>${t.pic ? `<div class="pic">${t.pic}</div>` : ''}<div class="zh">${t.zh}</div>
         <div style="margin-top:6px"><button class="ico" id="again">🔊 再聽一次</button><button class="ico" id="zhB">中文</button></div></div></div>
-    <div class="helper"><img src="${CHAR.buddy.img}" alt=""><div id="tip">${spk && DOOR ? '👇 選一句，按 🎤 念出來！也可以說自己的話。' : spk ? (D.i === 0 ? `我是${CHAR.buddy.name}！聽完按 🎤，用英文回答。${LV.tip || '說一個單字也可以喔！'}` : '換你說！' + (LV.tip || '說一個單字也可以。')) : why !== 'x' ? why : D.i === 0 ? `我是${CHAR.buddy.name}！聽聽看，選出最好的回答。` : '選出最好的回答吧！'}</div></div>
+    <div class="helper"><img src="${CHAR.buddy.img}" alt=""><div id="tip">${jLock() ? '👇 看一句，按 🎤 念出來！也可以說自己的話。' : spk && DOOR ? '👇 點一句，或按 🎤 念出來！也可以說自己的話。' : spk ? (D.i === 0 ? `我是${CHAR.buddy.name}！聽完按 🎤，用英文回答。${LV.tip || '說一個單字也可以喔！'}` : '換你說！' + (LV.tip || '說一個單字也可以。')) : why !== 'x' ? why : D.i === 0 ? `我是${CHAR.buddy.name}！聽聽看，選出最好的回答。` : '選出最好的回答吧！'}</div></div>
     ${spk ? `<div class="spk" id="spk"><button class="mic" id="mic">🎤 按這裡說英文</button>
       <div class="heard" id="heard"></div>
       <div class="row" ${DOOR ? 'hidden' : ''}><button class="ico" id="helpB">💡 幫我</button><span class="starter" id="starter"></span></div>
       <div class="priv">🔒 按下才會聽。聲音會送到網路辨識，我們不會保存錄音。</div></div>` : ''}
-    <div class="ch" ${spk && !DOOR ? 'hidden' : ''}>${order.map(o => `<div class="c" data-j="${o.j}"><button class="t">${o.c[0]}<small class="zhc" ${D.zh ? '' : 'hidden'}>${o.c[1]}</small></button><button class="p" aria-label="聽">🔊</button></div>`).join('')}</div>
+    <div class="ch${jLock() ? ' look' : ''}" ${spk && !DOOR ? 'hidden' : ''}>${order.map(o => `<div class="c" data-j="${o.j}"><button class="t">${o.c[0]}<small class="zhc" ${D.zh ? '' : 'hidden'}>${o.c[1]}</small></button><button class="p" aria-label="聽">🔊</button></div>`).join('')}</div>
     <div class="say" id="say">
       <button class="ico" id="hearMe">🔊 聽正確說法</button>
       <button class="ico rec" id="recB">🎤 跟著說</button>
@@ -441,11 +441,12 @@ function renderTurn() {
     el.querySelector('.p').onclick = () => play(src);
     el.querySelector('.t').onclick = () => choose(el, j, src);
   });
+  if (jLock()) jLook(document.querySelector('#panel .ch'));
   if (spk) { $('mic').onclick = listen; $('helpB').onclick = help; }
   play(npcSrc);
 }
 function choose(el, j, src) {
-  if (D.answered) return;
+  if (D.answered || jLock()) return;
   const t = D.st.turns[D.i];
   if (t.choices[j][2]) {
     stopListen(); if (DOOR && $('spk')) $('spk').hidden = true;
@@ -474,6 +475,7 @@ function advance() {
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
 let sr = null, srOff = '';
 function noSpeech() {
+  if (jLock()) return '';                                        // 門口版三年級以上：只能用說的，不改成點選
   if (srOff) return srOff;
   if (!SR) return '這個瀏覽器不能聽你說，先用選的，再跟著說。';
   return navigator.onLine === false ? '📶 現在沒有網路，先用選的，再跟著說。' : '';
@@ -512,6 +514,7 @@ function listen() {
     me.timer = setTimeout(() => { try { me.r.abort(); } catch (e) {} me.done(); }, 2000); return;
   }
   if (!D || D.answered) return;
+  if (!SR) { $('tip').textContent = J_MIC; return; }
   player.pause();
   const me = sr = { r: new SR(), heard: [], err: '', talk: D, i: D.i }, r = me.r, b = $('mic');
   r.lang = 'en-US'; r.interimResults = true; r.maxAlternatives = 5; r.continuous = (LV.min || 1) >= 4;      // 國中以上要說比較長，中間停頓不結束，按一下才算說完
@@ -543,12 +546,16 @@ function stopListen() { if (!sr) return; const me = sr; sr = null; clearTimeout(
 function judge(me) {
   const t = D.st.turns[D.i], st = D.st, i = D.i, talk = D;
   const same = () => D === talk && D.i === i;
+  const model = () => {
+    const j = t.choices.findIndex(c => c[2]); document.querySelector(`#panel .c[data-j="${j}"]`).classList.add('right');
+    $('tip').textContent = `🗣️ 聽一次，再按 🎤 跟著說：${t.choices[j][0]}`; play(`audio/${st.id}_t${i}_c${j}.mp3`);
+  };
   if (DOOR) {                                                     // 念了畫面上不合適的那一句：給提示，不算答對
     const near = c => Math.max(0, ...me.heard.slice(0, 1).map(x => { const a = norm(x).split(' '), b = norm(c[0]).split(' '); return gLcs(a, b) / Math.max(a.length, b.length); }));
     const good = Math.max(...t.choices.filter(c => c[2]).map(near)), bad = t.choices.findIndex(c => !c[2] && near(c) >= .9 && near(c) > good);
     if (bad >= 0) {
       const el = document.querySelector(`#panel .c[data-j="${bad}"]`); D.miss++; ding(false); again(el, 'wrong');
-      $('heard').textContent = '👂 我聽到：' + me.heard[0]; $('tip').textContent = '念得很清楚！不過換一句試試看。💡 ' + t.hint; return;
+      $('heard').textContent = '👂 我聽到：' + me.heard[0]; if (jLock() && ++D.bad >= 2) return model(); $('tip').textContent = '念得很清楚！不過換一句試試看。💡 ' + t.hint; return;
     }
   }
   const first = matched(t, me.heard), hit = first || (D.tries >= 1 && matched(t, me.heard, true)), said = norm(hit || '').split(' ').filter(Boolean).length;
@@ -569,6 +576,7 @@ function judge(me) {
     play('audio/sys_great.mp3').then(() => same() && play(src).then(() => setTimeout(() => { if (same() && talk.manual !== i && document.visibilityState === 'visible' && (player.paused || player.ended)) advance(); }, 1500)));
     return;
   }
+  if (jLock() && jErr(me.err)) { $('tip').textContent = jErr(me.err); return; }
   if (/^(audio-capture|start)$/.test(me.err)) return showChoices('🎤 麥克風暫時不能用，這題先用選的，下一題再試。');
   if (/not-allowed|language-not-supported/.test(me.err)) {
     srOff = '🎤 不能使用麥克風，先用選的。要用說的，請允許麥克風再重開網頁。'; return showChoices(srOff);
@@ -576,6 +584,7 @@ function judge(me) {
   if (me.err === 'network') return showChoices('📶 語音辨識連不上網路，這題先用選的。');
   const got = me.heard[0];
   $('heard').textContent = got ? '👂 我聽到：' + got : '';
+  if (jLock() && D.tries >= 1) { D.tries++; return model(); }      // 說不出來：念一句給他聽，請他跟著說
   if (++D.tries >= 2) { play('audio/sys_pick.mp3'); return showChoices('你很勇敢！沒關係，選一個你想說的。'); }
   showStarter();
   $('tip').textContent = got ? '很勇敢！再聽一次，再說說看。' : '我沒聽清楚，再說一次好嗎？';
